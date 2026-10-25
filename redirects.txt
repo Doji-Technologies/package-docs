@@ -1,2 +1,4 @@
 # Old site folders that redirect to a new one: <old> <new>
 com.doji.convexify tools.doji.convexify
+com.doji.midas tools.doji.midas
+com.doji.mobilesam tools.doji.mobilesam

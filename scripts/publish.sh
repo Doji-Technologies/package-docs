@@ -37,10 +37,17 @@ PY
 cp index.html CNAME "$site/"
 touch "$site/.nojekyll"  # docfx output has folders that Jekyll would drop
 
-# Old URLs: "<old folder> <new folder>" per line.
+# Old URLs: "<old folder> <new folder>" per line. A listed old folder becomes a
+# redirect, also when it still has the documentation of a renamed package.
+# Only a package that this run published keeps its folder.
 while read -r from to; do
+  to="${to%$'\r'}"
   case "$from" in ''|\#*) continue ;; esac
-  [ -e "$site/$from" ] && [ ! -f "$site/$from/.redirect" ] && continue
+  if grep -q "^$from " build/.built; then
+    echo "Not redirecting $from: this run published a package with that name" >&2
+    continue
+  fi
+  rm -rf "${site:?}/${from:?}"
   mkdir -p "$site/$from"
   touch "$site/$from/.redirect"
   cat > "$site/$from/index.html" <<HTML

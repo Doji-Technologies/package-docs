@@ -49,7 +49,7 @@ Needs bash, Python 3, curl, the .NET SDK and docfx 2.78 or newer. Use a local Un
 instead of Docker, and pass a local checkout of the package repository:
 
 ```bash
-UNITY_EDITOR_MANAGED="C:/Program Files/Unity/Hub/Editor/6000.0.60f1/Editor/Data/Managed"   bash scripts/build-docs.sh ../com.doji.midas
+UNITY_EDITOR_MANAGED="C:/Program Files/Unity/Hub/Editor/6000.0.60f1/Editor/Data/Managed"   bash scripts/build-docs.sh ../tools.doji.midas
 ```
 
 Without arguments, the script clones and builds everything in `packages.txt`. The result is in
@@ -61,4 +61,6 @@ Add a line to `packages.txt`: `<repository url> [branch]`. Without a branch, the
 the repository is used. The site folder is the `name` in the package's `package.json`. Private
 repositories must be readable with the `PAT_TOKEN` secret.
 
-`redirects.txt` lists old site folders that redirect to a new one.
+`redirects.txt` lists old site folders that redirect to a new one: `<old folder> <new folder>`. Add a
+line when a package is renamed. Publishing replaces the old folder, also when it still has the
+documentation of the old package name.
