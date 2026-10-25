@@ -8,5 +8,5 @@ https://github.com/julienkay/com.doji.safetensors
 https://github.com/julienkay/com.doji.package-authoring
 https://github.com/julienkay/tools.doji.formats.onnx
 https://github.com/julienkay/tools.doji.onnx-model-loader
-https://github.com/julienkay/tools.doji.hf-hub
+https://github.com/julienkay/tools.doji.model-hub
 https://github.com/julienkay/tools.doji.downloads
