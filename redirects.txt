@@ -2,3 +2,4 @@
 com.doji.convexify tools.doji.convexify
 com.doji.midas tools.doji.midas
 com.doji.mobilesam tools.doji.mobilesam
+com.doji.package-authoring tools.doji.package-authoring
