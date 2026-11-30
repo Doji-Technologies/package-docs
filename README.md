@@ -28,12 +28,30 @@ below, and `scripts/publish.sh` copies the results into the site.
      [GameCI](https://game.ci/docs/docker/docker-images) Editor image for the package's Unity version
      (`"unity"` in `package.json`, default `6000.0`). The Editor is not started, so no license is used.
    - **Dependency packages** as `references`. Every registry dependency in `package.json` is downloaded
-     from the Unity registry (transitively) and its runtime assemblies are compiled to DLLs with
-     `dotnet build`. Precompiled DLLs in the packages are referenced directly.
+     (transitively) and its runtime assemblies are compiled to DLLs with `dotnet build`. Precompiled
+     DLLs in the packages are referenced directly. A package comes from the first source that has its
+     version:
+     1. the `scopedRegistries` that the package or one of its dependencies declares, for the names
+        in their scopes,
+     2. the Unity registry (`packages.unity.com`),
+     3. [OpenUPM](https://openupm.com) (`package.openupm.com`),
+     4. the repository in `packages.txt` that contains the package: the tag named after the version
+        (`1.2.3`, `v1.2.3`, ...), else the last commit whose `package.json` has the version, else the
+        head of the branch, with a warning.
+
+     The compile works like Unity's: `.asmref` folders add their scripts to the referenced assembly
+     (also in another package), and DLLs with the `RoslynAnalyzer` label run as analyzers and source
+     generators, in Unity's scope (the assembly of their folder and the assemblies that reference
+     it). Each compiled DLL is cached under a hash of its inputs: sources, asmdef, referenced
+     assemblies, analyzers, defines and the script's cache version. A change of any of them compiles
+     it again. A failed compile is cached the same way, with its compiler errors, which are shown
+     again on every run until an input changes.
    - `AllowUnsafeBlocks` and the Unity scripting defines as `properties`.
    - **Unity's xref maps** as `xref`, so Unity types link to the Scripting Reference
      (`docs.unity3d.com/<version>/Documentation/ScriptReference/`) and to the package documentation
-     (`docs.unity3d.com/Packages/<name>@<major.minor>/`).
+     (`docs.unity3d.com/Packages/<name>@<major.minor>/`). For a dependency from another source, the
+     `xrefmap.yml` of the docfx site at its `documentationUrl` is used, if there is one (for example
+     `docs.doji-tech.com/<name>/`).
 2. `docfx docs/docfx.generated.json`
 3. `docs/_site` is copied to `build/<package name>`.
 
@@ -41,7 +59,7 @@ Each step only warns when it cannot do its work. Without references the document
 with unresolved Unity types.
 
 Everything that is downloaded or compiled is stored in `.unity-refs/` and cached between workflow
-runs. Unity's assemblies are never committed and never part of the published site.
+runs. The repositories cloned for step 4 go to `.unity-refs/obj/git/`, which is not cached. Unity's assemblies are never committed and never part of the published site.
 
 ## Run it locally
 

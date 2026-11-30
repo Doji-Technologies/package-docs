@@ -7,6 +7,9 @@ Reads <repo>/docs/docfx.json and writes <repo>/docs/docfx.generated.json with:
   * "properties": AllowUnsafeBlocks and Unity scripting defines
   * build "xref": Unity's xref maps, rewritten to absolute docs.unity3d.com URLs
 
+Dependencies come from the scoped registries the packages declare, the Unity
+registry, OpenUPM, and as a last fallback from the repositories in packages.txt.
+
 Nothing in the package repository is modified. Everything that is downloaded or
 compiled goes to the refs directory (default: <package-docs>/.unity-refs), which
 is safe to cache between runs.
@@ -23,6 +26,7 @@ Usage:
 
 import argparse
 import glob
+import hashlib
 import io
 import json
 import os
@@ -32,10 +36,18 @@ import subprocess
 import sys
 import tarfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from xml.sax.saxutils import escape
 
-REGISTRY = "https://download.packages.unity.com"
+# npm-style registries, in the order they are asked for a package (after its scoped registries).
+REGISTRIES = ["https://packages.unity.com", "https://package.openupm.com"]
+# Records where a downloaded package came from, in its folder below <refs>/packages.
+SOURCE_FILE = ".package-docs-source.json"
+# Part of the key of every compiled dependency DLL: change it when the compile changes.
+COMPILE_CACHE_VERSION = "2"
+# Packages unpacked by an older version (other files kept) are fetched again.
+UNPACK_VERSION = 2
 DOCS = "https://docs.unity3d.com"
 DEFAULT_UNITY = "6000.0"
 
@@ -162,11 +174,26 @@ def walk(root):
             yield os.path.join(folder, name)
 
 
+def is_analyzer(path):
+    """True if the DLL's .meta has the RoslynAnalyzer label: Unity runs it as an analyzer or
+    source generator, it is never referenced."""
+    try:
+        with open(path + ".meta", encoding="utf-8", errors="replace") as f:
+            return re.search(r"^-\s*RoslynAnalyzer\s*$", f.read(), re.M) is not None
+    except OSError:
+        return False
+
+
+def analyzer_dlls(root):
+    return [p for p in walk(root) if p.lower().endswith(".dll") and is_analyzer(p) and is_managed_dll(p)]
+
+
 def precompiled_dlls(root):
     """Managed plugin DLLs of a package, one per file name (shallowest path wins)."""
     found = {}
     for path in walk(root):
-        if path.lower().endswith(".dll") and os.path.exists(path + ".meta") and is_managed_dll(path):
+        if (path.lower().endswith(".dll") and os.path.exists(path + ".meta") and is_managed_dll(path)
+                and not is_analyzer(path)):
             name = os.path.basename(path).lower()
             if name not in found or path.count(os.sep) < found[name].count(os.sep):
                 found[name] = path
@@ -188,14 +215,16 @@ def open_url(url):
     """Returns (stream, close). Uses curl when present: it follows the system certificate store."""
     curl = shutil.which("curl")
     if curl:
-        process = subprocess.Popen([curl, "-fsSL", "--retry", "3", url], stdout=subprocess.PIPE)
+        process = subprocess.Popen([curl, "-fsSL", "--retry", "3", url],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
         def close():
             while process.stdout.read(1 << 16):
                 pass
             process.stdout.close()
+            error = process.stderr.read().decode(errors="replace").strip()
             if process.wait() != 0:
-                raise OSError(f"curl exit code {process.returncode}")
+                raise OSError(error or f"curl exit code {process.returncode}")
         return process.stdout, close
     request = urllib.request.Request(url, headers={"User-Agent": "doji-package-docs"})
     response = urllib.request.urlopen(request, timeout=120)
@@ -209,47 +238,250 @@ def download(url):
     return data
 
 
-def unpack_package(stream, dest):
-    """Unpacks the files of a package tarball that matter for compiling it."""
-    with tarfile.open(fileobj=stream, mode="r|gz") as tar:
-        for member in tar:
-            parts = member.name.split("/")[1:]  # drop the leading "package/"
-            if not member.isfile() or not parts or ".." in parts:
-                continue
-            if any(SKIP_DIR.search(p) for p in parts[:-1]):
-                continue
-            if not parts[-1].lower().endswith((".cs", ".dll", ".json", ".asmdef", ".dll.meta", ".asmdef.meta")):
-                continue
-            target = os.path.join(dest, *parts)
-            os.makedirs(os.path.dirname(target), exist_ok=True)
-            with open(target, "wb") as out:
-                shutil.copyfileobj(tar.extractfile(member), out)
+def unpack_package(tar, dest, strip):
+    """Unpacks the files of a package archive that matter for compiling it.
+    strip: number of leading path parts to drop (1 for the "package/" folder of npm tarballs)."""
+    for member in tar:
+        parts = [p for p in member.name.split("/") if p not in ("", ".")][strip:]
+        if not member.isfile() or not parts or ".." in parts:
+            continue
+        if any(SKIP_DIR.search(p) for p in parts[:-1]):
+            continue
+        if not parts[-1].lower().endswith((".cs", ".dll", ".json", ".asmdef", ".asmref", ".dll.meta", ".asmdef.meta", ".asmref.meta")):
+            continue
+        target = os.path.join(dest, *parts)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "wb") as out:
+            shutil.copyfileobj(tar.extractfile(member), out)
 
 
-def fetch_package(name, version, refs):
-    """Downloads and unpacks a package tarball from the Unity registry. Returns its folder."""
-    dest = os.path.join(refs, "packages", f"{name}@{version}")
-    if os.path.exists(os.path.join(dest, "package.json")):
-        return dest
-    url = f"{REGISTRY}/{name}/-/{name}-{version}.tgz"
-    info(f"  fetching {name}@{version}")
+def install_package(dest, source, unpack):
+    """Unpacks into dest via a temporary folder and records where the package came from."""
     tmp = dest + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
     try:
-        stream, close = open_url(url)
-        unpack_package(stream, tmp)
-        close()
-    except (urllib.error.URLError, tarfile.TarError, OSError) as e:
-        warn(f"could not fetch {name}@{version} from the Unity registry ({e}); its types stay unresolved")
+        unpack(tmp)
+        if not os.path.exists(os.path.join(tmp, "package.json")):
+            raise OSError("the archive has no package.json")
+        with open(os.path.join(tmp, SOURCE_FILE), "w", encoding="utf-8") as f:
+            json.dump(dict(source, unpack=UNPACK_VERSION), f, indent=2)
+    except (tarfile.TarError, OSError) as e:
         shutil.rmtree(tmp, ignore_errors=True)
-        return None
+        return str(e)
+    shutil.rmtree(dest, ignore_errors=True)
     os.replace(tmp, dest)
-    return dest
+    return None
 
 
-def resolve_dependencies(manifest, refs):
+def is_installed(folder):
+    """True if the folder has the package, unpacked by the current unpack_package."""
+    return (os.path.exists(os.path.join(folder, "package.json"))
+            and package_source(folder).get("unpack") == UNPACK_VERSION)
+
+
+def package_source(folder):
+    try:
+        with open(os.path.join(folder, SOURCE_FILE), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+class Registries:
+    """npm-style package registries: the scoped registries that the packages declare (for the
+    names in their scopes), then the Unity registry, then OpenUPM."""
+
+    def __init__(self):
+        self.scoped = []  # (url, scopes)
+
+    def add_scoped(self, manifest):
+        for entry in manifest.get("scopedRegistries") or []:
+            url = (entry.get("url") or "").rstrip("/")
+            scopes = [s for s in entry.get("scopes") or [] if isinstance(s, str)]
+            if url and scopes and (url, scopes) not in self.scoped:
+                self.scoped.append((url, scopes))
+
+    def for_package(self, name):
+        def in_scope(scope):
+            return name == scope or name.startswith(scope + ".")
+        urls = [url for url, scopes in self.scoped if any(in_scope(s) for s in scopes)]
+        return list(dict.fromkeys(urls + REGISTRIES))
+
+    @staticmethod
+    def fetch(registry, name, version, dest):
+        """Downloads name@version from one registry. Returns None on success, else the reason."""
+        try:
+            metadata = json.loads(download(f"{registry}/{name}"))
+        except (urllib.error.URLError, OSError, ValueError):
+            return "not found"
+        entry = (metadata.get("versions") or {}).get(version) if isinstance(metadata, dict) else None
+        tarball = ((entry or {}).get("dist") or {}).get("tarball")
+        if not tarball:
+            return f"no version {version}"
+        try:
+            data = download(tarball)
+        except (urllib.error.URLError, OSError) as e:
+            return f"download failed ({e})"
+        if data[:2] != b"\x1f\x8b":
+            return "the response is not a tarball"
+
+        def unpack(tmp):
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+                unpack_package(tar, tmp, 1)
+        return install_package(dest, {"registry": registry, "tarball": tarball}, unpack)
+
+
+def git(folder, *args, check=True):
+    result = subprocess.run(["git", "-C", folder, *args], capture_output=True)
+    if check and result.returncode != 0:
+        raise OSError(f"git {args[0]}: {result.stderr.decode(errors='replace').strip()[-300:]}")
+    return result.stdout.decode("utf-8", errors="replace") if result.returncode == 0 else None
+
+
+class GitRepositories:
+    """Last fallback: the repositories in packages.txt. Each is cloned (without its large files)
+    into <refs>/obj/git when a package is not in any registry."""
+
+    def __init__(self, packages_file, work):
+        self.work = work
+        self.entries = []  # (url, branch)
+        try:
+            with open(packages_file, encoding="utf-8") as f:
+                for line in f:
+                    fields = line.split()
+                    if fields and not fields[0].startswith("#"):
+                        self.entries.append((fields[0], fields[1] if len(fields) > 1 else None))
+        except OSError:
+            pass
+        self.clones = {}  # url -> (folder, head ref, {package name: path in repo}) or None
+
+    def clone(self, url, branch):
+        if url in self.clones:
+            return self.clones[url]
+        folder = os.path.join(self.work, re.sub(r"(\.git)?/*$", "", url).rstrip("/").split("/")[-1])
+        try:
+            if os.path.isdir(os.path.join(folder, "objects")):
+                git(folder, "fetch", "--quiet", "--force", "--tags", "--prune", "origin",
+                    "+refs/heads/*:refs/heads/*")
+            else:
+                shutil.rmtree(folder, ignore_errors=True)
+                os.makedirs(self.work, exist_ok=True)
+                result = subprocess.run(
+                    ["git", "clone", "--quiet", "--bare", "--filter=blob:limit=1m",
+                     *(["--branch", branch] if branch else []), url, folder], capture_output=True)
+                if result.returncode != 0:
+                    raise OSError(result.stderr.decode(errors="replace").strip()[-300:])
+            head = f"refs/heads/{branch}" if branch else git(folder, "symbolic-ref", "HEAD").strip()
+            names = {}
+            for path in sorted(git(folder, "ls-tree", "-r", "--name-only", head).splitlines(),
+                               key=lambda p: p.count("/")):
+                parts = path.split("/")
+                if parts[-1] != "package.json" or any(SKIP_DIR.search(p) for p in parts[:-1]):
+                    continue
+                try:
+                    name = json.loads(git(folder, "show", f"{head}:{path}")).get("name")
+                except (OSError, ValueError, AttributeError):
+                    continue
+                if name and name not in names:
+                    names[name] = "/".join(parts[:-1])
+            self.clones[url] = (folder, head, names)
+        except OSError as e:
+            warn(f"could not clone {url} ({e})")
+            self.clones[url] = None
+        return self.clones[url]
+
+    def find(self, name):
+        """(url, folder, head, package path) of the repository that has the package, or None."""
+        def other_name(entry):
+            return re.sub(r"(\.git)?/*$", "", entry[0]).split("/")[-1] != name
+        for url, branch in sorted(self.entries, key=other_name):  # the repository named like the package first
+            clone = self.clone(url, branch)
+            if clone and name in clone[2]:
+                return url, clone[0], clone[1], clone[2][name]
+        return None
+
+    @staticmethod
+    def version_at(folder, rev, path):
+        text = git(folder, "show", f"{rev}:{path + '/' if path else ''}package.json", check=False)
+        try:
+            return json.loads(text).get("version") if text else None
+        except ValueError:
+            return None
+
+    def revision(self, folder, head, path, version):
+        """The commit whose package.json has this version: a tag named after the version, else the
+        last commit of the head branch with it. None if there is none."""
+        tags = (git(folder, "tag", "--list", check=False) or "").split()
+        for tag in sorted(tags, key=len):
+            if re.fullmatch(rf"(.*[^\d.])?{re.escape(version)}", tag) and \
+                    self.version_at(folder, f"refs/tags/{tag}", path) == version:
+                return git(folder, "rev-parse", f"refs/tags/{tag}^{{commit}}").strip()
+        if self.version_at(folder, head, path) == version:
+            return git(folder, "rev-parse", head).strip()
+        pattern = r'"version"[[:space:]]*:[[:space:]]*"' + re.escape(version).replace(r"\-", "-") + '"'
+        log = git(folder, "log", "--format=%H", "-G", pattern, head, "--",
+                  f"{path}/package.json" if path else "package.json", check=False) or ""
+        for commit in log.split():
+            if self.version_at(folder, commit, path) == version:
+                return commit  # added here, removed by a later commit
+            if self.version_at(folder, commit + "^", path) == version:
+                return git(folder, "rev-parse", commit + "^").strip()  # last commit before the bump
+        return None
+
+    def fetch(self, name, version, refs):
+        """Unpacks the package from its repository. Returns (folder, None) or (None, reason)."""
+        found = self.find(name)
+        if not found:
+            return None, "not in the repositories of packages.txt"
+        url, folder, head, path = found
+        rev = self.revision(folder, head, path, version)
+        exact = rev is not None
+        if not exact:
+            rev = git(folder, "rev-parse", head).strip()
+            warn(f"{url} has no tag or commit with {name} {version}; using {head.split('/')[-1]} ({rev[:12]})")
+        dest = os.path.join(refs, "packages", f"{name}@{version}" + ("" if exact else f"+git.{rev[:12]}"))
+        if is_installed(dest):
+            return dest, None
+
+        def unpack(tmp):
+            process = subprocess.Popen(["git", "-C", folder, "archive", "--format=tar", f"{rev}:{path}" if path else rev],
+                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            with tarfile.open(fileobj=process.stdout, mode="r|") as tar:
+                unpack_package(tar, tmp, 0)
+            process.stdout.close()
+            if process.wait() != 0:
+                raise OSError(f"git archive: {process.stderr.read().decode(errors='replace').strip()[-300:]}")
+        error = install_package(dest, {"git": url, "commit": rev, "path": path, "exact": exact}, unpack)
+        return (None, error) if error else (dest, None)
+
+
+def fetch_package(name, version, refs, registries, repositories):
+    """Downloads and unpacks a package: from the first registry that has this version, else
+    from its repository in packages.txt. Returns its folder, or None."""
+    dest = os.path.join(refs, "packages", f"{name}@{version}")
+    if is_installed(dest):
+        return dest
+    info(f"  fetching {name}@{version}")
+    reasons = []
+    for registry in registries.for_package(name):
+        reason = registries.fetch(registry, name, version, dest)
+        if not reason:
+            return dest
+        reasons.append(f"{registry}: {reason}")
+    folder, reason = repositories.fetch(name, version, refs)
+    if folder:
+        return folder
+    reasons.append(f"git: {reason}")
+    warn(f"could not fetch {name}@{version} ({'; '.join(reasons)}); its types stay unresolved")
+    return None
+
+
+def resolve_dependencies(manifest, refs, packages_file):
     """Returns {name: (version, folder)} for all transitive registry dependencies."""
-    resolved = {}
+    registries = Registries()
+    registries.add_scoped(manifest)
+    repositories = GitRepositories(packages_file, os.path.join(refs, "obj", "git"))
+    resolved, missing = {}, set()
     todo = list((manifest.get("dependencies") or {}).items())
     while todo:
         name, version = todo.pop(0)  # direct dependencies first
@@ -257,11 +489,16 @@ def resolve_dependencies(manifest, refs):
             continue
         if name in resolved and version_tuple(resolved[name][0]) >= version_tuple(version):
             continue
-        folder = fetch_package(name, version, refs)
+        if (name, version) in missing:
+            continue
+        folder = fetch_package(name, version, refs, registries, repositories)
         if not folder:
+            missing.add((name, version))
             continue
         resolved[name] = (version, folder)
-        todo += list((load_json(os.path.join(folder, "package.json")).get("dependencies") or {}).items())
+        dependency = load_json(os.path.join(folder, "package.json"))
+        registries.add_scoped(dependency)
+        todo += list((dependency.get("dependencies") or {}).items())
     return resolved
 
 
@@ -294,21 +531,27 @@ class Assembly:
 
 
 def find_assemblies(packages):
-    assemblies = []
+    """The asmdefs of the packages, and their asmrefs as (folder, referenced asmdef name or GUID).
+    An asmref adds the scripts of its folder to an assembly, also one of another package."""
+    assemblies, asmrefs = [], []
     for name, (version, folder) in sorted(packages.items()):
         for path in walk(folder):
-            if path.endswith(".asmdef"):
-                try:
+            try:
+                if path.endswith(".asmdef"):
                     assemblies.append(Assembly(path, name))
-                except (ValueError, OSError) as e:
-                    warn(f"could not read {path} ({e})")
-    return assemblies
+                elif path.endswith(".asmref"):
+                    reference = load_json(path).get("reference")
+                    if reference:
+                        asmrefs.append((os.path.dirname(path), reference))
+            except (ValueError, OSError) as e:
+                warn(f"could not read {path} ({e})")
+    return assemblies, asmrefs
 
 
-def assembly_sources(assembly, all_dirs):
-    """The .cs files that belong to an asmdef: below its folder, not below a nested asmdef."""
-    nested = [d for d in all_dirs if d != assembly.dir and d.startswith(assembly.dir + os.sep)]
-    return [p for p in walk(assembly.dir)
+def folder_sources(folder, all_dirs):
+    """The .cs files that belong to the asmdef or asmref in folder: below it, not below a nested one."""
+    nested = [d for d in all_dirs if d != folder and d.startswith(folder + os.sep)]
+    return [p for p in walk(folder)
             if p.endswith(".cs") and not any(p.startswith(d + os.sep) for d in nested)]
 
 
@@ -320,29 +563,10 @@ def has_dotnet():
         return False
 
 
-def compile_assembly(assembly, sources, references, defines, out_dir, work_dir):
-    """Compiles one dependency assembly to a DLL. Returns the DLL path, or None on failure."""
-    dll = os.path.join(out_dir, assembly.name + ".dll")
-    failed = dll + ".failed"
-    if os.path.exists(dll):
-        return dll
-    if os.path.exists(failed):
-        return None
-    info(f"  compiling {assembly.name}")
-    os.makedirs(out_dir, exist_ok=True)
-    project_dir = os.path.join(work_dir, assembly.name)
-    shutil.rmtree(project_dir, ignore_errors=True)
-    os.makedirs(project_dir, exist_ok=True)
-    items = "".join(f'    <Compile Include="{escape(p)}" />\n' for p in sources)
-    items += "".join(
-        f'    <Reference Include="{escape(os.path.splitext(os.path.basename(p))[0])}">'
-        f"<HintPath>{escape(p)}</HintPath><Private>false</Private></Reference>\n" for p in references)
-    project = os.path.join(project_dir, assembly.name + ".csproj")
-    with open(project, "w", encoding="utf-8") as f:
-        f.write(f"""<Project Sdk="Microsoft.NET.Sdk">
+PROJECT_TEMPLATE = """<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>{escape(assembly.name)}</AssemblyName>
+    <AssemblyName>{name}</AssemblyName>
     <LangVersion>9.0</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -356,24 +580,95 @@ def compile_assembly(assembly, sources, references, defines, out_dir, work_dir):
     <WarningLevel>0</WarningLevel>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS0436;CS1701;CS1702;CS8632;MSB3277</NoWarn>
-    <RunAnalyzers>false</RunAnalyzers>
-    <DefineConstants>{escape(";".join(defines))}</DefineConstants>
-    <OutDir>{escape(os.path.join(project_dir, "out") + os.sep)}</OutDir>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <DefineConstants>{defines}</DefineConstants>
+    <OutDir>{out}</OutDir>
   </PropertyGroup>
   <ItemGroup>
 {items}  </ItemGroup>
 </Project>
-""")
+"""
+
+_file_hashes = {}
+
+
+def file_hash(path):
+    """sha256 of a file's content, computed once per run."""
+    if path not in _file_hashes:
+        digest = hashlib.sha256()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                digest.update(block)
+        _file_hashes[path] = digest.hexdigest()
+    return _file_hashes[path]
+
+
+def compile_key(assembly, package_dir, sources, references, analyzers, defines):
+    """Hash of everything a compile depends on: the script's cache version and project template,
+    the asmdef, the sources (path in the package and content), the content of the referenced
+    assemblies and analyzers, and the defines. A change of any of them gives a new DLL."""
+    digest = hashlib.sha256()
+
+    def add(*values):
+        for value in values:
+            digest.update(value.encode("utf-8") + b"\0")
+    add(COMPILE_CACHE_VERSION, PROJECT_TEMPLATE, assembly.name, file_hash(assembly.path))
+    for path in sources:
+        add("src", os.path.relpath(path, package_dir).replace(os.sep, "/"), file_hash(path))
+    for kind, paths in (("ref", references), ("analyzer", analyzers)):
+        for name, content in sorted((os.path.basename(p), file_hash(p)) for p in paths):
+            add(kind, name, content)
+    add("defines", *defines)
+    return digest.hexdigest()[:16]
+
+
+def compile_assembly(assembly, package_dir, sources, references, analyzers, defines, out_dir, work_dir):
+    """Compiles one dependency assembly to a DLL. Returns the DLL path, or None on failure.
+
+    The result is cached in <out_dir>/<assembly>/<key>/ (see compile_key): the DLL, or after a
+    failed compile a .failed file with the compiler errors, whose warning is repeated on a cache hit.
+    """
+    key = compile_key(assembly, package_dir, sources, references, analyzers, defines)
+    assembly_dir = os.path.join(out_dir, assembly.name)
+    key_dir = os.path.join(assembly_dir, key)
+    dll = os.path.join(key_dir, assembly.name + ".dll")
+    failed = dll + ".failed"
+    if os.path.exists(dll):
+        return dll
+    if os.path.exists(failed):
+        with open(failed, encoding="utf-8", errors="replace") as f:
+            warn(f"could not compile {assembly.name} ({assembly.package}, cached result {key}); "
+                 f"its types stay unresolved. {f.read().strip()}")
+        return None
+    info(f"  compiling {assembly.name}" + (f" with {len(analyzers)} analyzers" if analyzers else ""))
+    project_dir = os.path.join(work_dir, assembly.name)
+    shutil.rmtree(project_dir, ignore_errors=True)
+    os.makedirs(project_dir, exist_ok=True)
+    items = "".join(f'    <Compile Include="{escape(p)}" />\n' for p in sources)
+    items += "".join(
+        f'    <Reference Include="{escape(os.path.splitext(os.path.basename(p))[0])}">'
+        f"<HintPath>{escape(p)}</HintPath><Private>false</Private></Reference>\n" for p in references)
+    items += "".join(f'    <Analyzer Include="{escape(p)}" />\n' for p in analyzers)
+    project = os.path.join(project_dir, assembly.name + ".csproj")
+    with open(project, "w", encoding="utf-8") as f:
+        f.write(PROJECT_TEMPLATE.format(name=escape(assembly.name), defines=escape(";".join(defines)),
+                                        out=escape(os.path.join(project_dir, "out") + os.sep), items=items))
     result = subprocess.run(
         ["dotnet", "build", project, "-c", "Release", "-nologo", "-v", "quiet", "-clp:NoSummary",
          "-nodeReuse:false", "-p:UseSharedCompilation=false"],
         capture_output=True, text=True)
     built = os.path.join(project_dir, "out", assembly.name + ".dll")
+    # A new result replaces the results of older inputs.
+    shutil.rmtree(assembly_dir, ignore_errors=True)
+    os.makedirs(key_dir, exist_ok=True)
     if result.returncode != 0 or not os.path.exists(built):
-        errors = [l for l in result.stdout.splitlines() if ": error " in l]
-        warn(f"could not compile {assembly.name} ({assembly.package}); its types stay unresolved. "
-             f"{len(errors)} errors, first: {errors[0] if errors else result.stdout.strip()[-300:]}")
-        open(failed, "w").close()
+        errors = list(dict.fromkeys(
+            re.sub(r"\s*\[[^\]]*\.csproj\]$", "", l.strip()) for l in result.stdout.splitlines() if ": error " in l))
+        message = (f"{len(errors)} errors:\n  " + "\n  ".join(errors[:20])
+                   + ("\n  ..." if len(errors) > 20 else "")) if errors else result.stdout.strip()[-1000:]
+        with open(failed, "w", encoding="utf-8") as f:
+            f.write(message + "\n")
+        warn(f"could not compile {assembly.name} ({assembly.package}); its types stay unresolved. {message}")
         return None
     shutil.copyfile(built, dll)
     shutil.rmtree(project_dir, ignore_errors=True)
@@ -384,7 +679,7 @@ def build_dependencies(packages, engine, unity, refs):
     """Compiles the runtime assemblies of all dependency packages, in reference order."""
     versions = {name: version for name, (version, _) in packages.items()}
     plugins = [dll for _, folder in packages.values() for dll in precompiled_dlls(folder)]
-    assemblies = find_assemblies(packages)
+    assemblies, asmrefs = find_assemblies(packages)
     wanted = [a for a in assemblies if a.wanted()]
     if not wanted:
         return plugins
@@ -400,8 +695,28 @@ def build_dependencies(packages, engine, unity, refs):
         by_key[a.name] = a
         if a.guid:
             by_key["GUID:" + a.guid] = a
-    all_dirs = [a.dir for a in assemblies]
+    all_dirs = [a.dir for a in assemblies] + [folder for folder, _ in asmrefs]
     built, done = {}, set()
+
+    # Unity's analyzer scope: an analyzer below the folder of an asmdef applies to that assembly
+    # and to the assemblies that reference it; any other analyzer applies to all assemblies.
+    scoped_analyzers, global_analyzers = {}, []
+    for _, folder in packages.values():
+        for path in analyzer_dlls(folder):
+            owners = [a for a in assemblies if path.startswith(a.dir + os.sep)]
+            if owners:
+                owner = max(owners, key=lambda a: len(a.dir))
+                scoped_analyzers.setdefault(owner.name, []).append(path)
+            else:
+                global_analyzers.append(path)
+
+    def analyzers_of(assembly):
+        result = list(global_analyzers) + scoped_analyzers.get(assembly.name, [])
+        for key in assembly.data.get("references") or []:
+            dependency = by_key.get(key)
+            if dependency:
+                result += scoped_analyzers.get(dependency.name, [])
+        return list(dict.fromkeys(result))
 
     def build(assembly):
         if assembly.name in done:
@@ -414,14 +729,21 @@ def build_dependencies(packages, engine, unity, refs):
                 dll = build(dependency)
                 if dll:
                     references.append(dll)
-        sources = assembly_sources(assembly, all_dirs)
+        sources = folder_sources(assembly.dir, all_dirs)
+        for folder, reference in asmrefs:
+            if by_key.get(reference) is assembly:
+                sources += folder_sources(folder, all_dirs)
         if not sources:
             return None
-        version = versions[assembly.package]
+        version, package_dir = packages[assembly.package]
         out_dir = os.path.join(refs, "lib", unity, f"{assembly.package}@{version}")
         work_dir = os.path.join(refs, "obj", unity, f"{assembly.package}@{version}")
+        # DLLs and .failed files of the old, unkeyed cache layout.
+        for old in glob.glob(os.path.join(out_dir, "*.dll")) + glob.glob(os.path.join(out_dir, "*.dll.failed")):
+            os.remove(old)
         defines = unity_defines(unity) + BASE_DEFINES + version_defines(assembly.data, unity, versions)
-        dll = compile_assembly(assembly, sources, references, defines, out_dir, work_dir)
+        dll = compile_assembly(assembly, package_dir, sources, references, analyzers_of(assembly), defines,
+                               out_dir, work_dir)
         if dll:
             built[assembly.name] = dll
         return dll
@@ -465,9 +787,18 @@ def xref_maps(unity, packages, refs):
     folder = os.path.join(refs, "xref")
     base = f"{DOCS}/{unity}/Documentation/ScriptReference/"
     maps.append(fetch_xref_map(base + "xrefmap.yml", base, os.path.join(folder, f"unity-{unity}.yml")))
-    for name, (version, _) in sorted(packages.items()):
+    for name, (version, package_dir) in sorted(packages.items()):
         short = f"{name}@{major_minor(version)}"
-        base = f"{DOCS}/Packages/{short}/"
+        source = package_source(package_dir)
+        if source.get("registry", REGISTRIES[0]) == REGISTRIES[0] and "git" not in source:
+            base = f"{DOCS}/Packages/{short}/"
+        else:
+            # Other packages: the xref map of a docfx site at their documentationUrl, if they have one.
+            url = urllib.parse.urlsplit(load_json(os.path.join(package_dir, "package.json")).get("documentationUrl") or "")
+            if url.scheme not in ("http", "https") or not url.netloc:
+                continue
+            path = url.path if url.path.endswith("/") or "." not in url.path.rsplit("/", 1)[-1] else url.path.rsplit("/", 1)[0]
+            base = f"{url.scheme}://{url.netloc}{path.rstrip('/')}/"
         maps.append(fetch_xref_map(base + "xrefmap.yml", base, os.path.join(folder, f"{short}.yml")))
     return [m for m in maps if m]
 
@@ -508,6 +839,8 @@ def main():
                         help="Editor/Data/Managed of a Unity install (default: <refs>/editor/<unity>)")
     parser.add_argument("--default-unity", default=os.environ.get("UNITY_DEFAULT_VERSION") or DEFAULT_UNITY,
                         help="Unity version for packages without a \"unity\" field")
+    parser.add_argument("--packages", default=os.path.join(here, "..", "packages.txt"),
+                        help="package repositories to fetch dependencies from when no registry has them")
     parser.add_argument("--print-unity", action="store_true")
     parser.add_argument("--print-name", action="store_true")
     parser.add_argument("--print-version", action="store_true")
@@ -535,7 +868,7 @@ def main():
     engine = editor_references(args.editor_managed or os.path.join(refs, "editor", unity))
     if not engine:
         warn(f"no Unity {unity} Editor assemblies found; UnityEngine types stay unresolved")
-    packages = resolve_dependencies(manifest, refs)
+    packages = resolve_dependencies(manifest, refs, args.packages)
     references = engine + build_dependencies(packages, engine, unity, refs)
     if package_dir:
         references += precompiled_dlls(package_dir)
