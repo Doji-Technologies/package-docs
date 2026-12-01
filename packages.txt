@@ -4,9 +4,13 @@ https://github.com/julienkay/tools.doji.midas
 https://github.com/Doji-Technologies/tools.doji.convexify
 https://github.com/julienkay/tools.doji.mobilesam
 https://github.com/Doji-Technologies/com.doji.wix
-https://github.com/julienkay/com.doji.safetensors
+https://github.com/julienkay/tools.doji.formats.safetensors
 https://github.com/julienkay/tools.doji.package-authoring
 https://github.com/julienkay/tools.doji.formats.onnx
 https://github.com/julienkay/tools.doji.onnx-model-loader
 https://github.com/julienkay/tools.doji.model-hub
 https://github.com/julienkay/tools.doji.downloads
+https://github.com/julienkay/tools.doji.formats.gguf
+https://github.com/julienkay/tools.doji.tokenizers
+https://github.com/julienkay/tools.doji.sentis-utils
+https://github.com/julienkay/tools.doji.pngcs
