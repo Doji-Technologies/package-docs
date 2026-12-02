@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Namespace Doji.ONNX </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Namespace Doji.ONNX ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://www.doji-tech.com/">
+                <img id="logo" class="svg" src="../images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.ONNX">
+
+  <h1 id="Doji_ONNX" data-uid="Doji.ONNX" class="text-break">Namespace Doji.ONNX</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+    <h3 id="classes">
+Classes
+</h3>
+      <h4><a class="xref" href="Doji.ONNX.AttributeProto.html">AttributeProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.AttributeProto.Types.html">AttributeProto.Types</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.DeviceConfigurationProto.html">DeviceConfigurationProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.FunctionProto.html">FunctionProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.GraphProto.html">GraphProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.IntIntListEntryProto.html">IntIntListEntryProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.ModelProto.html">ModelProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.NodeDeviceConfigurationProto.html">NodeDeviceConfigurationProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.NodeProto.html">NodeProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxExternalDataReader.html">OnnxExternalDataReader</a></h4>
+      <section><p>Reads external tensor data for one model. Each external file is validated
+and opened once, then reused for every tensor stored in it. Dispose the
+reader to close the files. Not thread-safe: use one reader per thread.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxModelData.html">OnnxModelData</a></h4>
+      <section><p>Managed model metadata with deferred, borrowed tensor data. Use it when tensor
+bytes should go straight to their final storage instead of into TensorProto lists.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxModelDimension.html">OnnxModelDimension</a></h4>
+      <section><p>One dimension of an ONNX input shape.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxModelInputSignature.html">OnnxModelInputSignature</a></h4>
+      <section><p>One tensor input of an ONNX graph.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxModelSignature.html">OnnxModelSignature</a></h4>
+      <section><p>The runtime inputs of an ONNX graph, as read by <a class="xref" href="Doji.ONNX.OnnxModelSignatureReader.html">OnnxModelSignatureReader</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxModelSignatureReader.html">OnnxModelSignatureReader</a></h4>
+      <section><p>Reads the graph inputs, weight sizes, and operator types of an ONNX model without loading
+weights or node payloads.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxTensorData.html">OnnxTensorData</a></h4>
+      <section><p>The deferred data of one TensorProto. Decoded data uses the raw_data layout:
+row-major elements, little-endian, 4-bit types packed two per byte.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OnnxWeightBytes.html">OnnxWeightBytes</a></h4>
+      <section><p>The total initializer size of one data type.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.OperatorSetIdProto.html">OperatorSetIdProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.ProtoBytesExtensions.html">ProtoBytesExtensions</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.ProtoReader.html">ProtoReader</a></h4>
+      <section><p>Reads protobuf wire-format primitives from a stream.</p>
+</section>
+      <h4><a class="xref" href="Doji.ONNX.ShardedDimProto.html">ShardedDimProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.ShardingSpecProto.html">ShardingSpecProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.SimpleShardedDimProto.html">SimpleShardedDimProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.SparseTensorProto.html">SparseTensorProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.StringStringEntryProto.html">StringStringEntryProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorAnnotation.html">TensorAnnotation</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorProto.html">TensorProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorProto.Types.html">TensorProto.Types</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorProto.Types.Segment.html">TensorProto.Types.Segment</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorShapeProto.html">TensorShapeProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorShapeProto.Types.html">TensorShapeProto.Types</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorShapeProto.Types.Dimension.html">TensorShapeProto.Types.Dimension</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TrainingInfoProto.html">TrainingInfoProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.html">TypeProto</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.Types.html">TypeProto.Types</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.Types.Map.html">TypeProto.Types.Map</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.Types.Optional.html">TypeProto.Types.Optional</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.Types.Sequence.html">TypeProto.Types.Sequence</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.Types.SparseTensor.html">TypeProto.Types.SparseTensor</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.Types.Tensor.html">TypeProto.Types.Tensor</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.ValueInfoProto.html">ValueInfoProto</a></h4>
+      <section></section>
+    <h3 id="structs">
+Structs
+</h3>
+      <h4><a class="xref" href="Doji.ONNX.ExternalTensorRange.html">ExternalTensorRange</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorPayloadRange.html">TensorPayloadRange</a></h4>
+      <section><p>A length-delimited payload excludes its prefix; scalar payloads exclude the field tag.</p>
+</section>
+    <h3 id="enums">
+Enums
+</h3>
+      <h4><a class="xref" href="Doji.ONNX.AttributeProto.Types.AttributeType.html">AttributeProto.Types.AttributeType</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.OperatorStatus.html">OperatorStatus</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.SimpleShardedDimProto.DimOneofCase.html">SimpleShardedDimProto.DimOneofCase</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorProto.Types.DataLocation.html">TensorProto.Types.DataLocation</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorProto.Types.DataType.html">TensorProto.Types.DataType</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TensorShapeProto.Types.Dimension.ValueOneofCase.html">TensorShapeProto.Types.Dimension.ValueOneofCase</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.TypeProto.ValueOneofCase.html">TypeProto.ValueOneofCase</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.ONNX.Version.html">Version</a></h4>
+      <section></section>
+
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Editor Surfaces </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Editor Surfaces ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="editor-surfaces">Editor Surfaces</h1>
+
+<p>AI Model Hub has four places in the Editor:</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Open with</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model Hub</td>
+<td><code>Window &gt; AI Model Hub</code></td>
+<td>See every model the project needs, download and convert them, choose optional files, change conversion settings, and choose how builds deliver each model.</td>
+</tr>
+<tr>
+<td>Setup prompt</td>
+<td>Opens by itself</td>
+<td>Download and convert the models that installed packages need, in one click.</td>
+</tr>
+<tr>
+<td>Load prompt</td>
+<td>Opens when code loads a model the project does not have</td>
+<td>Add the model to the project manifest and download it.</td>
+</tr>
+<tr>
+<td>Project Settings</td>
+<td><code>Project Settings &gt; Doji &gt; AI &gt; AI Model Hub</code></td>
+<td>Add models this project needs directly, choose how builds deliver models, and see the folders in use.</td>
+</tr>
+<tr>
+<td>Preferences</td>
+<td><code>Preferences &gt; Doji &gt; AI &gt; AI Model Hub</code></td>
+<td>Choose the download cache and the folder of converted models for your user account.</td>
+</tr>
+<tr>
+<td>Manifest Inspector</td>
+<td>Select an <code>model-hub-manifest.json</code> or a project manifest asset</td>
+<td>Edit the model list of a package or a project manifest asset.</td>
+</tr>
+</tbody>
+</table>
+<p>Scripts, CI, and coding agents do the same work from a terminal with the Unity CLI. See <a href="command-line.html">Command Line and CI</a>.</p>
+<h2 id="model-hub">Model Hub</h2>
+<p><img src="../images/manual/model-hub-overview.webp" alt="Model Hub with four Ready models and sentis-midas selected. The details on the right show the model ID, the files, the download size, the format ONNX and Sentis files, the In builds field set to Download at runtime, and the two manifests that use the model."></p>
+<p>The narrow column on the left switches what the list shows, like the sidebar in Package Manager:</p>
+<ul>
+<li><strong>In Project</strong>: the models this project's manifests list. The number is the model count.</li>
+<li><strong>Model Cache</strong>: the models downloaded on this machine, to add to this project. The number is the cached model count. See <a href="#model-cache">Model Cache</a>.</li>
+</ul>
+<p>In <strong>In Project</strong>, the list shows one row per Hugging Face model and version. A model appears once, even when several packages or project manifests use it. Rows are grouped:</p>
+<ul>
+<li><strong>Manifest errors</strong>: manifests that AI Model Hub could not read. Their models are skipped until the manifest is fixed.</li>
+<li><strong>Needs action</strong>: models to download, convert, update, or fix. Errors are listed first.</li>
+<li><strong>Ready</strong>: models this project can load.</li>
+</ul>
+<p>Each row shows the model name, its owner on Hugging Face, the manifests that use it, and a size. The size is the download size for models that are not ready yet, and the size of the Sentis models for ready models. Use <strong>Search models</strong> to filter by model name, model id, or package name. The arrow keys move the selection.</p>
+<h3 id="status-and-actions">Status and actions</h3>
+<p>The details pane shows the status and the next action for the selected model.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready</td>
+<td>Ready to use. A dependency on <code>.sentis</code> files is ready as soon as it is downloaded. If some ONNX files could not be converted, a warning lists them; the other files are converted.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Not downloaded</td>
+<td>The selected files are not in the download cache.</td>
+<td><strong>Download</strong> downloads them, then converts the ONNX files. The button shows the download size when it is known.</td>
+</tr>
+<tr>
+<td>Needs conversion</td>
+<td>The files are downloaded, but ONNX files need converting to Sentis for this project: for the first time, after a change of their import settings, or after a Sentis update with a new model format. The details say which.</td>
+<td><strong>Convert</strong></td>
+</tr>
+<tr>
+<td>Setting up</td>
+<td>The files are downloaded and every converted model exists. AI Model Hub finishes the setup by itself; the status shows only for a moment.</td>
+<td><strong>Finish</strong> does it now.</td>
+</tr>
+<tr>
+<td>Update needed</td>
+<td>More files are selected than were downloaded, or AI Model Hub needs the model's file list to check a download made by another tool.</td>
+<td><strong>Update</strong> downloads the missing files, then converts the ONNX files.</td>
+</tr>
+<tr>
+<td>Needs repair</td>
+<td>The download cache on disk is damaged, for example a revision file that cannot be read.</td>
+<td><strong>Repair</strong> downloads the files again. The button shows the download size when it is known.</td>
+</tr>
+<tr>
+<td>Choose files</td>
+<td>All model files of this dependency are optional, and the project uses none.</td>
+<td><strong>Choose Files</strong> points to the optional files list.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>The setup failed, or the file selection is invalid, for example a dependency on all files of a model with both ONNX and Sentis files. The details explain why.</td>
+<td><strong>Try Again</strong></td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>Manifests request different versions of the same model.</td>
+<td>None. Change the manifests so they use one version.</td>
+</tr>
+</tbody>
+</table>
+<p>Converting a large ONNX file takes CPU, memory, and time, so AI Model Hub converts only when you ask: with <strong>Convert</strong>, the setup prompt, <strong>Apply &amp; Convert</strong> in the Files tab, or a build. Everything else it does by itself. When a model's files are downloaded and its converted models already exist, for example because another project on this machine converted them with the same settings, the model is ready without a prompt.</p>
+<p>The toolbar button runs every pending model. It says <strong>Download All</strong> when a model needs a download, <strong>Convert All</strong> when the models only need converting, and <strong>Set Up All</strong> otherwise. It is hidden when nothing is pending. AI Model Hub never starts a download on its own; every download starts from one of these buttons or the setup prompt.</p>
+<p>While a download or conversion runs, a bar under the toolbar shows the current model and progress. <strong>Cancel</strong> stops it. Files that finished downloading stay in the cache.</p>
+<p>Under the model name, the header shows the model id, then three links:</p>
+<ul>
+<li><strong>Model card</strong> opens the model page on Hugging Face.</li>
+<li><strong>Files</strong> opens the model's files at the resolved commit.</li>
+<li><strong>License</strong> names the license that the model card declares, for example <strong>License: mit</strong>. It opens the license text: the link the model card gives, else a <code>LICENSE</code> file at the top of the model, else the model card. <strong>No license</strong> means the model card declares none. Check the model card before you use or ship such a model. The license is read from Hugging Face with the file list, so it can show <strong>License</strong> without a name until that lookup is done.</li>
+</ul>
+<p>More actions:</p>
+<ul>
+<li><strong>Show Manifest</strong> selects the manifest that declares the model. When several manifests use the model, a menu lists them.</li>
+<li>The <code>⋮</code> menu next to it has <strong>Check for Updates…</strong>, <strong>Open on Hugging Face</strong>, <strong>Copy Model ID</strong>, <strong>Pull into Project</strong>, <strong>Remove from Project</strong>, and <strong>Remove from Cache</strong>.
+<ul>
+<li><strong>Check for Updates…</strong> appears when a manifest pins the model to one version. It asks Hugging Face for the newest version of the model's main branch. When there is one, <strong>Update</strong> writes it to every manifest this project can edit, then downloads and sets it up. An installed package keeps its version until you update the package in Package Manager.</li>
+<li><strong>Pull into Project</strong> copies the model's Sentis files into <code>Assets/StreamingAssets/model-hub/models/&lt;owner&gt;/&lt;name&gt;/</code>. Builds and Play mode then use the copies. When copies exist, the item is <strong>Remove Pulled Copies</strong>. See <a href="import-cache-runtime.html#pull-into-project">Pull into project</a>.</li>
+<li><strong>Remove from Project</strong> deletes this project's records and pulled copies. Downloaded files and converted models stay in the shared folders, so the model is ready again without a conversion.</li>
+<li><strong>Remove from Cache</strong> deletes the downloaded files from the shared Hugging Face cache on this machine. Other Unity projects and Python tools that use this cache must download the model again. Files that another version of the model still uses are kept.</li>
+</ul>
+</li>
+<li><strong>+ Add Model</strong> in the toolbar adds a Hugging Face model to the project manifest or to the manifest of a local package. See <a href="#add-a-model">Add a model</a>.</li>
+</ul>
+<h3 id="overview-tab">Overview tab</h3>
+<p>The <strong>Optional files</strong> section appears when a manifest marks files as optional. Turn on the files this project needs. AI Model Hub writes them to the project manifest, <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>. Commit that file so your team gets the same files.</p>
+<p>A file the project manifest lists is used for every package that declares it optional. Files that are off are not downloaded, converted, or counted in status.</p>
+<p><strong>Details</strong> shows the model id, how many of the model's files are selected, the download size, and:</p>
+<ul>
+<li><strong>Format</strong>: <strong>Sentis, used as downloaded</strong>, <strong>ONNX, converted to Sentis</strong>, or <strong>ONNX and Sentis files</strong>, from the selected model files.</li>
+<li><strong>In this project</strong>: how many Sentis models the project can load.</li>
+<li><strong>In builds</strong>: how builds deliver this model. <strong>Project default</strong> follows Project Settings. <strong>Bundle in the build</strong> adds the Sentis model to the build. <strong>Download at runtime</strong> makes players download it on first use, at the commit tested in this project. See <a href="import-cache-runtime.html#builds">Builds</a>.</li>
+</ul>
+<p><strong>Used by</strong> lists every manifest that declares the model, with its scope (all files, or the number of required and optional files). <strong>Manifest</strong> selects that manifest. When the model has a version conflict, each row also says how to fix it for that kind of manifest.</p>
+<h3 id="files-tab">Files tab</h3>
+<p><img src="../images/manual/model-hub-files.webp" alt="Files tab with the MiDaS ONNX file expanded. It shows the quantization setting, the input shape 1 × 3 × 256 × 256, where the settings come from, the weight sizes, and the downloaded file and converted model."></p>
+<p>The <strong>Files</strong> tab lists the files the project uses from the model. <strong>Show unused</strong> also lists files that no manifest selects.</p>
+<p>Expand an ONNX file to change how AI Model Hub converts it. <code>.sentis</code> files have no conversion settings.</p>
+<ul>
+<li><strong>Quantization</strong>: <code>None</code>, <code>Float16</code>, or <code>UInt8</code>. Lower precision makes the converted model smaller and can reduce accuracy. See <a href="manifest-reference.html#choosing-quantization">Choosing Quantization</a>.</li>
+<li><strong>Input shapes</strong>: each model input with its dimensions. Fixed dimensions are shown as values. Dynamic dimensions have a field: enter a size to fix it at conversion, or <code>-1</code> to keep it dynamic. Dimensions with the same name share one value.</li>
+<li><strong>Settings from</strong>: <code>Project Override</code>, <code>Manifest: &lt;owner&gt;</code> when a manifest sets <code>conversion</code> for the file, or <code>Built-in Default</code>. When manifests set different settings, it shows <code>Built-in Default (manifests disagree: ...)</code>. See <a href="manifest-reference.html#conversion-settings">Conversion Settings</a>.</li>
+<li><strong>Source weights</strong>: the weight size of the downloaded ONNX file per data type, for example <code>120 MB Float16</code>.</li>
+<li><strong>Converted weights</strong>: the weight size after import and after quantization, for example <code>240 MB → 120 MB</code>.</li>
+<li>A note when the setting does not fit the file: an error when the file uses quantized ONNX operators that cannot be converted, or advice to choose <code>Float16</code> when the source weights are float16 and quantization is <code>None</code>.</li>
+<li><strong>Location</strong>: the downloaded file and the converted Sentis model. The folder button shows each in Explorer (or Finder).</li>
+</ul>
+<p>After a change, a bar at the bottom offers <strong>Revert</strong> and <strong>Apply &amp; Convert</strong>. Apply saves the settings as a project override and converts the model again. Bundled builds use the new conversion; players that download the model convert it with the same settings. If you switch to another model or tab with unapplied changes, AI Model Hub asks whether to apply or discard them.</p>
+<h3 id="storage-tab">Storage tab</h3>
+<p><img src="../images/manual/model-hub-storage.webp" alt="Storage tab showing 126.6 MB in the download cache and 63.2 MB of converted models, with one bar per file."></p>
+<p>The <strong>Storage</strong> tab shows disk usage in two places:</p>
+<ul>
+<li><strong>Download cache</strong>: the downloaded files on this machine. All projects share this cache.</li>
+<li><strong>Converted</strong>: the Sentis models converted from this model's ONNX files. All projects share them. <code>.sentis</code> files are not converted: they are used as downloaded.</li>
+</ul>
+<p>The folder button on each card opens its folder in Explorer (or Finder). Hover a card's title for what it holds.</p>
+<p><strong>By file</strong> compares the size of each downloaded file with the size of its Sentis model.</p>
+<h3 id="model-cache">Model Cache</h3>
+<p><img src="../images/manual/model-hub-model-cache.webp" alt="Model Cache view with SmolLM2-135M-Instruct-onnx selected under Not in this project. The details show the Add to Project button, the start of the model card with Show more, and the size, versions, and model files in the cache."></p>
+<p><strong>Model Cache</strong> lists the models in the Hugging Face cache on this machine: models from this project, from other Unity projects, and from Python tools. Models this project does not use come first.</p>
+<p>The header shows the same <strong>Model card</strong>, <strong>Files</strong>, and <strong>License</strong> links as in <strong>In Project</strong>. The license comes from the model card's metadata. The details show the start of the model card (<code>README.md</code>) as plain text. <strong>Show more</strong> shows the whole card. AI Model Hub reads the card from the cache when it was downloaded, else from Hugging Face.</p>
+<p><img src="../images/manual/model-hub-add-cached-model.webp" alt="Add popup for a cached model, with Add to set to This project and Files set to the 2 cached model files."></p>
+<p><strong>Add to Project…</strong> opens a popup that lists the model in a manifest, without downloading it again:</p>
+<ul>
+<li><strong>Add to</strong>: <strong>This project</strong> writes the project manifest in <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>. A package in this project's <code>Packages</code> folder, for example a package in development, writes that package's <code>model-hub-manifest.json</code>.</li>
+<li><strong>Files</strong>: the cached <code>.onnx</code> and <code>.sentis</code> files of the cached <code>main</code> branch, or else of the first cached branch or tag. The manifest pins that version. <strong>Choose…</strong> picks other files from the model's file list on Hugging Face; files that are not cached are downloaded.</li>
+</ul>
+<p>After <strong>Add to Project</strong>, Model Hub switches to <strong>In Project</strong> and selects the model. A model whose files are all cached and whose converted models exist is ready at once; ONNX files that were never converted for these settings show <strong>Needs conversion</strong>.</p>
+<p>For a model this project uses already, <strong>Show in Project</strong> selects it in <strong>In Project</strong>, and <strong>Add to Package…</strong> lists it in a package in this project's <code>Packages</code> folder.</p>
+<p><strong>In the cache</strong> shows the size, the number of versions in the cache, and the cached model files, with <strong>Show in Explorer</strong> (or Finder), <strong>Open Disk Usage</strong>, and <strong>Remove from Cache</strong>.</p>
+<h3 id="model-cache-disk-usage">Model Cache Disk Usage</h3>
+<p><img src="../images/manual/model-hub-disk-usage.webp" alt="Model Cache Disk Usage window with a treemap of every model in the download cache. Models this project uses are blue, models it does not use are gray, and partial downloads are orange."></p>
+<p>The <strong>Model Cache Disk Usage</strong> window draws a map of the space every model in the cache takes. Datasets and spaces in the cache show too, marked as such. Open it with <code>Tools &gt; Doji &gt; AI Model Hub &gt; Model Cache Disk Usage</code>, with <strong>Open Disk Usage</strong> in a cached model's details, or by right-clicking <strong>Model Cache</strong> in Model Hub. The window rescans the cache when it gets focus; the refresh button scans it again.</p>
+<p>The map draws one tile per model, sized by disk usage. <strong>Files</strong> splits each model into one tile per file. Colors:</p>
+<ul>
+<li><strong>Used by this project</strong> (blue): a model one of this project's manifests lists.</li>
+<li><strong>Not used by this project</strong> (gray): anything else in the cache, including datasets and spaces.</li>
+<li><strong>Partial downloads</strong> (yellow): files left by interrupted downloads. In the Models view they show as a strip at the bottom of the tile.</li>
+</ul>
+<p>Select a tile to see its size, partial downloads, and the number of versions in the cache. Actions:</p>
+<ul>
+<li><strong>Show in Model Hub</strong> selects the model in <strong>In Project</strong>, for models this project uses. For other models, <strong>Show in Model Cache</strong> selects it in <strong>Model Cache</strong>, to add it to the project.</li>
+<li><strong>Delete Partial Downloads</strong> deletes the partial files only.</li>
+<li><strong>Remove from Cache</strong> deletes the model with all its versions and partial downloads. Other Unity projects and Python tools that use the cache must download it again. Converted models stay usable.</li>
+</ul>
+<p>Removing is not possible while AI Model Hub downloads or converts models, or while another program downloads a file of that model.</p>
+<h3 id="add-a-model">Add a model</h3>
+<p><img src="../images/manual/add-model-popup.webp" alt="Add a model popup with a pasted Hugging Face URL and a green check: found on Hugging Face, ONNX + Sentis. Add to is This project. Under Files, a warning says the model has ONNX and Sentis files, so choose the files you use."></p>
+<p><strong>+ Add Model</strong> opens a small form:</p>
+<ol>
+<li>Enter a model id such as <code>julienkay/sentis-MiDaS</code>, or paste the model's Hugging Face URL.</li>
+<li>AI Model Hub checks that the model exists on Hugging Face and shows its format: <strong>ONNX</strong>, <strong>Sentis</strong>, <strong>ONNX + Sentis</strong>, or <strong>No model files</strong>. <strong>Add</strong> stays disabled until the check passes.</li>
+<li>In <strong>Add to</strong>, choose <strong>This project</strong> or a package in the project's <code>Packages</code> folder.</li>
+<li>Optionally use <strong>Choose…</strong> to select files. The default is all files. A model with both ONNX and Sentis files needs a file selection. A model without <code>.onnx</code> or <code>.sentis</code> files cannot be added with all files.</li>
+</ol>
+<h2 id="setup-prompt">Setup prompt</h2>
+<p><img src="../images/manual/setup-prompt.webp" alt="Setup prompt titled &quot;This project needs 4 AI models&quot;. Each row shows a model, the package that needs it, a Model card link, a license link, and the download size. The primary button says Download &amp; Convert All · 149.9 MB."></p>
+<p>When packages need models that must be downloaded or converted, AI Model Hub opens this prompt once per Editor session. It lists each model with the packages that need it, and its download size when known, or <strong>Convert</strong> when the files are already downloaded. Each model has a <strong>Model card</strong> link and a <strong>License</strong> link that names the license the model card declares, as in Model Hub. Check the licenses before you download.</p>
+<p>The text above the list says what the button costs: the download into the shared cache, the conversion to Sentis, which takes CPU, memory, and time for large models, and why a downloaded model converts again, such as a Sentis update with a new model format.</p>
+<ul>
+<li>The primary button starts the work and opens Model Hub to show progress. It says <strong>Download</strong>, <strong>Convert</strong>, or <strong>Download &amp; Convert</strong>, with <strong>All</strong> for several models, and shows the total download size when every size is known.</li>
+<li><strong>Open Model Hub</strong> opens Model Hub without starting anything.</li>
+<li><strong>Later</strong> closes the prompt.</li>
+</ul>
+<p>Models whose files are downloaded and whose converted models exist do not open the prompt: AI Model Hub sets them up by itself. Models that only have optional files, of which the project uses none, do not open it either. When the only problem is a version conflict, the prompt offers <strong>Open Model Hub</strong> instead.</p>
+<h2 id="load-prompt">Load prompt</h2>
+<p><img src="../images/manual/load-prompt-add.webp" alt="Load prompt titled &quot;Add AI models to this project?&quot; with one card for onnx-community/depth-anything-v2-small: 1 file, 94.5 MB to download. The primary button says Add to Project and Download · 94.5 MB."></p>
+<p>When code in the Editor loads a file that no manifest lists, or a listed file that is not downloaded yet, AI Model Hub opens the load prompt. It never blocks the Editor. Batch mode never opens it. One card per model shows what is missing and the size to download. AI Model Hub reads both from Hugging Face while the prompt is open. A model that does not exist, a missing file, or no network shows the reason on the card.</p>
+<ul>
+<li><p>The primary button says <strong>Add to Project and Download</strong>, <strong>Add to Project</strong> when every file is in the cache already, or <strong>Download</strong> when the manifests list every file. It writes the files to the project manifest, <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>, and starts the download. Commit that file so your team gets the same files.</p>
+</li>
+<li><p><strong>Choose Files…</strong> appears when the code named no files. Check the files to add.</p>
+<p><img src="../images/manual/load-prompt-choose-files.webp" alt="Load prompt card that says &quot;Choose the files to use&quot;, with a Choose Files… button."></p>
+</li>
+<li><p><strong>Add to</strong> appears when the code of a package in this project's <code>Packages</code> folder loads files that its manifest does not declare. Choose the package to ship the files with it, or <strong>This project</strong>.</p>
+<p><img src="../images/manual/load-prompt-package.webp" alt="Load prompt card with the Add to field set to Depth Estimation (com.example.depth), and the primary button Add to Package and Download · 47.3 MB."></p>
+</li>
+<li><p><strong>Open in AI Model Hub</strong> opens Model Hub.</p>
+</li>
+<li><p><strong>Cancel</strong>, or closing the prompt, fails the load. The prompt does not ask again for these models until you restart the Editor.</p>
+</li>
+</ul>
+<p>The prompt adds only the files that the code asked for. An optional model that a package declares needs no file choice: the prompt adds it with the files the package requires. A model that a package declares follows that package's version. Another model is pinned to the version that the prompt showed.</p>
+<p>When Hugging Face does not answer, a card shows the files in the download cache, and offers only those. See <a href="import-cache-runtime.html#load-a-model-the-project-does-not-list">Load a model the project does not list</a>.</p>
+<h2 id="project-settings">Project Settings</h2>
+<p><img src="../images/manual/project-settings.webp" alt="Project Settings page with the Project models table, the In builds setting, and one row per folder: its path, the environment variable that set it, and the free space on its drive."></p>
+<p><strong>Project models</strong> lists the models this project declares itself, in addition to the ones packages bring. It is stored in:</p>
+<pre><code class="lang-text">ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json
+</code></pre>
+<p>The table works like the <a href="#manifest-inspector">manifest Inspector</a>.</p>
+<p><strong>In builds</strong> sets how builds deliver models by default: <strong>Bundle in the build</strong> or <strong>Download at runtime</strong>. Model Hub can override it per model. See <a href="import-cache-runtime.html#builds">Builds</a>.</p>
+<p><strong>Folders</strong> shows the download cache and the folder of converted models. The tag names what set each folder: an environment variable, <strong>Preferences</strong>, or <strong>Default</strong>. The bar shows how full its drive is. The folder button opens it in the file browser. Hover a name, tag, or bar for details. Change the folders in <strong>Preferences</strong>.</p>
+<h3 id="preferences">Preferences</h3>
+<p><img src="../images/manual/preferences.webp" alt="Preferences page with the Download cache and the Converted models folders. Each shows the folder in use, what set it, and the free space, above the Default and Custom folder choice."></p>
+<p><code>Preferences &gt; Doji &gt; AI &gt; AI Model Hub</code> sets the folders for your user account, for every project. A change applies at once.</p>
+<ul>
+<li><strong>Download cache</strong>: <strong>Hugging Face default (shared with Python)</strong> uses the same folder as the <code>huggingface_hub</code> Python library: <code>HF_HUB_CACHE</code>, then <code>HF_HOME/hub</code>, then <code>~/.cache/huggingface/hub</code>. Models downloaded by Python tools are then reused in Unity, and the other way round. <strong>Custom folder</strong> uses a folder you choose. On Windows, <strong>Also set it for Python</strong> sets <code>HF_HOME</code> (or <code>HF_HUB_CACHE</code>) for your user account after asking, so Python uses the same folder.</li>
+<li><strong>Converted models</strong>: the Sentis models converted from ONNX, and the index of the download cache. The default follows <code>DOJI_MODEL_HUB_DATA_ROOT</code>, else a per-user folder.</li>
+</ul>
+<p>When you change a folder, AI Model Hub offers to move what is in the old one. On the same drive it renames the folders at once. On another drive it copies the files, checks them, and then asks before it deletes the old folder.</p>
+<p><code>HF_HOME</code> moves the whole Hugging Face folder: the download cache in <code>hub</code>, the Xet cache, and the login from <code>hf auth login</code>. <code>HF_HUB_CACHE</code> moves only the download cache. <strong>Also set it for Python</strong> sets <code>HF_HOME</code> when the folder you choose is named <code>hub</code>, so everything stays in one place.</p>
+<p>AI Model Hub downloads public models and uses no login. Python tools do: after you set <code>HF_HOME</code>, they look for the login in the new folder. Run <code>hf auth login</code> again, or move <code>token</code> and <code>stored_tokens</code> from <code>~/.cache/huggingface</code> into the <code>HF_HOME</code> folder.</p>
+<p>On Windows, Unity Hub passes the environment variables it started with to every Editor it opens. If you change <code>HF_HOME</code>, <code>HF_HUB_CACHE</code>, or <code>DOJI_MODEL_HUB_DATA_ROOT</code> while Unity Hub runs, the Editor keeps the old value, and AI Model Hub shows a warning. Quit Unity Hub, also from the system tray, and start it and the Editor again, or choose the folder here. On macOS, variables set in a shell profile never reach Unity Hub or the Editor; use the custom folder.</p>
+<p>A sync checks first that the download and the converted models fit on their drives. If not, it stops and names the space needed and free per drive.</p>
+<p>The page also shows the installed Sentis version and its model format. Sentis updates reuse converted models; AI Model Hub converts them again only when an update starts a new model format.</p>
+<h2 id="manifest-inspector">Manifest Inspector</h2>
+<p><img src="../images/manual/manifest-inspector.webp" alt="Manifest Inspector with two models, each with a files button and a green check, and the Add Model, Revert, and Apply buttons."></p>
+<p>Select an <code>model-hub-manifest.json</code> in a package, or a project manifest asset, to edit its models in the Inspector:</p>
+<ul>
+<li><strong>Model ID</strong>: <code>owner/name</code>. You can paste a Hugging Face URL; AI Model Hub keeps only the model id.</li>
+<li>The Inspector does not show the revision. A manifest keeps the revision it has; without one, AI Model Hub uses <code>main</code>. <strong>Check for Updates…</strong> in Model Hub moves a pinned version.</li>
+<li><strong>Files</strong>: <strong>All files</strong>, or a summary such as <code>1 + 3 optional</code>. Click it to open the file picker.</li>
+<li>The round badge shows whether the model id and revision exist on Hugging Face: a green check when found, <code>!</code> when not found, <code>…</code> while checking, and <code>?</code> when not checked yet.</li>
+<li><strong>+ Add Model</strong> adds a row, <code>−</code> removes one. <strong>Apply</strong> saves the manifest; <strong>Revert</strong> discards your changes. If you select another asset with unapplied changes, AI Model Hub asks whether to apply them.</li>
+</ul>
+<p>Manifests of installed packages are read-only. To edit one, embed the package in the project.</p>
+<p>If AI Model Hub already knows that a model id does not exist on Hugging Face, Model Hub hides that model and sync skips it until the manifest is fixed.</p>
+<h3 id="file-picker">File picker</h3>
+<p><img src="../images/manual/file-picker.webp" alt="File picker for julienkay/sentis-MiDaS. Two ONNX files are checked, each with a label; one of them is marked Optional. The footer shows 2 files, 1 optional, and the total size."></p>
+<p>The file picker lists the model's files at the selected revision, with their sizes:</p>
+<ul>
+<li>Check the files the manifest needs. With nothing checked, the manifest uses every file of the model.</li>
+<li><strong>Optional</strong> appears on checked files. Optional files are off until a project adds them in Model Hub.</li>
+<li><strong>Label</strong> appears on checked model files. Model pickers show it instead of the path, for example <code>MiDaS v2.1 Small (63 MB)</code>.</li>
+<li>Filter with the search field, or show <strong>All</strong>, <strong>Models</strong> (<code>.onnx</code> and <code>.sentis</code> files), or <strong>Selected</strong> files.</li>
+<li>The footer shows the number of files, how many are optional, and their total size. <strong>Use All Files</strong> clears the selection.</li>
+<li>If a selected file does not exist at the revision, the picker warns about it.</li>
+</ul>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

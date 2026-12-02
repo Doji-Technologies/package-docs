@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Namespace Doji.AI.ModelHub </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Namespace Doji.AI.ModelHub ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.ModelHub">
+
+  <h1 id="Doji_AI_ModelHub" data-uid="Doji.AI.ModelHub" class="text-break">Namespace Doji.AI.ModelHub</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+    <h3 id="classes">
+Classes
+</h3>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ConvertedModelInfo.html">ConvertedModelInfo</a></h4>
+      <section><p>One converted Sentis model in the converted folder of this machine or device.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ConvertedModelRecord.html">ConvertedModelRecord</a></h4>
+      <section><p>Describes one converted model next to its <code>.sentis</code> file.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ConvertedModelStore.html">ConvertedModelStore</a></h4>
+      <section><p>Converted Sentis models, shared by every project on this machine (or by the application on a device).
+A model is found by what produced it: the source file's etag, the converter and its version, and the
+conversion settings. It never goes into the Hugging Face cache, so Python tools never see it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.Hub.html">Hub</a></h4>
+      <section><p>Loads the models that packages declare in their AI Model Hub manifests. The same calls work in the Editor and in
+players, whether the project bundles a model or downloads it at runtime.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubModelAttribute.html">HubModelAttribute</a></h4>
+      <section><p>Shows a picker of one package's model files for a <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a> field, plus a choice for a
+model asset of your own. Without a package id, the picker lists the model files of every package.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubModelFile.html">HubModelFile</a></h4>
+      <section><p>One model file that a package declares and the project includes, for example a variant in a model picker.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html">HubModelLoader</a></h4>
+      <section><p>Loads the models of one package from the ways a user can name them: a file of the package's manifest, a file
+path of their own, a <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a>, or nothing for the package's default model. Packages
+keep one instance and call it from their factory methods. <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a> uses it for you.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></h4>
+      <section><p>A serializable choice of model: a file that a package declares in its AI Model Hub manifest, or a
+<a class="xref" href="Doji.AI.ModelHub.HubModelReference.html#Doji_AI_ModelHub_HubModelReference_ModelAsset">ModelAsset</a> of your own. Add <a class="xref" href="Doji.AI.ModelHub.HubModelAttribute.html">HubModelAttribute</a> to a field to show a picker of the
+package's model files in the Inspector.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubRepositoryPreview.html">HubRepositoryPreview</a></h4>
+      <section><p>A look at a repository on Hugging Face before the project uses it. <a class="xref" href="Doji.AI.ModelHub.HubRequest.html#Doji_AI_ModelHub_HubRequest_Select_System_String_System_Func_Doji_AI_ModelHub_HubRepositoryPreview_System_Threading_Tasks_Task_System_Collections_Generic_IReadOnlyList_System_String____">Select(string, Func&lt;HubRepositoryPreview, Task&lt;IReadOnlyList&lt;string&gt;&gt;&gt;)</a> receives it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubRequest.html">HubRequest</a></h4>
+      <section><p>One repository and the files a loader needs from it, for <a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_EnsureAvailableAsync_Doji_AI_ModelHub_HubRequest___">EnsureAvailableAsync(params HubRequest[])</a>.
+A loader that reads several files, or files of several repositories, names them all in one call, so the Editor
+asks once for everything that is missing.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.HubStorage.html">HubStorage</a></h4>
+      <section><p>Disk space AI Model Hub uses outside the Hugging Face cache. AI Model Hub never deletes these files on its own: the
+application or project decides when, for example after an Inference Engine update or an app update.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.LoadedModel.html">LoadedModel</a></h4>
+      <section><p>A model that <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html">HubModelLoader</a> loaded, with where it came from.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ModelDependencyDefinition.html">ModelDependencyDefinition</a></h4>
+      <section><p>Describes one exact file selected by a model dependency manifest entry.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ModelDependencyFileDefinition.html">ModelDependencyFileDefinition</a></h4>
+      <section><p>Describes one canonical HuggingFace model id that a Unity package requires from the Hub.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ModelFiles.html">ModelFiles</a></h4>
+      <section><p>Rules for model files: format by extension, ONNX companion files, and repository labels.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxConversionDiagnostic.html">OnnxConversionDiagnostic</a></h4>
+      <section><p>Stores one conversion warning or error in runtime-safe form.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxConversionRecipe.html">OnnxConversionRecipe</a></h4>
+      <section><p>Stores conversion settings that materially affect generated Sentis output.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxConversionRequest.html">OnnxConversionRequest</a></h4>
+      <section><p>Describes one ONNX conversion request so editor and future runtime paths can share one contract.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxConversionResult.html">OnnxConversionResult</a></h4>
+      <section><p>Describes one finished ONNX conversion.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxConversionSettings.html">OnnxConversionSettings</a></h4>
+      <section><p>Helpers for the conversion settings of ONNX files.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxModelInputSignature.html">OnnxModelInputSignature</a></h4>
+      <section><p>Describes one model input in lightweight string form for UI and stale hashing.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxModelSignature.html">OnnxModelSignature</a></h4>
+      <section><p>Describes lightweight signature data discovered for one ONNX model.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.OnnxStaticInputShapeOverride.html">OnnxStaticInputShapeOverride</a></h4>
+      <section><p>Overrides one input shape when dynamic ONNX dimensions need project-specific concrete values.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.PackageManifest.html">PackageManifest</a></h4>
+      <section><p>Declares the HuggingFace model dependencies required by one Unity package.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.PretrainedModelAttribute.html">PretrainedModelAttribute</a></h4>
+      <section><p>Names the package and default model of a <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a> class.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a></h4>
+      <section><p>A base class for a package's model class. It adds the <code>FromPretrained</code> factory methods, the default model,
+and the <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Backend">Backend</a> property, so the class only sets up and releases its own resources.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.PretrainedRepository.html">PretrainedRepository</a></h4>
+      <section><p>One model of one package in a <code>from_pretrained(...)</code> style API.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ProjectManifestAsset.html">ProjectManifestAsset</a></h4>
+      <section><p>Stores project-owned AI Model Hub dependencies as a Unity asset so non-package projects can declare models in-editor.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ProjectManifestFileAssetEntry.html">ProjectManifestFileAssetEntry</a></h4>
+      <section><p>Stores one selected repository file and whether project owners may opt into it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ProjectManifestInputShapeAssetEntry.html">ProjectManifestInputShapeAssetEntry</a></h4>
+      <section><p>Stores one recommended fixed input shape for an ONNX file.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ProjectManifestModelAssetEntry.html">ProjectManifestModelAssetEntry</a></h4>
+      <section><p>Stores one project-manifest model entry in Unity-serializable form.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeDataFile.html">RuntimeDataFile</a></h4>
+      <section><p>One file of a model that is not a model itself, such as <code>config.json</code> or a tokenizer file, addressed by its
+repository path. It reaches the device like the model's runtime models: bundled in StreamingAssets, or downloaded.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeInputShape.html">RuntimeInputShape</a></h4>
+      <section><p>One input shape setting of an ONNX conversion.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeModelEntry.html">RuntimeModelEntry</a></h4>
+      <section><p>One model of one package: its repository, pinned commit, delivery, and files.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeModelFile.html">RuntimeModelFile</a></h4>
+      <section><p>One loadable model file in the registry, addressed by the repository path the package declared.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeNotEnabledModel.html">RuntimeNotEnabledModel</a></h4>
+      <section><p>An optional model that a package declares and the project did not enable. It is neither bundled nor
+downloadable; the registry lists it only so that loading it fails with a message that says how to enable it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimePackageEntry.html">RuntimePackageEntry</a></h4>
+      <section><p>The models of one package.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeRegistry.html">RuntimeRegistry</a></h4>
+      <section><p>The runtime registry the build writes to <code>StreamingAssets/model-hub/model-hub-runtime.json</code>: every model of
+every package, and where its runtime models come from.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RuntimeSourceFile.html">RuntimeSourceFile</a></h4>
+      <section><p>One file that a downloaded model needs: the model itself or an ONNX companion file.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.SentisCompatibility.html">SentisCompatibility</a></h4>
+      <section><p>Decides which Inference Engine versions can reuse each other's converted models. Most updates do not change
+the serialized format: an older <code>.sentis</code> file is upgraded on load, and a newer one loads with a warning. So
+AI Model Hub converts again only when the installed version crosses a <b>format generation</b> listed here, not on
+every update.</p>
+</section>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+      <h4><a class="xref" href="Doji.AI.ModelHub.IOnnxModelConverter.html">IOnnxModelConverter</a></h4>
+      <section><p>Converts ONNX files to .sentis files. AI Model Hub uses <code>tools.doji.onnx-model-loader</code>, and
+<a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_RegisterOnnxConverter_Doji_AI_ModelHub_IOnnxModelConverter_System_String_">RegisterOnnxConverter(IOnnxModelConverter, string)</a> can set another converter.</p>
+</section>
+    <h3 id="enums">
+Enums
+</h3>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ModelDelivery.html">ModelDelivery</a></h4>
+      <section><p>How a model reaches the device.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.ModelFileFormat.html">ModelFileFormat</a></h4>
+      <section><p>What AI Model Hub does with one repository file. The extension decides it; repositories have no format of their own.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.ModelHub.RepositoryModelFormat.html">RepositoryModelFormat</a></h4>
+      <section><p>Which model formats a repository contains, for labels before anything is downloaded.</p>
+</section>
+
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

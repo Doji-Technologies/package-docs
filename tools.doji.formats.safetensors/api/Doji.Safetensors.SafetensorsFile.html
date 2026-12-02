@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SafetensorsFile </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SafetensorsFile ">
+    
+    <meta name="description" content="A safetensors file (the format of Hugging Face): the header is read when the file is opened, and the data of each tensor when you ask for it, straight into native memory.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.formats.safetensors">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.Safetensors.SafetensorsFile">
+
+
+
+  <h1 id="Doji_Safetensors_SafetensorsFile" data-uid="Doji.Safetensors.SafetensorsFile" class="text-break">Class SafetensorsFile</h1>
+  <div class="markdown level0 summary"><p>A safetensors file (the format of Hugging Face): the header is read when the file is opened, and the data of
+each tensor when you ask for it, straight into native memory.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">SafetensorsFile</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.Safetensors.html">Safetensors</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_Safetensors_SafetensorsFile_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SafetensorsFile</code></pre>
+  </div>
+  <h5 id="Doji_Safetensors_SafetensorsFile_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>The file is not kept open: each read opens it again, so a <a class="xref" href="Doji.Safetensors.SafetensorsFile.html">SafetensorsFile</a> needs no disposal.
+Shards of a model (<code>model-00001-of-00002.safetensors</code>) are separate files.</p>
+</div>
+  <h3 id="fields">Fields
+</h3>
+  <h4 id="Doji_Safetensors_SafetensorsFile_MaxHeaderSize" data-uid="Doji.Safetensors.SafetensorsFile.MaxHeaderSize">MaxHeaderSize</h4>
+  <div class="markdown level1 summary"><p>The largest header that is read, as in the safetensors library of Hugging Face.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const long MaxHeaderSize = 100000000</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_Safetensors_SafetensorsFile_DataOffset_" data-uid="Doji.Safetensors.SafetensorsFile.DataOffset*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_DataOffset" data-uid="Doji.Safetensors.SafetensorsFile.DataOffset">DataOffset</h4>
+  <div class="markdown level1 summary"><p>The position of the first byte of tensor data in the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long DataOffset { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_Metadata_" data-uid="Doji.Safetensors.SafetensorsFile.Metadata*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_Metadata" data-uid="Doji.Safetensors.SafetensorsFile.Metadata">Metadata</h4>
+  <div class="markdown level1 summary"><p>The <code><strong>metadata</strong></code> of the header: free-form strings, for example <code>&quot;format&quot;: &quot;pt&quot;</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, string&gt; Metadata { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_Path_" data-uid="Doji.Safetensors.SafetensorsFile.Path*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_Path" data-uid="Doji.Safetensors.SafetensorsFile.Path">Path</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Path { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_Tensors_" data-uid="Doji.Safetensors.SafetensorsFile.Tensors*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_Tensors" data-uid="Doji.Safetensors.SafetensorsFile.Tensors">Tensors</h4>
+  <div class="markdown level1 summary"><p>The tensors, in the order of their data in the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SafetensorsTensorInfo&gt; Tensors { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_Safetensors_SafetensorsFile_ContainsTensor_" data-uid="Doji.Safetensors.SafetensorsFile.ContainsTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_ContainsTensor_System_String_" data-uid="Doji.Safetensors.SafetensorsFile.ContainsTensor(System.String)">ContainsTensor(string)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ContainsTensor(string name)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">name</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_ElementSize_" data-uid="Doji.Safetensors.SafetensorsFile.ElementSize*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_ElementSize_Doji_Safetensors_SafetensorsDtype_" data-uid="Doji.Safetensors.SafetensorsFile.ElementSize(Doji.Safetensors.SafetensorsDtype)">ElementSize(SafetensorsDtype)</h4>
+  <div class="markdown level1 summary"><p>The size of one element of <code class="paramref">dtype</code> in bytes, 0 for <a class="xref" href="Doji.Safetensors.SafetensorsDtype.html#Doji_Safetensors_SafetensorsDtype_Unknown">Unknown</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int ElementSize(SafetensorsDtype dtype)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsDtype.html">SafetensorsDtype</a></td>
+        <td><span class="parametername">dtype</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_GetTensor_" data-uid="Doji.Safetensors.SafetensorsFile.GetTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_GetTensor_System_String_" data-uid="Doji.Safetensors.SafetensorsFile.GetTensor(System.String)">GetTensor(string)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SafetensorsTensorInfo GetTensor(string name)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">name</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_Open_" data-uid="Doji.Safetensors.SafetensorsFile.Open*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_Open_System_String_" data-uid="Doji.Safetensors.SafetensorsFile.Open(System.String)">Open(string)</h4>
+  <div class="markdown level1 summary"><p>Opens the safetensors file at <code class="paramref">path</code> and reads its header.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SafetensorsFile Open(string path)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">path</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsFile.html">SafetensorsFile</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_ReadTensor_" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_ReadTensor_Doji_Safetensors_SafetensorsTensorInfo_Doji_Safetensors_SafetensorsOutput_System_Boolean_System_Byte__" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor(Doji.Safetensors.SafetensorsTensorInfo,Doji.Safetensors.SafetensorsOutput,System.Boolean,System.Byte*)">ReadTensor(SafetensorsTensorInfo, SafetensorsOutput, bool, byte*)</h4>
+  <div class="markdown level1 summary"><p>Reads a F32, F16 or BF16 <code class="paramref">tensor</code> as float32 or float16 into the first
+<a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html#Doji_Safetensors_SafetensorsTensorInfo_ElementCount">ElementCount</a> values of <code class="paramref">destination</code>, as
+<a class="xref" href="Doji.Safetensors.SafetensorsConvert.html#Doji_Safetensors_SafetensorsConvert_Schedule_Doji_Safetensors_SafetensorsDtype_System_Byte__System_Int64_System_Int64_Doji_Safetensors_SafetensorsOutput_System_Boolean_System_Byte__Unity_Jobs_JobHandle_">Schedule(SafetensorsDtype, byte*, long, long, SafetensorsOutput, bool, byte*, JobHandle)</a> converts it. Data of the output type is read as it is.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(SafetensorsTensorInfo tensor, SafetensorsOutput output, bool transpose, byte* destination)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a></td>
+        <td><span class="parametername">tensor</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsOutput.html">SafetensorsOutput</a></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">transpose</span></td>
+        <td><p>Writes a tensor of shape [rows, ...] as [columns, rows], with columns the product of
+the other dimensions: a linear weight [out, in], or a 1x1 convolution [out, in, 1, 1], as [in, out].</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</td>
+        <td><span class="parametername">destination</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_ReadTensor_" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_ReadTensor_Doji_Safetensors_SafetensorsTensorInfo_Doji_Safetensors_SafetensorsOutput_System_Boolean_Unity_Collections_NativeArray_System_Byte__" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor(Doji.Safetensors.SafetensorsTensorInfo,Doji.Safetensors.SafetensorsOutput,System.Boolean,Unity.Collections.NativeArray{System.Byte})">ReadTensor(SafetensorsTensorInfo, SafetensorsOutput, bool, NativeArray&lt;byte&gt;)</h4>
+  <div class="markdown level1 summary"><p>Reads a F32, F16 or BF16 <code class="paramref">tensor</code> as float32 or float16 into the first
+<a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html#Doji_Safetensors_SafetensorsTensorInfo_ElementCount">ElementCount</a> values of <code class="paramref">destination</code>, as
+<a class="xref" href="Doji.Safetensors.SafetensorsConvert.html#Doji_Safetensors_SafetensorsConvert_Schedule_Doji_Safetensors_SafetensorsDtype_System_Byte__System_Int64_System_Int64_Doji_Safetensors_SafetensorsOutput_System_Boolean_System_Byte__Unity_Jobs_JobHandle_">Schedule(SafetensorsDtype, byte*, long, long, SafetensorsOutput, bool, byte*, JobHandle)</a> converts it. Data of the output type is read as it is.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(SafetensorsTensorInfo tensor, SafetensorsOutput output, bool transpose, NativeArray&lt;byte&gt; destination)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a></td>
+        <td><span class="parametername">tensor</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsOutput.html">SafetensorsOutput</a></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">transpose</span></td>
+        <td><p>Writes a tensor of shape [rows, ...] as [columns, rows], with columns the product of
+the other dimensions: a linear weight [out, in], or a 1x1 convolution [out, in, 1, 1], as [in, out].</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Unity.Collections.NativeArray_1.html">NativeArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</td>
+        <td><span class="parametername">destination</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_ReadTensor_" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_ReadTensor_Doji_Safetensors_SafetensorsTensorInfo_System_Byte__" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor(Doji.Safetensors.SafetensorsTensorInfo,System.Byte*)">ReadTensor(SafetensorsTensorInfo, byte*)</h4>
+  <div class="markdown level1 summary"><p>Reads the data of <code class="paramref">tensor</code> as it is in the file, into <code class="paramref">destination</code>,
+which has room for <a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html#Doji_Safetensors_SafetensorsTensorInfo_ByteCount">ByteCount</a> bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(SafetensorsTensorInfo tensor, byte* destination)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a></td>
+        <td><span class="parametername">tensor</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</td>
+        <td><span class="parametername">destination</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_ReadTensor_" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_ReadTensor_Doji_Safetensors_SafetensorsTensorInfo_Unity_Collections_NativeArray_System_Byte__" data-uid="Doji.Safetensors.SafetensorsFile.ReadTensor(Doji.Safetensors.SafetensorsTensorInfo,Unity.Collections.NativeArray{System.Byte})">ReadTensor(SafetensorsTensorInfo, NativeArray&lt;byte&gt;)</h4>
+  <div class="markdown level1 summary"><p>Reads the data of <code class="paramref">tensor</code> as it is in the file (little-endian), into the first
+<a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html#Doji_Safetensors_SafetensorsTensorInfo_ByteCount">ByteCount</a> bytes of <code class="paramref">destination</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(SafetensorsTensorInfo tensor, NativeArray&lt;byte&gt; destination)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a></td>
+        <td><span class="parametername">tensor</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Unity.Collections.NativeArray_1.html">NativeArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</td>
+        <td><span class="parametername">destination</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Safetensors_SafetensorsFile_TryGetTensor_" data-uid="Doji.Safetensors.SafetensorsFile.TryGetTensor*"></a>
+  <h4 id="Doji_Safetensors_SafetensorsFile_TryGetTensor_System_String_Doji_Safetensors_SafetensorsTensorInfo__" data-uid="Doji.Safetensors.SafetensorsFile.TryGetTensor(System.String,Doji.Safetensors.SafetensorsTensorInfo@)">TryGetTensor(string, out SafetensorsTensorInfo)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetTensor(string name, out SafetensorsTensorInfo tensor)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">name</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Safetensors.SafetensorsTensorInfo.html">SafetensorsTensorInfo</a></td>
+        <td><span class="parametername">tensor</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

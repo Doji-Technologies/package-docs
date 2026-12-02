@@ -1,0 +1,211 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.formats.safetensors/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.SafetensorsConvert.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.SafetensorsConvert.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.SafetensorsConvert",
+      "Summary": "<p sourcefile=\"api/Doji.Safetensors.SafetensorsConvert.yml\" sourcestartlinenumber=\"1\">Converts tensor data of a safetensors file to float32 or float16 with a Burst job over all cores.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.SafetensorsDtype.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.SafetensorsDtype.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.SafetensorsDtype",
+      "Summary": "<p sourcefile=\"api/Doji.Safetensors.SafetensorsDtype.yml\" sourcestartlinenumber=\"1\">The data types of the safetensors format.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.SafetensorsFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.SafetensorsFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.SafetensorsFile",
+      "Summary": "<p sourcefile=\"api/Doji.Safetensors.SafetensorsFile.yml\" sourcestartlinenumber=\"1\">A safetensors file (the format of Hugging Face): the header is read when the file is opened, and the data of\neach tensor when you ask for it, straight into native memory.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.SafetensorsOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.SafetensorsOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.SafetensorsOutput",
+      "Summary": "<p sourcefile=\"api/Doji.Safetensors.SafetensorsOutput.yml\" sourcestartlinenumber=\"1\">The value type that <xref href=\"Doji.Safetensors.SafetensorsConvert\" data-throw-if-not-resolved=\"false\"></xref> writes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.SafetensorsTensorInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.SafetensorsTensorInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.SafetensorsTensorInfo",
+      "Summary": "<p sourcefile=\"api/Doji.Safetensors.SafetensorsTensorInfo.yml\" sourcestartlinenumber=\"1\">A tensor of a safetensors file: its name, data type, shape, and where its data is.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.Tests.SafetensorsFileTest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.Tests.SafetensorsFileTest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.Tests.SafetensorsFileTest",
+      "Summary": "<p sourcefile=\"api/Doji.Safetensors.Tests.SafetensorsFileTest.yml\" sourcestartlinenumber=\"1\">Reads Data/test.safetensors, which tools/make_test_data.py writes with the safetensors library of Hugging Face.\nEach float tensor holds i * 0.5 - 4.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.Tests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.Tests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors.Tests",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Safetensors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Safetensors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Safetensors",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

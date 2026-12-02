@@ -1,0 +1,1371 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.diffusers/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.AlphaTransform.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.AlphaTransform.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.AlphaTransform",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.AutoPipelineForImage2Image.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.AutoPipelineForImage2Image.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.AutoPipelineForImage2Image",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.AutoPipelineForImage2Image.yml\" sourcestartlinenumber=\"1\">Loads the image-to-image pipeline of a model, like diffusers' <code>AutoPipelineForImage2Image</code>: the class comes\nfrom the <code>model_index.json</code> of the model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.AutoPipelineForText2Image.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.AutoPipelineForText2Image.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.AutoPipelineForText2Image",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.AutoPipelineForText2Image.yml\" sourcestartlinenumber=\"1\">Loads the text-to-image pipeline of a model, like diffusers' <code>AutoPipelineForText2Image</code>: the class comes\nfrom the <code>model_index.json</code> of the model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.CfgType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.CfgType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.CfgType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Config.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Config.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Config",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Config.yml\" sourcestartlinenumber=\"1\">Base class for all configuration classes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ConfigConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ConfigConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ConfigConverter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ConfigSpecifiedConcreteClassConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ConfigSpecifiedConcreteClassConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ConfigSpecifiedConcreteClassConverter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ControlNetConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ControlNetConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ControlNetConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.ControlNetConfig.yml\" sourcestartlinenumber=\"1\">The config of diffusers' <code>ControlNetModel</code>: the config of the UNet it copies, and its conditioning.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ControlNetModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ControlNetModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ControlNetModel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.ControlNetModel.yml\" sourcestartlinenumber=\"1\">diffusers' <code>ControlNetModel</code>: guides the UNet with a conditioning image, for example edges or a depth map.\nIt runs on its weights in diffusers' own format (<code>diffusion_pytorch_model.safetensors</code>), for example\n<code>diffusers/controlnet-canny-sdxl-1.0</code>. Pass it to <xref href=\"Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.DDIMScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.DDIMScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.DDIMScheduler",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.DiffusionPipeline-2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.DiffusionPipeline-2.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.DiffusionPipeline<TParameters, TOutput>",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.DiffusionPipeline-2.yml\" sourcestartlinenumber=\"1\">A pipeline that takes <code class=\"typeparamref\">TParameters</code> and returns <code class=\"typeparamref\">TOutput</code>. Each\npipeline implements <xref href=\"Doji.AI.Diffusers.DiffusionPipeline%602.RunAsync(System.Boolean)\" data-throw-if-not-resolved=\"false\"></xref> once: <xref href=\"Doji.AI.Diffusers.DiffusionPipeline%602.Generate(%600)\" data-throw-if-not-resolved=\"false\"></xref> runs it on the main thread and\nreturns when it is done, <xref href=\"Doji.AI.Diffusers.DiffusionPipeline%602.GenerateAsync(%600)\" data-throw-if-not-resolved=\"false\"></xref> runs it over several frames.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.DiffusionPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.DiffusionPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.DiffusionPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.DiffusionPipeline.yml\" sourcestartlinenumber=\"1\">Base class of the pipelines: the models, the steps that several pipelines share, and the memory options.\nA pipeline derives from <xref href=\"Doji.AI.Diffusers.DiffusionPipeline%602\" data-throw-if-not-resolved=\"false\"></xref>, which has its typed\n<code>Generate</code> and <code>GenerateAsync</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.EnsemblingOptions.ReductionMethod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.EnsemblingOptions.ReductionMethod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.EnsemblingOptions.ReductionMethod",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.EnsemblingOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.EnsemblingOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.EnsemblingOptions",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.EnsemblingOptions.yml\" sourcestartlinenumber=\"1\">The options of the ensembling of <xref href=\"Doji.AI.Diffusers.MarigoldDepthPipeline\" data-throw-if-not-resolved=\"false\"></xref>, diffusers' <code>ensembling_kwargs</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.EulerAncestralDiscreteScheduler",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.yml\" sourcestartlinenumber=\"1\">Ancestral sampling with Euler method steps.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.EulerDiscreteScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.EulerDiscreteScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.EulerDiscreteScheduler",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.EulerScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.EulerScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.EulerScheduler",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.FlowMatchEulerDiscreteScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.FlowMatchEulerDiscreteScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.FlowMatchEulerDiscreteScheduler",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.FlowMatchEulerDiscreteScheduler.yml\" sourcestartlinenumber=\"1\">The Euler scheduler for flow matching models (FLUX, SD3), diffusers' <code>FlowMatchEulerDiscreteScheduler</code>.\nThe model predicts the velocity, and each step moves the sample along it: <code>x + (sigma_next - sigma) * v</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux2KleinPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux2KleinPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux2KleinPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Flux2KleinPipeline.yml\" sourcestartlinenumber=\"1\">FLUX.2 [klein] text-to-image pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux2KleinPipelineConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux2KleinPipelineConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux2KleinPipelineConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Flux2KleinPipelineConfig.yml\" sourcestartlinenumber=\"1\">The <code>model_index.json</code> of a FLUX.2 [klein] pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux2Transformer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux2Transformer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux2Transformer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Flux2Transformer.yml\" sourcestartlinenumber=\"1\">The MMDiT of FLUX.2, diffusers' <code>Flux2Transformer2DModel</code>. Predicts the velocity of the packed image tokens.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux2TransformerConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux2TransformerConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux2TransformerConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux3KleinPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux3KleinPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux3KleinPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Flux3KleinPipeline.yml\" sourcestartlinenumber=\"1\">FLUX.3 [klein] text-to-image pipeline, for the step-distilled (flow-map) FLUX.3 models.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux3Transformer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux3Transformer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux3Transformer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Flux3Transformer.yml\" sourcestartlinenumber=\"1\">The transformer of FLUX.3, diffusers' <code>Flux3Transformer2DModel</code>. Predicts the velocity of the packed image\ntokens. Only text-to-image runs: it takes no reference images.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Flux3TransformerConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Flux3TransformerConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Flux3TransformerConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.IConfigurable-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.IConfigurable-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.IConfigurable<T>",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.IConfigurable-1.yml\" sourcestartlinenumber=\"1\">All configuration parameters are stored under <xref href=\"Doji.AI.Diffusers.IConfigurable%601.Config\" data-throw-if-not-resolved=\"false\"></xref>.\nAlso provides a FromPretrained method for loading classes that inherit from <xref href=\"Doji.AI.Diffusers.IConfigurable%601\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.IDiffusionPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.IDiffusionPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.IDiffusionPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.IDiffusionPipeline.yml\" sourcestartlinenumber=\"1\">What all pipelines have: the model and the memory options.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.IImage2ImagePipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.IImage2ImagePipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.IImage2ImagePipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.IImage2ImagePipeline.yml\" sourcestartlinenumber=\"1\">An image-to-image pipeline, as <xref href=\"Doji.AI.Diffusers.AutoPipelineForImage2Image\" data-throw-if-not-resolved=\"false\"></xref> loads it. Each takes\n<xref href=\"Doji.AI.Diffusers.Image2ImageParameters\" data-throw-if-not-resolved=\"false\"></xref>, and its own parameters class through its typed <code>Generate</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.IModel-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.IModel-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.IModel<T>",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.IText2ImagePipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.IText2ImagePipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.IText2ImagePipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.IText2ImagePipeline.yml\" sourcestartlinenumber=\"1\">A text-to-image pipeline, as <xref href=\"Doji.AI.Diffusers.AutoPipelineForText2Image\" data-throw-if-not-resolved=\"false\"></xref> loads it. Each takes\n<xref href=\"Doji.AI.Diffusers.Text2ImageParameters\" data-throw-if-not-resolved=\"false\"></xref>, and its own parameters class through its typed <code>Generate</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Image2ImageParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Image2ImageParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Image2ImageParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Image2ImageParameters.yml\" sourcestartlinenumber=\"1\">The arguments of an image-to-image pipeline, for example <xref href=\"Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline\" data-throw-if-not-resolved=\"false\"></xref>.\nThe image sets the size: <xref href=\"Doji.AI.Diffusers.Text2ImageParameters.Width\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"Doji.AI.Diffusers.Text2ImageParameters.Height\" data-throw-if-not-resolved=\"false\"></xref>\nmust be null.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ImagePipelineOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ImagePipelineOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ImagePipelineOutput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.ImagePipelineOutput.yml\" sourcestartlinenumber=\"1\">The images of an image pipeline, like diffusers' <code>ImagePipelineOutput</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Interpolation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Interpolation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Interpolation",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Interpolation.yml\" sourcestartlinenumber=\"1\">The interpolation type to compute intermediate sigmas for the scheduler denoising steps.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.LCMScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.LCMScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.LCMScheduler",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.LCMScheduler.yml\" sourcestartlinenumber=\"1\">LCMScheduler extends the denoising procedure introduced in\ndenoising diffusion probabilistic models (DDPMs) with\nnon-Markovian guidance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.MarigoldDepthOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.MarigoldDepthOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.MarigoldDepthOutput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.MarigoldDepthOutput.yml\" sourcestartlinenumber=\"1\">The depth of <xref href=\"Doji.AI.Diffusers.MarigoldDepthPipeline\" data-throw-if-not-resolved=\"false\"></xref>, like diffusers' <code>MarigoldDepthOutput</code>.\n<xref href=\"Doji.AI.Diffusers.PipelineOutput.ToTexture(System.Int32)\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"Doji.AI.Diffusers.PipelineOutput.SaveAsPng(System.String%2cSystem.Int32)\" data-throw-if-not-resolved=\"false\"></xref> give the depth in gray.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.MarigoldDepthParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.MarigoldDepthParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.MarigoldDepthParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.MarigoldDepthParameters.yml\" sourcestartlinenumber=\"1\">The arguments of <xref href=\"Doji.AI.Diffusers.MarigoldDepthPipeline\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.MarigoldDepthPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.MarigoldDepthPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.MarigoldDepthPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.MarigoldDepthPipeline.yml\" sourcestartlinenumber=\"1\">Monocular depth estimation with Marigold, diffusers' <code>MarigoldDepthPipeline</code>, for example\n<code>prs-eth/marigold-depth-v1-1</code>. See <a href=\"https://marigoldmonodepth.github.io\">https://marigoldmonodepth.github.io</a>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.MarigoldImageProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.MarigoldImageProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.MarigoldImageProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.MarigoldImageProcessor.yml\" sourcestartlinenumber=\"1\">diffusers' <code>MarigoldImageProcessor</code>: prepares images for <xref href=\"Doji.AI.Diffusers.MarigoldDepthPipeline\" data-throw-if-not-resolved=\"false\"></xref> and resizes its\npredictions. It works on the CPU, on images of shape (batch, channels, height, width). The resizes give the\nresults of <code>torch.nn.functional.interpolate</code>, antialiasing included.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.MarigoldPipelineConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.MarigoldPipelineConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.MarigoldPipelineConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Metadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Metadata.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Metadata",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Metadata.yml\" sourcestartlinenumber=\"1\">What made an output: the model, the pipeline, the scheduler, the package version and the parameters of the run,\nwith the defaults of the pipeline and the seed filled in. ImagePipelineOutput.SaveAsPng writes it\ninto the PNG file, and <xref href=\"Doji.AI.Diffusers.PngMetadata.Read(System.String)\" data-throw-if-not-resolved=\"false\"></xref> reads it back.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ModelOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ModelOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ModelOutput",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ModelRunner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ModelRunner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ModelRunner",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.ModelRunner.yml\" sourcestartlinenumber=\"1\">Runs one model of a pipeline on a <xref href=\"Doji.AI.Diffusers.ModelRunner.Worker\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PNDMScheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PNDMScheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PNDMScheduler",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineCallback.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineCallback.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineCallback",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PipelineCallback.yml\" sourcestartlinenumber=\"1\">A function that a pipeline calls after each denoising step. <code class=\"paramref\">latents</code> belongs to the\npipeline and is valid only during the call.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineComponent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineComponent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineComponent",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineComponentConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineComponentConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineComponentConverter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PipelineConfig.yml\" sourcestartlinenumber=\"1\">The config for a pipeline (usually &quot;model_index.json&quot;)</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineConfigConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineConfigConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineConfigConverter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineImageInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineImageInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineImageInput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PipelineImageInput.yml\" sourcestartlinenumber=\"1\">An image that a pipeline takes, like diffusers' <code>PipelineImageInput</code>: a <xref href=\"Doji.AI.Diffusers.PipelineImageInput.Texture\" data-throw-if-not-resolved=\"false\"></xref> or a\ntensor of shape (batch, channels, height, width) in [0, 1]. Both convert to it implicitly.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineOutput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PipelineOutput.yml\" sourcestartlinenumber=\"1\">The result of a pipeline run. It owns its tensors: dispose it when done.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PipelineParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PipelineParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PipelineParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PipelineParameters.yml\" sourcestartlinenumber=\"1\">The arguments of a pipeline run that all pipelines have. Null means the default of the pipeline, which\n<xref href=\"Doji.AI.Diffusers.DiffusionPipeline%602.GetDefaultParameters\" data-throw-if-not-resolved=\"false\"></xref> shows.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PngMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PngMetadata.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PngMetadata",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PngMetadata.yml\" sourcestartlinenumber=\"1\">Reads and writes the <xref href=\"Doji.AI.Diffusers.Metadata\" data-throw-if-not-resolved=\"false\"></xref> of a PNG file: JSON in a text chunk with the keyword\n<code>parameters</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Prediction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Prediction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Prediction",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Prediction.yml\" sourcestartlinenumber=\"1\">Prediction type of the scheduler function.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.PromptInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.PromptInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.PromptInput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.PromptInput.yml\" sourcestartlinenumber=\"1\">The prompt of a run: one text, or a batch of texts with one image each, like the <code>str</code> or\n<code>List[str]</code> prompt of diffusers. A <code>string</code>, a <code>List&lt;string&gt;</code> and a <code>string[]</code>\nconvert to it implicitly.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Resample.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Resample.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Resample",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.ResampleMethod.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.ResampleMethod.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.ResampleMethod",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.ResampleMethod.yml\" sourcestartlinenumber=\"1\">The resampling methods of <xref href=\"Doji.AI.Diffusers.MarigoldImageProcessor\" data-throw-if-not-resolved=\"false\"></xref>, the modes of <code>torch.nn.functional.interpolate</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Schedule.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Schedule.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Schedule",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Schedule.yml\" sourcestartlinenumber=\"1\">The beta schedule, a mapping from a beta range to a sequence of betas for stepping the model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Scheduler.StepArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Scheduler.StepArgs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Scheduler.StepArgs",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Scheduler.StepArgs.yml\" sourcestartlinenumber=\"1\">Arguments passed into Scheduler.Step(Tensor&lt;float&gt;, float, Tensor&lt;float&gt;) method.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Scheduler.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Scheduler.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Scheduler",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.SchedulerConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.SchedulerConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.SchedulerConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.SchedulerOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.SchedulerOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.SchedulerOutput",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.SimilarImageFilter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.SimilarImageFilter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.SimilarImageFilter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.SingleOrArrayConverter-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.SingleOrArrayConverter-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.SingleOrArrayConverter<T>",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.SingleOrArrayConverter-1.yml\" sourcestartlinenumber=\"1\">Reads a config value that diffusers allows as a single value or as one value per block,\nfor example <code>&quot;transformer_layers_per_block&quot;: 1</code> or <code>[1, 2]</code>.\nA single value becomes an array with one element.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Spacing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Spacing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Spacing",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Spacing.yml\" sourcestartlinenumber=\"1\">The way the timesteps should be scaled. Refer to Table 2 of the <a href=\"https://huggingface.co/papers/2305.08891\" sourcefile=\"api/Doji.AI.Diffusers.Spacing.yml\" sourcestartlinenumber=\"1\">Common Diffusion Noise Schedules and\nSample Steps are Flawed</a> for more information.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline.yml\" sourcestartlinenumber=\"1\">Stable Diffusion image-to-image pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionPipeline.yml\" sourcestartlinenumber=\"1\">Stable Diffusion text-to-image pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLControlNetParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLControlNetParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLControlNetParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLControlNetParameters.yml\" sourcestartlinenumber=\"1\">The arguments of <xref href=\"Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.yml\" sourcestartlinenumber=\"1\">Pipeline for text-to-image generation using Stable Diffusion XL with ControlNet guidance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLImg2ImgParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLImg2ImgParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLImg2ImgParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLImg2ImgParameters.yml\" sourcestartlinenumber=\"1\">The arguments of <xref href=\"Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline.yml\" sourcestartlinenumber=\"1\">Stable Diffusion XL image-to-image pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLParameters.yml\" sourcestartlinenumber=\"1\">The arguments of <xref href=\"Doji.AI.Diffusers.StableDiffusionXLPipeline\" data-throw-if-not-resolved=\"false\"></xref>: the micro-conditioning of SDXL, section 2.2 of\n<a href=\"https://huggingface.co/papers/2307.01952\">SDXL: Improving Latent Diffusion Models for\nHigh-Resolution Image Synthesis</a>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLPipeline.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLPipeline.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLPipeline",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLPipeline.yml\" sourcestartlinenumber=\"1\">Stable Diffusion XL text-to-image pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLPipelineBase-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLPipelineBase-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLPipelineBase<TParameters>",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLPipelineBase-1.yml\" sourcestartlinenumber=\"1\">The parts that diffusers' SDXL pipelines have in common: two text encoders and the added time ids.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLPipelineConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StableDiffusionXLPipelineConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StableDiffusionXLPipelineConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StableDiffusionXLPipelineConfig.yml\" sourcestartlinenumber=\"1\">The <code>model_index.json</code> of an SDXL pipeline.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.StreamDiffusion.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.StreamDiffusion.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.StreamDiffusion",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.StreamDiffusion.yml\" sourcestartlinenumber=\"1\">Experimental!!!</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Text2ImageParameters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Text2ImageParameters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Text2ImageParameters",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.Text2ImageParameters.yml\" sourcestartlinenumber=\"1\">The arguments of a text-to-image pipeline, for example <xref href=\"Doji.AI.Diffusers.StableDiffusionPipeline\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.TextEncoder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.TextEncoder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.TextEncoder",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.TextEncoderConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.TextEncoderConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.TextEncoderConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Timestep.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Timestep.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Timestep",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.Unet.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.Unet.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.Unet",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.UnetConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.UnetConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.UnetConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.VaeConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.VaeConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.VaeConfig",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.VaeDecoder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.VaeDecoder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.VaeDecoder",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.VaeEncoder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.VaeEncoder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.VaeEncoder",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.VaeImageProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.VaeImageProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers.VaeImageProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Diffusers.VaeImageProcessor.yml\" sourcestartlinenumber=\"1\">Image processor for VAE.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Diffusers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Diffusers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Diffusers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Global.TextureImporterExtension.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Global.TextureImporterExtension.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "TextureImporterExtension",
+      "Summary": "<p sourcefile=\"api/Global.TextureImporterExtension.yml\" sourcestartlinenumber=\"1\">Custom Texture Importer Editor that displays generation parameters\nfor pngs that were generated using this package.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Global.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Global.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/flux3-klein-gallery.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/flux3-klein-gallery.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/marigold-depth.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/marigold-depth.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/sdxl-controlnet-canny.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/sdxl-controlnet-canny.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/loading-models.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/loading-models.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

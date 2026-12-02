@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Namespace Doji.AI.Diffusers </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Namespace Doji.AI.Diffusers ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Diffusers">
+
+  <h1 id="Doji_AI_Diffusers" data-uid="Doji.AI.Diffusers" class="text-break">Namespace Doji.AI.Diffusers</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+    <h3 id="classes">
+Classes
+</h3>
+      <h4><a class="xref" href="Doji.AI.Diffusers.AutoPipelineForImage2Image.html">AutoPipelineForImage2Image</a></h4>
+      <section><p>Loads the image-to-image pipeline of a model, like diffusers' <code>AutoPipelineForImage2Image</code>: the class comes
+from the <code>model_index.json</code> of the model.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.AutoPipelineForText2Image.html">AutoPipelineForText2Image</a></h4>
+      <section><p>Loads the text-to-image pipeline of a model, like diffusers' <code>AutoPipelineForText2Image</code>: the class comes
+from the <code>model_index.json</code> of the model.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Config.html">Config</a></h4>
+      <section><p>Base class for all configuration classes.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ConfigConverter.html">ConfigConverter</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ConfigSpecifiedConcreteClassConverter.html">ConfigSpecifiedConcreteClassConverter</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a></h4>
+      <section><p>The config of diffusers' <code>ControlNetModel</code>: the config of the UNet it copies, and its conditioning.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ControlNetModel.html">ControlNetModel</a></h4>
+      <section><p>diffusers' <code>ControlNetModel</code>: guides the UNet with a conditioning image, for example edges or a depth map.
+It runs on its weights in diffusers' own format (<code>diffusion_pytorch_model.safetensors</code>), for example
+<code>diffusers/controlnet-canny-sdxl-1.0</code>. Pass it to <a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.html">StableDiffusionXLControlNetPipeline</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.DDIMScheduler.html">DDIMScheduler</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html">DiffusionPipeline</a></h4>
+      <section><p>Base class of the pipelines: the models, the steps that several pipelines share, and the memory options.
+A pipeline derives from <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html">DiffusionPipeline&lt;TParameters, TOutput&gt;</a>, which has its typed
+<code>Generate</code> and <code>GenerateAsync</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html">DiffusionPipeline&lt;TParameters, TOutput&gt;</a></h4>
+      <section><p>A pipeline that takes <code class="typeparamref">TParameters</code> and returns <code class="typeparamref">TOutput</code>. Each
+pipeline implements <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_RunAsync_System_Boolean_">RunAsync(bool)</a> once: <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_Generate__0_">Generate(TParameters)</a> runs it on the main thread and
+returns when it is done, <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_GenerateAsync__0_">GenerateAsync(TParameters)</a> runs it over several frames.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.EnsemblingOptions.html">EnsemblingOptions</a></h4>
+      <section><p>The options of the ensembling of <a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a>, diffusers' <code>ensembling_kwargs</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.html">EulerAncestralDiscreteScheduler</a></h4>
+      <section><p>Ancestral sampling with Euler method steps.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.EulerDiscreteScheduler.html">EulerDiscreteScheduler</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html">EulerScheduler</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.FlowMatchEulerDiscreteScheduler.html">FlowMatchEulerDiscreteScheduler</a></h4>
+      <section><p>The Euler scheduler for flow matching models (FLUX, SD3), diffusers' <code>FlowMatchEulerDiscreteScheduler</code>.
+The model predicts the velocity, and each step moves the sample along it: <code>x + (sigma_next - sigma) * v</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux2KleinPipeline.html">Flux2KleinPipeline</a></h4>
+      <section><p>FLUX.2 [klein] text-to-image pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux2KleinPipelineConfig.html">Flux2KleinPipelineConfig</a></h4>
+      <section><p>The <code>model_index.json</code> of a FLUX.2 [klein] pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux2Transformer.html">Flux2Transformer</a></h4>
+      <section><p>The MMDiT of FLUX.2, diffusers' <code>Flux2Transformer2DModel</code>. Predicts the velocity of the packed image tokens.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux2TransformerConfig.html">Flux2TransformerConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux3KleinPipeline.html">Flux3KleinPipeline</a></h4>
+      <section><p>FLUX.3 [klein] text-to-image pipeline, for the step-distilled (flow-map) FLUX.3 models.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux3Transformer.html">Flux3Transformer</a></h4>
+      <section><p>The transformer of FLUX.3, diffusers' <code>Flux3Transformer2DModel</code>. Predicts the velocity of the packed image
+tokens. Only text-to-image runs: it takes no reference images.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Flux3TransformerConfig.html">Flux3TransformerConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Image2ImageParameters.html">Image2ImageParameters</a></h4>
+      <section><p>The arguments of an image-to-image pipeline, for example <a class="xref" href="Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline.html">StableDiffusionImg2ImgPipeline</a>.
+The image sets the size: <a class="xref" href="Doji.AI.Diffusers.Text2ImageParameters.html#Doji_AI_Diffusers_Text2ImageParameters_Width">Width</a> and <a class="xref" href="Doji.AI.Diffusers.Text2ImageParameters.html#Doji_AI_Diffusers_Text2ImageParameters_Height">Height</a>
+must be null.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ImagePipelineOutput.html">ImagePipelineOutput</a></h4>
+      <section><p>The images of an image pipeline, like diffusers' <code>ImagePipelineOutput</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.LCMScheduler.html">LCMScheduler</a></h4>
+      <section><p>LCMScheduler extends the denoising procedure introduced in
+denoising diffusion probabilistic models (DDPMs) with
+non-Markovian guidance.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.MarigoldDepthOutput.html">MarigoldDepthOutput</a></h4>
+      <section><p>The depth of <a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a>, like diffusers' <code>MarigoldDepthOutput</code>.
+<a class="xref" href="Doji.AI.Diffusers.PipelineOutput.html#Doji_AI_Diffusers_PipelineOutput_ToTexture_System_Int32_">ToTexture(int)</a> and <a class="xref" href="Doji.AI.Diffusers.PipelineOutput.html#Doji_AI_Diffusers_PipelineOutput_SaveAsPng_System_String_System_Int32_">SaveAsPng(string, int)</a> give the depth in gray.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.MarigoldDepthParameters.html">MarigoldDepthParameters</a></h4>
+      <section><p>The arguments of <a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a></h4>
+      <section><p>Monocular depth estimation with Marigold, diffusers' <code>MarigoldDepthPipeline</code>, for example
+<code>prs-eth/marigold-depth-v1-1</code>. See <a href="https://marigoldmonodepth.github.io">https://marigoldmonodepth.github.io</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.MarigoldImageProcessor.html">MarigoldImageProcessor</a></h4>
+      <section><p>diffusers' <code>MarigoldImageProcessor</code>: prepares images for <a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a> and resizes its
+predictions. It works on the CPU, on images of shape (batch, channels, height, width). The resizes give the
+results of <code>torch.nn.functional.interpolate</code>, antialiasing included.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.MarigoldPipelineConfig.html">MarigoldPipelineConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Metadata.html">Metadata</a></h4>
+      <section><p>What made an output: the model, the pipeline, the scheduler, the package version and the parameters of the run,
+with the defaults of the pipeline and the seed filled in. ImagePipelineOutput.SaveAsPng writes it
+into the PNG file, and <a class="xref" href="Doji.AI.Diffusers.PngMetadata.html#Doji_AI_Diffusers_PngMetadata_Read_System_String_">Read(string)</a> reads it back.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ModelOutput.html">ModelOutput</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ModelRunner.html">ModelRunner</a></h4>
+      <section><p>Runs one model of a pipeline on a <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Worker">Worker</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PNDMScheduler.html">PNDMScheduler</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineComponentConverter.html">PipelineComponentConverter</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineConfig.html">PipelineConfig</a></h4>
+      <section><p>The config for a pipeline (usually &quot;model_index.json&quot;)</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineConfigConverter.html">PipelineConfigConverter</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineImageInput.html">PipelineImageInput</a></h4>
+      <section><p>An image that a pipeline takes, like diffusers' <code>PipelineImageInput</code>: a <a class="xref" href="Doji.AI.Diffusers.PipelineImageInput.html#Doji_AI_Diffusers_PipelineImageInput_Texture">Texture</a> or a
+tensor of shape (batch, channels, height, width) in [0, 1]. Both convert to it implicitly.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineOutput.html">PipelineOutput</a></h4>
+      <section><p>The result of a pipeline run. It owns its tensors: dispose it when done.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineParameters.html">PipelineParameters</a></h4>
+      <section><p>The arguments of a pipeline run that all pipelines have. Null means the default of the pipeline, which
+<a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_GetDefaultParameters">GetDefaultParameters()</a> shows.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PngMetadata.html">PngMetadata</a></h4>
+      <section><p>Reads and writes the <a class="xref" href="Doji.AI.Diffusers.Metadata.html">Metadata</a> of a PNG file: JSON in a text chunk with the keyword
+<code>parameters</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.SimilarImageFilter.html">SimilarImageFilter</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.SingleOrArrayConverter-1.html">SingleOrArrayConverter&lt;T&gt;</a></h4>
+      <section><p>Reads a config value that diffusers allows as a single value or as one value per block,
+for example <code>&quot;transformer_layers_per_block&quot;: 1</code> or <code>[1, 2]</code>.
+A single value becomes an array with one element.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline.html">StableDiffusionImg2ImgPipeline</a></h4>
+      <section><p>Stable Diffusion image-to-image pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionPipeline.html">StableDiffusionPipeline</a></h4>
+      <section><p>Stable Diffusion text-to-image pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLControlNetParameters.html">StableDiffusionXLControlNetParameters</a></h4>
+      <section><p>The arguments of <a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.html">StableDiffusionXLControlNetPipeline</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.html">StableDiffusionXLControlNetPipeline</a></h4>
+      <section><p>Pipeline for text-to-image generation using Stable Diffusion XL with ControlNet guidance.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLImg2ImgParameters.html">StableDiffusionXLImg2ImgParameters</a></h4>
+      <section><p>The arguments of <a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline.html">StableDiffusionXLImg2ImgPipeline</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLImg2ImgPipeline.html">StableDiffusionXLImg2ImgPipeline</a></h4>
+      <section><p>Stable Diffusion XL image-to-image pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLParameters.html">StableDiffusionXLParameters</a></h4>
+      <section><p>The arguments of <a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLPipeline.html">StableDiffusionXLPipeline</a>: the micro-conditioning of SDXL, section 2.2 of
+<a href="https://huggingface.co/papers/2307.01952">SDXL: Improving Latent Diffusion Models for
+High-Resolution Image Synthesis</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLPipeline.html">StableDiffusionXLPipeline</a></h4>
+      <section><p>Stable Diffusion XL text-to-image pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLPipelineBase-1.html">StableDiffusionXLPipelineBase&lt;TParameters&gt;</a></h4>
+      <section><p>The parts that diffusers' SDXL pipelines have in common: two text encoders and the added time ids.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLPipelineConfig.html">StableDiffusionXLPipelineConfig</a></h4>
+      <section><p>The <code>model_index.json</code> of an SDXL pipeline.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.StreamDiffusion.html">StreamDiffusion</a></h4>
+      <section><p>Experimental!!!</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Text2ImageParameters.html">Text2ImageParameters</a></h4>
+      <section><p>The arguments of a text-to-image pipeline, for example <a class="xref" href="Doji.AI.Diffusers.StableDiffusionPipeline.html">StableDiffusionPipeline</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.TextEncoder.html">TextEncoder</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.TextEncoderConfig.html">TextEncoderConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Unet.html">Unet</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.UnetConfig.html">UnetConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.VaeConfig.html">VaeConfig</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.VaeDecoder.html">VaeDecoder</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.VaeEncoder.html">VaeEncoder</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.VaeImageProcessor.html">VaeImageProcessor</a></h4>
+      <section><p>Image processor for VAE.</p>
+</section>
+    <h3 id="structs">
+Structs
+</h3>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineComponent.html">PipelineComponent</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PromptInput.html">PromptInput</a></h4>
+      <section><p>The prompt of a run: one text, or a batch of texts with one image each, like the <code>str</code> or
+<code>List[str]</code> prompt of diffusers. A <code>string</code>, a <code>List&lt;string&gt;</code> and a <code>string[]</code>
+convert to it implicitly.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Scheduler.StepArgs.html">Scheduler.StepArgs</a></h4>
+      <section><p>Arguments passed into Scheduler.Step(Tensor&lt;float&gt;, float, Tensor&lt;float&gt;) method.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.SchedulerOutput.html">SchedulerOutput</a></h4>
+      <section></section>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+      <h4><a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html">IConfigurable&lt;T&gt;</a></h4>
+      <section><p>All configuration parameters are stored under <a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html#Doji_AI_Diffusers_IConfigurable_1_Config">Config</a>.
+Also provides a FromPretrained method for loading classes that inherit from <a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html">IConfigurable&lt;T&gt;</a>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.IDiffusionPipeline.html">IDiffusionPipeline</a></h4>
+      <section><p>What all pipelines have: the model and the memory options.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.IImage2ImagePipeline.html">IImage2ImagePipeline</a></h4>
+      <section><p>An image-to-image pipeline, as <a class="xref" href="Doji.AI.Diffusers.AutoPipelineForImage2Image.html">AutoPipelineForImage2Image</a> loads it. Each takes
+<a class="xref" href="Doji.AI.Diffusers.Image2ImageParameters.html">Image2ImageParameters</a>, and its own parameters class through its typed <code>Generate</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.IModel-1.html">IModel&lt;T&gt;</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.IText2ImagePipeline.html">IText2ImagePipeline</a></h4>
+      <section><p>A text-to-image pipeline, as <a class="xref" href="Doji.AI.Diffusers.AutoPipelineForText2Image.html">AutoPipelineForText2Image</a> loads it. Each takes
+<a class="xref" href="Doji.AI.Diffusers.Text2ImageParameters.html">Text2ImageParameters</a>, and its own parameters class through its typed <code>Generate</code>.</p>
+</section>
+    <h3 id="enums">
+Enums
+</h3>
+      <h4><a class="xref" href="Doji.AI.Diffusers.AlphaTransform.html">AlphaTransform</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.CfgType.html">CfgType</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.EnsemblingOptions.ReductionMethod.html">EnsemblingOptions.ReductionMethod</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Interpolation.html">Interpolation</a></h4>
+      <section><p>The interpolation type to compute intermediate sigmas for the scheduler denoising steps.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Prediction.html">Prediction</a></h4>
+      <section><p>Prediction type of the scheduler function.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Resample.html">Resample</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.ResampleMethod.html">ResampleMethod</a></h4>
+      <section><p>The resampling methods of <a class="xref" href="Doji.AI.Diffusers.MarigoldImageProcessor.html">MarigoldImageProcessor</a>, the modes of <code>torch.nn.functional.interpolate</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Schedule.html">Schedule</a></h4>
+      <section><p>The beta schedule, a mapping from a beta range to a sequence of betas for stepping the model.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Spacing.html">Spacing</a></h4>
+      <section><p>The way the timesteps should be scaled. Refer to Table 2 of the <a href="https://huggingface.co/papers/2305.08891">Common Diffusion Noise Schedules and
+Sample Steps are Flawed</a> for more information.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Diffusers.Timestep.html">Timestep</a></h4>
+      <section></section>
+    <h3 id="delegates">
+Delegates
+</h3>
+      <h4><a class="xref" href="Doji.AI.Diffusers.PipelineCallback.html">PipelineCallback</a></h4>
+      <section><p>A function that a pipeline calls after each denoising step. <code class="paramref">latents</code> belongs to the
+pipeline and is valid only during the call.</p>
+</section>
+
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

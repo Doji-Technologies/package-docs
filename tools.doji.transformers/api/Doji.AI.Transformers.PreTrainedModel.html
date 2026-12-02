@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class PreTrainedModel </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class PreTrainedModel ">
+    
+    <meta name="description" content="The base class of the models: a decoder-only language model in one ONNX file, run with Unity Inference Engine.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Transformers.PreTrainedModel">
+
+
+
+  <h1 id="Doji_AI_Transformers_PreTrainedModel" data-uid="Doji.AI.Transformers.PreTrainedModel" class="text-break">Class PreTrainedModel</h1>
+  <div class="markdown level0 summary"><p>The base class of the models: a decoder-only language model in one ONNX file, run with Unity Inference Engine.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">PreTrainedModel</span></div>
+      <div class="level2"><a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a></div>
+      <div class="level2"><a class="xref" href="Doji.AI.Transformers.Phi3ForCausalLM.html">Phi3ForCausalLM</a></div>
+      <div class="level2"><a class="xref" href="Doji.AI.Transformers.Qwen2ForCausalLM.html">Qwen2ForCausalLM</a></div>
+      <div class="level2"><a class="xref" href="Doji.AI.Transformers.Qwen3ForCausalLM.html">Qwen3ForCausalLM</a></div>
+      <div class="level2"><a class="xref" href="Doji.AI.Transformers.Qwen3_5ForCausalLM.html">Qwen3_5ForCausalLM</a></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Transformers.html">Transformers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Transformers_PreTrainedModel_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class PreTrainedModel : IDisposable</code></pre>
+  </div>
+  <h5 id="Doji_AI_Transformers_PreTrainedModel_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>The ONNX model runs both the prompt and each new token, with the inputs and outputs of optimum exports:
+<code>input_ids</code>, <code>attention_mask</code>, <code>position_ids</code> and <code>past_key_values.{i}.key/value</code> in,
+<code>logits</code> and <code>present.{i}.key/value</code> out. tools/causal_lm/make_models.py exports models in this form.
+A linear attention layer i (Qwen3.5) has <code>past_conv.{i}</code> and <code>past_recurrent.{i}</code> in, and
+<code>present_conv.{i}</code> and <code>present_recurrent.{i}</code> out, instead of a KV cache.</p>
+</div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_AI_Transformers_PreTrainedModel__ctor_" data-uid="Doji.AI.Transformers.PreTrainedModel.#ctor*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel__ctor_Doji_AI_ModelFile_Doji_AI_Transformers_PretrainedConfig_Doji_AI_Transformers_GenerationConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Transformers.PreTrainedModel.#ctor(Doji.AI.ModelFile,Doji.AI.Transformers.PretrainedConfig,Doji.AI.Transformers.GenerationConfig,Unity.InferenceEngine.BackendType)">PreTrainedModel(ModelFile, PretrainedConfig, GenerationConfig, BackendType)</h4>
+  <div class="markdown level1 summary"><p>Creates the model from an open .sentis file. The weights go from the file to the worker, so they are
+never in managed memory. The file can be disposed afterwards.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PreTrainedModel(ModelFile file, PretrainedConfig config, GenerationConfig generationConfig, BackendType backend)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">ModelFile</span></td>
+        <td><span class="parametername">file</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td><span class="parametername">generationConfig</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel__ctor_" data-uid="Doji.AI.Transformers.PreTrainedModel.#ctor*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel__ctor_Unity_InferenceEngine_Model_Doji_AI_Transformers_PretrainedConfig_Doji_AI_Transformers_GenerationConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Transformers.PreTrainedModel.#ctor(Unity.InferenceEngine.Model,Doji.AI.Transformers.PretrainedConfig,Doji.AI.Transformers.GenerationConfig,Unity.InferenceEngine.BackendType)">PreTrainedModel(Model, PretrainedConfig, GenerationConfig, BackendType)</h4>
+  <div class="markdown level1 summary"><p>Creates the model from a model in memory. On <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_GPUCompute">GPUCompute</a> its weights move to the
+GPU, so <code class="paramref">model</code> cannot create another worker afterwards.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PreTrainedModel(Model model, PretrainedConfig config, GenerationConfig generationConfig, BackendType backend)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Model.html">Model</a></td>
+        <td><span class="parametername">model</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td><span class="parametername">generationConfig</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fields">Fields
+</h3>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_CONFIG_NAME" data-uid="Doji.AI.Transformers.PreTrainedModel.CONFIG_NAME">CONFIG_NAME</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string CONFIG_NAME = &quot;config.json&quot;</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_GENERATION_CONFIG_NAME" data-uid="Doji.AI.Transformers.PreTrainedModel.GENERATION_CONFIG_NAME">GENERATION_CONFIG_NAME</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string GENERATION_CONFIG_NAME = &quot;generation_config.json&quot;</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_MODEL_NAME" data-uid="Doji.AI.Transformers.PreTrainedModel.MODEL_NAME">MODEL_NAME</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string MODEL_NAME = &quot;model.onnx&quot;</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_SENTIS_MODEL_NAME" data-uid="Doji.AI.Transformers.PreTrainedModel.SENTIS_MODEL_NAME">SENTIS_MODEL_NAME</h4>
+  <div class="markdown level1 summary"><p>The model converted to Inference Engine's format. Repositories with this file load it without conversion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string SENTIS_MODEL_NAME = &quot;model.sentis&quot;</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_AI_Transformers_PreTrainedModel_CacheDataType_" data-uid="Doji.AI.Transformers.PreTrainedModel.CacheDataType*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_CacheDataType" data-uid="Doji.AI.Transformers.PreTrainedModel.CacheDataType">CacheDataType</h4>
+  <div class="markdown level1 summary"><p>The data type of the KV cache: <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Short">Short</a> (float16) for a model with float16 weights on
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_GPUCompute">GPUCompute</a>, otherwise <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Float">Float</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DataType CacheDataType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.DataType.html">DataType</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_Config_" data-uid="Doji.AI.Transformers.PreTrainedModel.Config*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_Config" data-uid="Doji.AI.Transformers.PreTrainedModel.Config">Config</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PretrainedConfig Config { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_GenerationConfig_" data-uid="Doji.AI.Transformers.PreTrainedModel.GenerationConfig*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_GenerationConfig" data-uid="Doji.AI.Transformers.PreTrainedModel.GenerationConfig">GenerationConfig</h4>
+  <div class="markdown level1 summary"><p>The default settings of <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Generate_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_">Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random)</a>, from <code>generation_config.json</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GenerationConfig GenerationConfig { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_ModelId_" data-uid="Doji.AI.Transformers.PreTrainedModel.ModelId*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_ModelId" data-uid="Doji.AI.Transformers.PreTrainedModel.ModelId">ModelId</h4>
+  <div class="markdown level1 summary"><p>The Hugging Face repository id the model was loaded from.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ModelId { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_Pacing_" data-uid="Doji.AI.Transformers.PreTrainedModel.Pacing*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_Pacing" data-uid="Doji.AI.Transformers.PreTrainedModel.Pacing">Pacing</h4>
+  <div class="markdown level1 summary"><p>How much work <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerateAsync_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_System_Threading_CancellationToken_">GenerateAsync(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random, CancellationToken)</a>
+does per frame on the GPU backend. It is read when a generation starts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GenerationPacing Pacing { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationPacing.html">GenerationPacing</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_RecomputeCacheAtLength_" data-uid="Doji.AI.Transformers.PreTrainedModel.RecomputeCacheAtLength*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_RecomputeCacheAtLength" data-uid="Doji.AI.Transformers.PreTrainedModel.RecomputeCacheAtLength">RecomputeCacheAtLength</h4>
+  <div class="markdown level1 summary"><p>The sequence length at which generation throws the cache away and runs the model on all tokens again, or
+null. A model whose rotary embedding depends on the sequence length sets it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual int? RecomputeCacheAtLength { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_SupportsStaticCache_" data-uid="Doji.AI.Transformers.PreTrainedModel.SupportsStaticCache*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_SupportsStaticCache" data-uid="Doji.AI.Transformers.PreTrainedModel.SupportsStaticCache">SupportsStaticCache</h4>
+  <div class="markdown level1 summary"><p>Whether the model runs with a <a class="xref" href="Doji.AI.Transformers.StaticCache.html">StaticCache</a>: the models of <code>FromGguf</code> do. A model from an
+ONNX export or a <code>.sentis</code> file appends the keys and values to the cache in its graph, so it needs a
+<a class="xref" href="Doji.AI.Transformers.DynamicCache.html">DynamicCache</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SupportsStaticCache { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Transformers_PreTrainedModel_CreateCache_" data-uid="Doji.AI.Transformers.PreTrainedModel.CreateCache*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_CreateCache" data-uid="Doji.AI.Transformers.PreTrainedModel.CreateCache">CreateCache()</h4>
+  <div class="markdown level1 summary"><p>Creates an empty cache for this model: a KV cache, and the states of the linear attention layers of a
+model that has them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DynamicCache CreateCache()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.DynamicCache.html">DynamicCache</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_CreateStaticCache_" data-uid="Doji.AI.Transformers.PreTrainedModel.CreateStaticCache*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_CreateStaticCache_System_Int32_" data-uid="Doji.AI.Transformers.PreTrainedModel.CreateStaticCache(System.Int32)">CreateStaticCache(int)</h4>
+  <div class="markdown level1 summary"><p>Creates an empty <a class="xref" href="Doji.AI.Transformers.StaticCache.html">StaticCache</a> of <code class="paramref">maxCacheLen</code> positions for this model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StaticCache CreateStaticCache(int maxCacheLen)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">maxCacheLen</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.StaticCache.html">StaticCache</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></td>
+        <td><p>The model does not support a static cache
+(<a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_SupportsStaticCache">SupportsStaticCache</a>).</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_Dispose_" data-uid="Doji.AI.Transformers.PreTrainedModel.Dispose*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_Dispose" data-uid="Doji.AI.Transformers.PreTrainedModel.Dispose">Dispose()</h4>
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual void Dispose()</code></pre>
+  </div>
+  <a id="Doji_AI_Transformers_PreTrainedModel_Forward_" data-uid="Doji.AI.Transformers.PreTrainedModel.Forward*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_Forward_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_Cache_System_Nullable_System_Int32__" data-uid="Doji.AI.Transformers.PreTrainedModel.Forward(System.Collections.Generic.IReadOnlyList{System.Int32},Doji.AI.Transformers.Cache,System.Nullable{System.Int32})">Forward(IReadOnlyList&lt;int&gt;, Cache, int?)</h4>
+  <div class="markdown level1 summary"><p>Runs <code class="paramref">inputIds</code> after the tokens in <code class="paramref">cache</code>, and adds them to the cache.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float[] Forward(IReadOnlyList&lt;int&gt; inputIds, Cache cache, int? prefillChunkSize = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td><span class="parametername">inputIds</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.Cache.html">Cache</a></td>
+        <td><span class="parametername">cache</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">prefillChunkSize</span></td>
+        <td><p>The most tokens that one run of the model reads. Null, the default, runs
+all tokens at once, as a forward pass of transformers. A number runs more tokens in chunks of that size, as
+<a class="xref" href="Doji.AI.Transformers.GenerationConfig.html#Doji_AI_Transformers_GenerationConfig_PrefillChunkSize">PrefillChunkSize</a> does in Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random).</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</td>
+        <td><p>The logits of the last token, which score the next token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_ForwardAsync_" data-uid="Doji.AI.Transformers.PreTrainedModel.ForwardAsync*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_ForwardAsync_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_Cache_System_Nullable_System_Int32__" data-uid="Doji.AI.Transformers.PreTrainedModel.ForwardAsync(System.Collections.Generic.IReadOnlyList{System.Int32},Doji.AI.Transformers.Cache,System.Nullable{System.Int32})">ForwardAsync(IReadOnlyList&lt;int&gt;, Cache, int?)</h4>
+  <div class="markdown level1 summary"><p>Runs <code class="paramref">inputIds</code> after the tokens in <code class="paramref">cache</code>, and adds them to the cache.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;float[]&gt; ForwardAsync(IReadOnlyList&lt;int&gt; inputIds, Cache cache, int? prefillChunkSize = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td><span class="parametername">inputIds</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.Cache.html">Cache</a></td>
+        <td><span class="parametername">cache</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">prefillChunkSize</span></td>
+        <td><p>The most tokens that one run of the model reads. Null, the default, runs
+all tokens at once, as a forward pass of transformers. A number runs more tokens in chunks of that size, as
+<a class="xref" href="Doji.AI.Transformers.GenerationConfig.html#Doji_AI_Transformers_GenerationConfig_PrefillChunkSize">PrefillChunkSize</a> does in Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random).</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]&gt;</td>
+        <td><p>The logits of the last token, which score the next token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_Generate_" data-uid="Doji.AI.Transformers.PreTrainedModel.Generate*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_Generate_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_" data-uid="Doji.AI.Transformers.PreTrainedModel.Generate(System.Collections.Generic.IReadOnlyList{System.Int32},Doji.AI.Transformers.GenerationConfig,Doji.AI.Transformers.BaseStreamer,System.Random)">Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random)</h4>
+  <div class="markdown level1 summary"><p>Generates token ids that continue <code class="paramref">inputIds</code>, with greedy decoding or multinomial sampling,
+as transformers' <code>generate</code> does for one sequence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[] Generate(IReadOnlyList&lt;int&gt; inputIds, GenerationConfig generationConfig = null, BaseStreamer streamer = null, Random random = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td><span class="parametername">inputIds</span></td>
+        <td><p>The prompt, for example from <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td><span class="parametername">generationConfig</span></td>
+        <td><p>The settings. Null uses <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerationConfig">GenerationConfig</a>. The fields that it
+leaves at their default value come from <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerationConfig">GenerationConfig</a>
+(<a class="xref" href="Doji.AI.Transformers.GenerationConfig.html#Doji_AI_Transformers_GenerationConfig_WithDefaultsFrom_Doji_AI_Transformers_GenerationConfig_">WithDefaultsFrom(GenerationConfig)</a>).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.BaseStreamer.html">BaseStreamer</a></td>
+        <td><span class="parametername">streamer</span></td>
+        <td><p>Gets the prompt, then each new token, for example a <a class="xref" href="Doji.AI.Transformers.TextStreamer.html">TextStreamer</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.random">Random</a></td>
+        <td><span class="parametername">random</span></td>
+        <td><p>The random numbers for sampling. Pass a seeded one for repeatable results.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</td>
+        <td><p>The prompt followed by the new tokens.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_GenerateAsync_" data-uid="Doji.AI.Transformers.PreTrainedModel.GenerateAsync*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_GenerateAsync_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_System_Threading_CancellationToken_" data-uid="Doji.AI.Transformers.PreTrainedModel.GenerateAsync(System.Collections.Generic.IReadOnlyList{System.Int32},Doji.AI.Transformers.GenerationConfig,Doji.AI.Transformers.BaseStreamer,System.Random,System.Threading.CancellationToken)">GenerateAsync(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Generates token ids that continue <code class="paramref">inputIds</code>, with greedy decoding or multinomial sampling,
+as transformers' <code>generate</code> does for one sequence.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;int[]&gt; GenerateAsync(IReadOnlyList&lt;int&gt; inputIds, GenerationConfig generationConfig = null, BaseStreamer streamer = null, Random random = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td><span class="parametername">inputIds</span></td>
+        <td><p>The prompt, for example from <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td><span class="parametername">generationConfig</span></td>
+        <td><p>The settings. Null uses <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerationConfig">GenerationConfig</a>. The fields that it
+leaves at their default value come from <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerationConfig">GenerationConfig</a>
+(<a class="xref" href="Doji.AI.Transformers.GenerationConfig.html#Doji_AI_Transformers_GenerationConfig_WithDefaultsFrom_Doji_AI_Transformers_GenerationConfig_">WithDefaultsFrom(GenerationConfig)</a>).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.BaseStreamer.html">BaseStreamer</a></td>
+        <td><span class="parametername">streamer</span></td>
+        <td><p>Gets the prompt, then each new token, for example a <a class="xref" href="Doji.AI.Transformers.TextStreamer.html">TextStreamer</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.random">Random</a></td>
+        <td><span class="parametername">random</span></td>
+        <td><p>The random numbers for sampling. Pass a seeded one for repeatable results.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]&gt;</td>
+        <td><p>The prompt followed by the new tokens.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_GetLogitsProcessor_" data-uid="Doji.AI.Transformers.PreTrainedModel.GetLogitsProcessor*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_GetLogitsProcessor_Doji_AI_Transformers_GenerationConfig_System_Int32_" data-uid="Doji.AI.Transformers.PreTrainedModel.GetLogitsProcessor(Doji.AI.Transformers.GenerationConfig,System.Int32)">GetLogitsProcessor(GenerationConfig, int)</h4>
+  <div class="markdown level1 summary"><p>The logits processors that the config asks for, in the order of transformers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LogitsProcessorList GetLogitsProcessor(GenerationConfig config, int promptLength)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">promptLength</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.LogitsProcessorList.html">LogitsProcessorList</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PreTrainedModel_GetStoppingCriteria_" data-uid="Doji.AI.Transformers.PreTrainedModel.GetStoppingCriteria*"></a>
+  <h4 id="Doji_AI_Transformers_PreTrainedModel_GetStoppingCriteria_Doji_AI_Transformers_GenerationConfig_System_Int32_" data-uid="Doji.AI.Transformers.PreTrainedModel.GetStoppingCriteria(Doji.AI.Transformers.GenerationConfig,System.Int32)">GetStoppingCriteria(GenerationConfig, int)</h4>
+  <div class="markdown level1 summary"><p>The stopping criteria that the config asks for.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StoppingCriteriaList GetStoppingCriteria(GenerationConfig config, int maxLength)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">maxLength</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.StoppingCriteriaList.html">StoppingCriteriaList</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

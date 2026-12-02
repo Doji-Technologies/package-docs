@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class Flux3Transformer </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class Flux3Transformer ">
+    
+    <meta name="description" content="The transformer of FLUX.3, diffusers&#39; Flux3Transformer2DModel. Predicts the velocity of the packed image tokens. Only text-to-image runs: it takes no reference images.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Diffusers.Flux3Transformer">
+
+
+
+  <h1 id="Doji_AI_Diffusers_Flux3Transformer" data-uid="Doji.AI.Diffusers.Flux3Transformer" class="text-break">Class Flux3Transformer</h1>
+  <div class="markdown level0 summary"><p>The transformer of FLUX.3, diffusers' <code>Flux3Transformer2DModel</code>. Predicts the velocity of the packed image
+tokens. Only text-to-image runs: it takes no reference images.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="Doji.AI.Diffusers.ModelRunner.html">ModelRunner</a></div>
+    <div class="level2"><span class="xref">Flux3Transformer</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Inputs">ModelRunner.Inputs</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Outputs">ModelRunner.Outputs</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Worker">ModelRunner.Worker</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_SetModelFile_Doji_AI_ModelFile_">ModelRunner.SetModelFile(ModelFile)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_HasModel">ModelRunner.HasModel</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_RunAsync_System_Boolean_">ModelRunner.RunAsync(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_SetInput_System_String_Unity_InferenceEngine_Tensor_">ModelRunner.SetInput(string, Tensor)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_SetInput_System_Int32_Unity_InferenceEngine_Tensor_">ModelRunner.SetInput(int, Tensor)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Dispose">ModelRunner.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Diffusers_Flux3Transformer_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class Flux3Transformer : ModelRunner, IDisposable</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_AI_Diffusers_Flux3Transformer__ctor_" data-uid="Doji.AI.Diffusers.Flux3Transformer.#ctor*"></a>
+  <h4 id="Doji_AI_Diffusers_Flux3Transformer__ctor_Doji_AI_ModelFile_Doji_AI_Diffusers_Flux3TransformerConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.Flux3Transformer.#ctor(Doji.AI.ModelFile,Doji.AI.Diffusers.Flux3TransformerConfig,Unity.InferenceEngine.BackendType)">Flux3Transformer(ModelFile, Flux3TransformerConfig, BackendType)</h4>
+  <div class="markdown level1 summary"><p>A model whose weights stay in <code class="paramref">file</code> until its worker needs them. It disposes the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Flux3Transformer(ModelFile file, Flux3TransformerConfig config, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">ModelFile</span></td>
+        <td><span class="parametername">file</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.Flux3TransformerConfig.html">Flux3TransformerConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_AI_Diffusers_Flux3Transformer_Config_" data-uid="Doji.AI.Diffusers.Flux3Transformer.Config*"></a>
+  <h4 id="Doji_AI_Diffusers_Flux3Transformer_Config" data-uid="Doji.AI.Diffusers.Flux3Transformer.Config">Config</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Flux3TransformerConfig Config { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.Flux3TransformerConfig.html">Flux3TransformerConfig</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Diffusers_Flux3Transformer_ExecuteAsync_" data-uid="Doji.AI.Diffusers.Flux3Transformer.ExecuteAsync*"></a>
+  <h4 id="Doji_AI_Diffusers_Flux3Transformer_ExecuteAsync_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__System_Boolean_" data-uid="Doji.AI.Diffusers.Flux3Transformer.ExecuteAsync(Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},System.Boolean)">ExecuteAsync(Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;, bool)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;Tensor&lt;float&gt;&gt; ExecuteAsync(Tensor&lt;float&gt; hiddenStates, Tensor&lt;float&gt; encoderHiddenStates, Tensor&lt;float&gt; timestep, Tensor&lt;float&gt; targetTimestep, Tensor&lt;float&gt; imgIds, Tensor&lt;float&gt; txtIds, bool sync = false)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td><span class="parametername">hiddenStates</span></td>
+        <td><p>The packed image tokens, (batch, image tokens, in_channels).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td><span class="parametername">encoderHiddenStates</span></td>
+        <td><p>The prompt embeddings, (batch, text tokens, joint_attention_dim).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td><span class="parametername">timestep</span></td>
+        <td><p>The timestep divided by 1000, (batch).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td><span class="parametername">targetTimestep</span></td>
+        <td><p>The timestep that the step jumps to, divided by 1000, (batch). Only for a flow
+map (<a class="xref" href="Doji.AI.Diffusers.Flux3TransformerConfig.html#Doji_AI_Diffusers_Flux3TransformerConfig_FlowMap">FlowMap</a>), null otherwise.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td><span class="parametername">imgIds</span></td>
+        <td><p>The (t, h, w, l) position of each image token, (batch, image tokens, 4).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</td>
+        <td><span class="parametername">txtIds</span></td>
+        <td><p>The (t, h, w, l) position of each text token, (batch, text tokens, 4).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">sync</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;&gt;</td>
+        <td><p>The predicted velocity, shaped like <code class="paramref">hiddenStates</code>. The next run overwrites it.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_Flux3Transformer_FromSingleFile_" data-uid="Doji.AI.Diffusers.Flux3Transformer.FromSingleFile*"></a>
+  <h4 id="Doji_AI_Diffusers_Flux3Transformer_FromSingleFile_System_String_System_String_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.Flux3Transformer.FromSingleFile(System.String,System.String,Unity.InferenceEngine.BackendType)">FromSingleFile(string, string, BackendType)</h4>
+  <div class="markdown level1 summary"><p>Loads the transformer from a GGUF file with the tensor names of Black Forest Labs, for example
+<code>FLUX-3-Image-Klein-Q8_0.gguf</code> of <code>AtomicChat/FLUX-3-Image-Klein-GGUF</code>, as diffusers'
+<code>from_single_file</code> with a <code>GGUFQuantizationConfig</code>. Quantized linear weights stay quantized on the
+device. Pass it to the constructor of <a class="xref" href="Doji.AI.Diffusers.Flux3KleinPipeline.html">Flux3KleinPipeline</a>. Without waiting: works in the Editor and
+for bundled or already downloaded models on Windows, macOS, Linux, and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Flux3Transformer FromSingleFile(string modelId, string ggufFile, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">modelId</span></td>
+        <td><p>The repository of the file, declared in a model-hub-manifest.json.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">ggufFile</span></td>
+        <td><p>The GGUF file in the repository.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.Flux3Transformer.html">Flux3Transformer</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_Flux3Transformer_FromSingleFileAsync_" data-uid="Doji.AI.Diffusers.Flux3Transformer.FromSingleFileAsync*"></a>
+  <h4 id="Doji_AI_Diffusers_Flux3Transformer_FromSingleFileAsync_System_String_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.Diffusers.Flux3Transformer.FromSingleFileAsync(System.String,System.String,Unity.InferenceEngine.BackendType,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">FromSingleFileAsync(string, string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Loads the transformer from a GGUF file with the tensor names of Black Forest Labs, for example
+<code>FLUX-3-Image-Klein-Q8_0.gguf</code> of <code>AtomicChat/FLUX-3-Image-Klein-GGUF</code>, as diffusers'
+<code>from_single_file</code> with a <code>GGUFQuantizationConfig</code>. Quantized linear weights stay quantized on the
+device. Pass it to the constructor of <a class="xref" href="Doji.AI.Diffusers.Flux3KleinPipeline.html">Flux3KleinPipeline</a>. Without waiting: works in the Editor and
+for bundled or already downloaded models on Windows, macOS, Linux, and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;Flux3Transformer&gt; FromSingleFileAsync(string modelId, string ggufFile, BackendType backend = BackendType.GPUCompute, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">modelId</span></td>
+        <td><p>The repository of the file, declared in a model-hub-manifest.json.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">ggufFile</span></td>
+        <td><p>The GGUF file in the repository.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</td>
+        <td><span class="parametername">progress</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.Diffusers.Flux3Transformer.html">Flux3Transformer</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_AI_Diffusers_Flux3Transformer_FromSingleFileAsync_System_String_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Works on every platform except the Web.</p>
+</div>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Downloading files </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Downloading files ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.downloads">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="downloading-files">Downloading files</h1>
+
+<p><code>ResumableDownloader.DownloadFileAsync</code> downloads one URL to one file. It works
+in the Editor and in players.</p>
+<h2 id="how-resuming-works">How resuming works</h2>
+<p>The downloader writes to <code>&lt;target&gt;.downloading</code>. When that file already exists,
+it asks the server only for the missing bytes, with an HTTP <code>Range</code> request.</p>
+<p>The downloader resumes only when it can prove the bytes on disk belong to the
+same file. When a download starts, it saves the URL, the server's <code>ETag</code> or
+<code>Last-Modified</code> value and the file size next to the partial file. A resume needs
+the same URL and sends that value back (<code>If-Range</code>), so the server returns the
+whole file when it has changed. The downloader then starts over in the same
+request.</p>
+<p>It also starts over, at most once, when:</p>
+<ul>
+<li>the server ignores <code>Range</code> and sends the whole file</li>
+<li>the server rejects the range (<code>416</code>), for example because the partial file
+is longer than the remote file</li>
+<li>the server returns another range or another total size than expected</li>
+<li>a partial file has no saved server info, for example from another tool</li>
+<li>a partial file came from another URL</li>
+<li>the server gave neither a strong <code>ETag</code> nor <code>Last-Modified</code>, so a changed
+file of the same size could not be detected</li>
+</ul>
+<p>A partial file from the same URL that already has the full size is moved into
+place without a request.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Servers without <code>Range</code> support, or without a strong <code>ETag</code> or
+<code>Last-Modified</code>, still work, but an interrupted download starts over.
+Keep the URL stable between calls: a different URL for the same target, such
+as a signed URL that changes per call, also starts over.</p>
+</div>
+<h2 id="the-target-is-replaced-only-when-complete">The target is replaced only when complete</h2>
+<p>The target file changes only after a complete download. Before that, the
+downloader checks the received size against the size the server announced and
+against <code>expectedSizeInBytes</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Target</th>
+<th>Partial file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete</td>
+<td>Replaced</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Too short, for example a dropped connection</td>
+<td>Unchanged</td>
+<td>Kept, the next call resumes if the server gave a validator</td>
+</tr>
+<tr>
+<td>Too long, or the server reports a different size than <code>expectedSizeInBytes</code></td>
+<td>Unchanged</td>
+<td>Deleted</td>
+</tr>
+</tbody>
+</table>
+<p>Pass <code>expectedSizeInBytes</code> when you know the size: a wrong size then fails as
+soon as the response headers arrive, without downloading the body.</p>
+<p>The downloader does not check content hashes. If you have one, check the
+target file after the download.</p>
+<h2 id="errors">Errors</h2>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>When</th>
+<th>Partial file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WebRequestException</code></td>
+<td>The connection failed or the server returned an error. <code>Url</code> and <code>ResponseCode</code> say which request and why.</td>
+<td>Kept</td>
+</tr>
+<tr>
+<td><code>IOException</code></td>
+<td>The download is incomplete or has the wrong size. The message names the URL and both sizes.</td>
+<td>Kept if too short, deleted otherwise</td>
+</tr>
+<tr>
+<td><code>OperationCanceledException</code></td>
+<td>The <code>CancellationToken</code> was cancelled.</td>
+<td>Kept</td>
+</tr>
+</tbody>
+</table>
+<p>Error responses are never written to the partial file. Bytes received before a
+dropped connection or a cancellation are kept. To retry, call
+<code>DownloadFileAsync</code> again.</p>
+<h2 id="progress">Progress</h2>
+<p><code>progress</code> receives a <code>DownloadProgress</code> with <code>DownloadedBytes</code> (including bytes
+from earlier attempts) and <code>TotalBytes</code> (null when the server does not say).
+It is reported on the calling thread when the download starts, at most every
+100 ms while it runs, and once at the end.</p>
+<h2 id="cancellation">Cancellation</h2>
+<p>Cancel the token to stop a download. The request is aborted and the partial
+file stays, so a later call resumes.</p>
+<h2 id="avoid-two-downloads-of-the-same-file">Avoid two downloads of the same file</h2>
+<p>Two downloads into the same target, in one Editor or in two, must not run at
+the same time. Hold a <code>FileLock</code> around the download:</p>
+<pre><code class="lang-csharp">using var fileLock = await FileLock.AcquireAsync(
+    targetPath + &quot;.lock&quot;,
+    TimeSpan.FromSeconds(30),
+    cancellationToken);
+await new ResumableDownloader().DownloadFileAsync(url, targetPath, size, progress, cancellationToken);
+</code></pre>
+<p><code>AcquireAsync</code> waits without blocking the main thread and throws
+<code>TimeoutException</code> when the lock stays taken. <code>FileLock.TryAcquire</code> takes the
+lock only if it is free. Disposing the lock releases it.</p>
+<h2 id="other-requests">Other requests</h2>
+<p><code>UnityWebRequestExtensions.SendAsync</code> awaits any <code>UnityWebRequest</code>, for example
+a <code>HEAD</code> request for a file size:</p>
+<pre><code class="lang-csharp">using var request = UnityWebRequest.Head(url);
+await request.SendAsync(cancellationToken);
+var size = request.GetResponseHeader(&quot;Content-Length&quot;);
+</code></pre>
+<p>It throws <code>WebRequestException</code> for failed requests and
+<code>OperationCanceledException</code> after cancellation.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

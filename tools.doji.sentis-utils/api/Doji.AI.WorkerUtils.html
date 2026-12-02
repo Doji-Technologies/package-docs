@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class WorkerUtils </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class WorkerUtils ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.WorkerUtils">
+
+
+
+  <h1 id="Doji_AI_WorkerUtils" data-uid="Doji.AI.WorkerUtils" class="text-break">Class WorkerUtils</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">WorkerUtils</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_WorkerUtils_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class WorkerUtils</code></pre>
+  </div>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_WorkerUtils_ClearOutputReservation_" data-uid="Doji.AI.WorkerUtils.ClearOutputReservation*"></a>
+  <h4 id="Doji_AI_WorkerUtils_ClearOutputReservation_Unity_InferenceEngine_Worker_System_Int32_" data-uid="Doji.AI.WorkerUtils.ClearOutputReservation(Unity.InferenceEngine.Worker,System.Int32)">ClearOutputReservation(Worker, int)</h4>
+  <div class="markdown level1 summary"><p>Removes the reservation of <a class="xref" href="Doji.AI.WorkerUtils.html#Doji_AI_WorkerUtils_TryReserveOutput_Unity_InferenceEngine_Worker_System_Int32_Unity_InferenceEngine_TensorShape_Unity_InferenceEngine_DataType_">TryReserveOutput(Worker, int, TensorShape, DataType)</a> for output <code class="paramref">index</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ClearOutputReservation(this Worker worker, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">index</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_CreateWorkerWithWeightsOnGpu_" data-uid="Doji.AI.WorkerUtils.CreateWorkerWithWeightsOnGpu*"></a>
+  <h4 id="Doji_AI_WorkerUtils_CreateWorkerWithWeightsOnGpu_Unity_InferenceEngine_Model_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.WorkerUtils.CreateWorkerWithWeightsOnGpu(Unity.InferenceEngine.Model,Unity.InferenceEngine.BackendType)">CreateWorkerWithWeightsOnGpu(Model, BackendType)</h4>
+  <div class="markdown level1 summary"><p>Creates a worker. On <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_GPUCompute">GPUCompute</a>, it uploads the model's weights now and frees
+their CPU copy, so the weights are not in RAM and on the GPU at the same time. Constants that layers
+read on the CPU stay on the CPU. Until <a class="xref" href="Doji.AI.WorkerUtils.html#Doji_AI_WorkerUtils_DisposeAndMoveWeightsToCpu_Unity_InferenceEngine_Worker_">DisposeAndMoveWeightsToCpu(Worker)</a>, the model cannot create
+another worker or be saved.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Worker CreateWorkerWithWeightsOnGpu(Model model, BackendType backendType)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Model.html">Model</a></td>
+        <td><span class="parametername">model</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backendType</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_DisposeAndMoveWeightsToCpu_" data-uid="Doji.AI.WorkerUtils.DisposeAndMoveWeightsToCpu*"></a>
+  <h4 id="Doji_AI_WorkerUtils_DisposeAndMoveWeightsToCpu_Unity_InferenceEngine_Worker_" data-uid="Doji.AI.WorkerUtils.DisposeAndMoveWeightsToCpu(Unity.InferenceEngine.Worker)">DisposeAndMoveWeightsToCpu(Worker)</h4>
+  <div class="markdown level1 summary"><p>Disposes a worker of <a class="xref" href="Doji.AI.WorkerUtils.html#Doji_AI_WorkerUtils_CreateWorkerWithWeightsOnGpu_Unity_InferenceEngine_Model_Unity_InferenceEngine_BackendType_">CreateWorkerWithWeightsOnGpu(Model, BackendType)</a> and moves the model's weights from the
+GPU back into the model, so the model can create a worker again. Other workers are only disposed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DisposeAndMoveWeightsToCpu(this Worker worker)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_Schedule_" data-uid="Doji.AI.WorkerUtils.Schedule*"></a>
+  <h4 id="Doji_AI_WorkerUtils_Schedule_Unity_InferenceEngine_Worker_System_Collections_Generic_Dictionary_System_String_Unity_InferenceEngine_Tensor__" data-uid="Doji.AI.WorkerUtils.Schedule(Unity.InferenceEngine.Worker,System.Collections.Generic.Dictionary{System.String,Unity.InferenceEngine.Tensor})">Schedule(Worker, Dictionary&lt;string, Tensor&gt;)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Schedule(this Worker worker, Dictionary&lt;string, Tensor&gt; inputs)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a>&gt;</td>
+        <td><span class="parametername">inputs</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_ScheduleIterable_" data-uid="Doji.AI.WorkerUtils.ScheduleIterable*"></a>
+  <h4 id="Doji_AI_WorkerUtils_ScheduleIterable_Unity_InferenceEngine_Worker_System_Collections_Generic_Dictionary_System_String_Unity_InferenceEngine_Tensor__" data-uid="Doji.AI.WorkerUtils.ScheduleIterable(Unity.InferenceEngine.Worker,System.Collections.Generic.Dictionary{System.String,Unity.InferenceEngine.Tensor})">ScheduleIterable(Worker, Dictionary&lt;string, Tensor&gt;)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator ScheduleIterable(this Worker worker, Dictionary&lt;string, Tensor&gt; inputs)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a>&gt;</td>
+        <td><span class="parametername">inputs</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_TakeOutput_" data-uid="Doji.AI.WorkerUtils.TakeOutput*"></a>
+  <h4 id="Doji_AI_WorkerUtils_TakeOutput_Unity_InferenceEngine_Worker_System_Int32_" data-uid="Doji.AI.WorkerUtils.TakeOutput(Unity.InferenceEngine.Worker,System.Int32)">TakeOutput(Worker, int)</h4>
+  <div class="markdown level1 summary"><p>Takes output <code class="paramref">index</code> from the worker without a copy. The caller owns and disposes the
+tensor, and the next run of the worker writes a new one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor TakeOutput(this Worker worker, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">index</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_TryGiveInput_" data-uid="Doji.AI.WorkerUtils.TryGiveInput*"></a>
+  <h4 id="Doji_AI_WorkerUtils_TryGiveInput_Unity_InferenceEngine_Worker_System_Int32_Unity_InferenceEngine_Tensor_" data-uid="Doji.AI.WorkerUtils.TryGiveInput(Unity.InferenceEngine.Worker,System.Int32,Unity.InferenceEngine.Tensor)">TryGiveInput(Worker, int, Tensor)</h4>
+  <div class="markdown level1 summary"><p>Sets input <code class="paramref">index</code> and, if the worker supports it, gives the tensor to the worker: the
+next <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html#Unity_InferenceEngine_Worker_Schedule">Schedule()</a> frees it after the last layer that reads it, so it does not stay in
+memory while the rest of the model runs. Workers of <a class="xref" href="Doji.AI.ModelFile.html#Doji_AI_ModelFile_CreateWorker_Unity_InferenceEngine_BackendType_">CreateWorker(BackendType)</a> support it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGiveInput(this Worker worker, int index, Tensor input)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">index</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a></td>
+        <td><span class="parametername">input</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>True if the worker owns the tensor now: do not use or dispose it. False if the input is set and the
+caller still owns the tensor.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_WorkerUtils_TryReserveOutput_" data-uid="Doji.AI.WorkerUtils.TryReserveOutput*"></a>
+  <h4 id="Doji_AI_WorkerUtils_TryReserveOutput_Unity_InferenceEngine_Worker_System_Int32_Unity_InferenceEngine_TensorShape_Unity_InferenceEngine_DataType_" data-uid="Doji.AI.WorkerUtils.TryReserveOutput(Unity.InferenceEngine.Worker,System.Int32,Unity.InferenceEngine.TensorShape,Unity.InferenceEngine.DataType)">TryReserveOutput(Worker, int, TensorShape, DataType)</h4>
+  <div class="markdown level1 summary"><p>Reserves GPU memory for output <code class="paramref">index</code>: from the next run on, its buffers hold at least a
+tensor of <code class="paramref">shape</code> and <code class="paramref">dataType</code>. A smaller tensor of that output still
+gets a buffer of this size, and the pool can give the buffer to another tensor once the output is freed.
+This keeps a KV cache that grows in each run, as in chunked prefill, from being in memory twice during a
+run (with <a class="xref" href="Doji.AI.WorkerUtils.html#Doji_AI_WorkerUtils_TryGiveInput_Unity_InferenceEngine_Worker_System_Int32_Unity_InferenceEngine_Tensor_">TryGiveInput(Worker, int, Tensor)</a> and <a class="xref" href="Doji.AI.WorkerUtils.html#Doji_AI_WorkerUtils_TakeOutput_Unity_InferenceEngine_Worker_System_Int32_">TakeOutput(Worker, int)</a>). Workers of
+<a class="xref" href="Doji.AI.ModelFile.html#Doji_AI_ModelFile_CreateWorker_Unity_InferenceEngine_BackendType_">CreateWorker(BackendType)</a> support it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryReserveOutput(this Worker worker, int index, TensorShape shape, DataType dataType)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Worker.html">Worker</a></td>
+        <td><span class="parametername">worker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">index</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.TensorShape.html">TensorShape</a></td>
+        <td><span class="parametername">shape</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html">DataType</a></td>
+        <td><span class="parametername">dataType</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>False if the worker does not support it.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

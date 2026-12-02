@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class Attention </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class Attention ">
+    
+    <meta name="description" content="Attention that needs less memory: each attention of a model becomes one layer that never holds the scores of all queries.  computes them for a few queries at a time, like diffusers&#39; enable_attention_slicing.  computes them in one GPU kernel that keeps them out of memory, like flash attention. The result is the same, apart from rounding.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Attention">
+
+
+
+  <h1 id="Doji_AI_Attention" data-uid="Doji.AI.Attention" class="text-break">Class Attention</h1>
+  <div class="markdown level0 summary"><p>Attention that needs less memory: each attention of a model becomes one layer that never holds the scores of
+all queries. <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_Slice_Unity_InferenceEngine_Model_System_Int64_">Slice(Model, long)</a> computes them for a few queries at a time, like diffusers'
+<code>enable_attention_slicing</code>. <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_UseFlashAttention_Unity_InferenceEngine_Model_">UseFlashAttention(Model)</a> computes them in one GPU kernel that keeps them
+out of memory, like flash attention. The result is the same, apart from rounding.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">Attention</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Attention_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class Attention</code></pre>
+  </div>
+  <h3 id="fields">Fields
+</h3>
+  <h4 id="Doji_AI_Attention_DefaultSliceBytes" data-uid="Doji.AI.Attention.DefaultSliceBytes">DefaultSliceBytes</h4>
+  <div class="markdown level1 summary"><p>The bytes of attention scores that <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_Slice_Unity_InferenceEngine_Model_System_Int64_">Slice(Model, long)</a> computes at a time by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const long DefaultSliceBytes = 268435456</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Attention_ScaledDotProductAttention_" data-uid="Doji.AI.Attention.ScaledDotProductAttention*"></a>
+  <h4 id="Doji_AI_Attention_ScaledDotProductAttention_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_System_Single_" data-uid="Doji.AI.Attention.ScaledDotProductAttention(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,System.Single)">ScaledDotProductAttention(FunctionalTensor, FunctionalTensor, FunctionalTensor, FunctionalTensor, float)</h4>
+  <div class="markdown level1 summary"><p>softmax(<code class="paramref">scale</code> * query keyᵀ + mask) value, as torch's
+<code>scaled_dot_product_attention</code> with <code>enable_gqa=True</code>, in one layer. The key and the value are
+not transposed, so a KV cache goes in as it is, and on the GPU the scores are never in memory. A model with
+this layer can be saved to a <code>.sentis</code> file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor ScaledDotProductAttention(FunctionalTensor query, FunctionalTensor key, FunctionalTensor value, FunctionalTensor mask, float scale)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">query</span></td>
+        <td><p>(batch, heads, queries, size).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">key</span></td>
+        <td><p>(batch, key heads, keys, size). heads is a multiple of key heads: query head h reads
+key head h / (heads / key heads).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">value</span></td>
+        <td><p>(batch, key heads, keys, value size).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">mask</span></td>
+        <td><p>Added to the scores, for example 0 and -1e9. It broadcasts to (batch, heads, queries,
+keys). Null for none.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">scale</span></td>
+        <td><p>The factor of the scores, for example 1 / sqrt(size).</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><p>(batch, heads, queries, value size).</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Attention_Slice_" data-uid="Doji.AI.Attention.Slice*"></a>
+  <h4 id="Doji_AI_Attention_Slice_Unity_InferenceEngine_Model_System_Int64_" data-uid="Doji.AI.Attention.Slice(Unity.InferenceEngine.Model,System.Int64)">Slice(Model, long)</h4>
+  <div class="markdown level1 summary"><p>Replaces each attention of <code class="paramref">model</code>, MatMul, then optionally ScalarMad and a mask Add,
+Softmax and MatMul, with one layer that computes at most <code class="paramref">maxScoreBytes</code> bytes of scores
+at a time. On a model that is already sliced, it changes the bytes. Create the workers of the model after
+this.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int Slice(Model model, long maxScoreBytes = 268435456)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Model.html">Model</a></td>
+        <td><span class="parametername">model</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td><span class="parametername">maxScoreBytes</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><p>The number of sliced attentions.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_AI_Attention_Slice_Unity_InferenceEngine_Model_System_Int64__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>This method edits <code class="paramref">model</code> in place. Do not save the sliced model with
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.ModelWriter.html">ModelWriter</a>: it throws a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a>.</p>
+</div>
+  <a id="Doji_AI_Attention_UpdateCache_" data-uid="Doji.AI.Attention.UpdateCache*"></a>
+  <h4 id="Doji_AI_Attention_UpdateCache_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_" data-uid="Doji.AI.Attention.UpdateCache(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor)">UpdateCache(FunctionalTensor, FunctionalTensor, FunctionalTensor)</h4>
+  <div class="markdown level1 summary"><p>The keys or values of a layer after new tokens, as <code>update</code> of transformers' cache layers. With
+<code class="paramref">cachePosition</code> starting at the length of <code class="paramref">past</code>, the states go after it,
+as <code>torch.cat</code> in <code>DynamicLayer</code>. With positions inside <code class="paramref">past</code>, they go at
+those positions, as <code>index_copy_</code> in <code>StaticLayer</code>, and the output is <code class="paramref">past</code>
+itself, written in place, when the worker owns it (<a class="xref" href="Doji.AI.WorkerUtils.html#Doji_AI_WorkerUtils_TryGiveInput_Unity_InferenceEngine_Worker_System_Int32_Unity_InferenceEngine_Tensor_">TryGiveInput(Worker, int, Tensor)</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor UpdateCache(FunctionalTensor past, FunctionalTensor states, FunctionalTensor cachePosition)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">past</span></td>
+        <td><p>(batch, heads, length, size), the cache before the new tokens.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">states</span></td>
+        <td><p>(batch, heads, tokens, size), of the data type of <code class="paramref">past</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">cachePosition</span></td>
+        <td><p>The positions of the new tokens in the cache, consecutive, as transformers'
+<code>cache_position</code>. The layer reads the first one on the CPU.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Attention_UseFlashAttention_" data-uid="Doji.AI.Attention.UseFlashAttention*"></a>
+  <h4 id="Doji_AI_Attention_UseFlashAttention_Unity_InferenceEngine_Model_" data-uid="Doji.AI.Attention.UseFlashAttention(Unity.InferenceEngine.Model)">UseFlashAttention(Model)</h4>
+  <div class="markdown level1 summary"><p>Replaces each attention of <code class="paramref">model</code> as <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_Slice_Unity_InferenceEngine_Model_System_Int64_">Slice(Model, long)</a> does, with one layer that runs
+a flash attention kernel on BackendType.GPUCompute. It needs a head size of at most 128 and
+no broadcasting between the query, key and value; other attentions, and other backends, are sliced with
+<a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_DefaultSliceBytes">DefaultSliceBytes</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int UseFlashAttention(Model model)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Model.html">Model</a></td>
+        <td><span class="parametername">model</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><p>The number of replaced attentions.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Attention_UseScaledDotProductAttention_" data-uid="Doji.AI.Attention.UseScaledDotProductAttention*"></a>
+  <h4 id="Doji_AI_Attention_UseScaledDotProductAttention_Unity_InferenceEngine_Model_" data-uid="Doji.AI.Attention.UseScaledDotProductAttention(Unity.InferenceEngine.Model)">UseScaledDotProductAttention(Model)</h4>
+  <div class="markdown level1 summary"><p>Replaces each attention of <code class="paramref">model</code> that an exported model spells out with
+<a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_ScaledDotProductAttention_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_System_Single_">ScaledDotProductAttention(FunctionalTensor, FunctionalTensor, FunctionalTensor, FunctionalTensor, float)</a>, as transformers' <code>attn_implementation=&quot;sdpa&quot;</code> computes it:
+MatMul of the query and the transposed key (Transpose of the last two axes), optionally a ScalarMad that
+scales the scores and an Add of a mask, Softmax on the last axis, and MatMul with the value. A key and a
+value that the export repeats for grouped-query attention (<code>repeat_kv</code>: Unsqueeze on axis 2, Expand,
+Reshape) go into the layer before the repeat, which reads each key head for its query heads. The layers
+that only the attention used are removed. Create the workers of the model after this.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int UseScaledDotProductAttention(Model model)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Model.html">Model</a></td>
+        <td><span class="parametername">model</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><p>The number of replaced attentions.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Attention_UseUpdateCache_" data-uid="Doji.AI.Attention.UseUpdateCache*"></a>
+  <h4 id="Doji_AI_Attention_UseUpdateCache_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_String_" data-uid="Doji.AI.Attention.UseUpdateCache(Unity.InferenceEngine.Model,System.Collections.Generic.ICollection{System.String},System.String)">UseUpdateCache(Model, ICollection&lt;string&gt;, string)</h4>
+  <div class="markdown level1 summary"><p>Replaces the Concat that appends new states to each named cache input of <code class="paramref">model</code>, on
+axis 2 of (batch, heads, length, size), with <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_UpdateCache_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_">UpdateCache(FunctionalTensor, FunctionalTensor, FunctionalTensor)</a>, and adds the int input
+<code class="paramref">cachePositionInput</code> of shape (tokens) that it reads: the positions of the new tokens,
+as transformers' <code>cache_position</code>. With positions after the cache, the model computes what it
+computed before. With positions inside a cache of fixed length, it writes the cache in place. A cache
+input that another layer also reads stays as it is. Create the workers of the model after this.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int UseUpdateCache(Model model, ICollection&lt;string&gt; pastInputs, string cachePositionInput)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Model.html">Model</a></td>
+        <td><span class="parametername">model</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td><span class="parametername">pastInputs</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">cachePositionInput</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><p>The number of replaced Concats. With none, the model gets no new input.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><p>The model already has an input named
+<code class="paramref">cachePositionInput</code>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

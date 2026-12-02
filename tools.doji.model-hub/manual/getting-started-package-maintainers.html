@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>For Package Maintainers </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="For Package Maintainers ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="for-package-maintainers">For Package Maintainers</h1>
+
+<p>Package maintainers declare model dependencies without shipping large model files in the Unity package. Package code then loads the models by model id and file path; the project that uses the package decides whether builds bundle them or download them at runtime.</p>
+<p>Create <code>model-hub-manifest.json</code> at the package root. AI Model Hub discovers that file when the package is installed in a Unity project.</p>
+<pre><code class="lang-text">Packages/com.example.my-package/model-hub-manifest.json
+</code></pre>
+<h2 id="minimal-manifest">Minimal Manifest</h2>
+<p>This manifest requires every file of <code>hf-internal-testing/tiny-random-bert</code> at <code>main</code>.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;hf-internal-testing/tiny-random-bert&quot;
+    }
+  ]
+}
+</code></pre>
+<p>Omitting <code>files</code> means the package uses every file of the model. AI Model Hub downloads every file for the resolved revision. <code>.onnx</code> files are converted to Sentis models, and <code>.sentis</code> files are used as downloaded. A repository with both formats needs a <code>files</code> list.</p>
+<h2 id="selected-files">Selected Files</h2>
+<p>Use <code>files</code> when the package needs only some files of the model.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;onnx-community/tiny-clip-test-ONNX&quot;,
+      &quot;revision&quot;: &quot;main&quot;,
+      &quot;files&quot;: [
+        {
+          &quot;path&quot;: &quot;onnx/model.onnx&quot;
+        },
+        {
+          &quot;path&quot;: &quot;preprocessor_config.json&quot;
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>Selected files that are not models, such as <code>preprocessor_config.json</code>, are downloaded with the model, and builds include them the same way as the model. Read them with <code>Hub.ReadTextAsync</code> or <code>Hub.ReadFileAsync</code>, see <a href="import-cache-runtime.html#read-configs-and-other-files">Read configs and other files</a>.</p>
+<p>If you convert a model yourself and publish the <code>.sentis</code> file on Hugging Face, list that file. Projects then use it as downloaded, without converting it.</p>
+<h2 id="optional-variants">Optional Variants</h2>
+<p>Mark a selected file as optional when the package can work with more than one model variant and the Unity project should choose which variant to include.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;julienkay/sentis-MiDaS&quot;,
+      &quot;files&quot;: [
+        {
+          &quot;path&quot;: &quot;config.json&quot;
+        },
+        {
+          &quot;path&quot;: &quot;onnx/midas_v21_small_256.onnx&quot;,
+          &quot;optional&quot;: true
+        },
+        {
+          &quot;path&quot;: &quot;onnx/dpt_swin2_tiny_256.onnx&quot;,
+          &quot;optional&quot;: true
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>The <code>optional</code> flag does not mean &quot;download if present.&quot; It means &quot;offer this file to projects.&quot; A project uses it when its project manifest lists it, which the Model Hub window and <code>model_hub_add</code> write. Until then, AI Model Hub ignores that file for status, download, import, runtime registry output, and startup prompts.</p>
+<p>If every model file in a dependency is optional, Model Hub shows <code>Choose files</code> until the project turns on at least one.</p>
+<p>Give model files a <code>label</code> to name them in model pickers, for example <code>&quot;label&quot;: &quot;MiDaS v2.1 Small (63 MB)&quot;</code>. See <a href="package-model-api.html#let-users-pick-a-model-in-the-inspector">Let users pick a model in the Inspector</a>.</p>
+<h2 id="conversion-settings">Conversion Settings</h2>
+<p>Set <code>conversion</code> on an <code>.onnx</code> file when the model is known to work well quantized or needs fixed input dimensions. Projects get these settings by default and can override them in Model Hub.</p>
+<pre><code class="lang-json">{
+  &quot;path&quot;: &quot;onnx/midas_v21_small_256.onnx&quot;,
+  &quot;conversion&quot;: {
+    &quot;quantization&quot;: &quot;float16&quot;,
+    &quot;inputShapes&quot;: { &quot;input&quot;: [1, 3, 256, 256] }
+  }
+}
+</code></pre>
+<p>See <a href="manifest-reference.html#conversion-settings">Conversion Settings</a> for the values and how conflicts between manifests resolve.</p>
+<h2 id="authoring-in-unity">Authoring In Unity</h2>
+<p>Select a writable <code>model-hub-manifest.json</code> package asset in Unity to use the focused manifest Inspector. Installed package cache entries are read-only until the package source is embedded or otherwise made local and writable.</p>
+<p>The file picker uses the model's file list:</p>
+<ul>
+<li>checked rows are selected by the manifest</li>
+<li>unchecked rows stay visible but greyed out</li>
+<li><code>Optional</code> is available only on selected rows</li>
+<li>leaving every row unchecked uses every file of the model</li>
+</ul>
+<p>The Inspector does not edit <code>conversion</code> yet. Edit it in the JSON file. The Inspector keeps it when you save.</p>
+<h2 id="load-models-in-package-code">Load Models In Package Code</h2>
+<p>Load a model by the model id and the path the manifest lists:</p>
+<pre><code class="lang-csharp">using Doji.AI.ModelHub;
+using Unity.InferenceEngine;
+
+Model model = await Hub.LoadModelAsync(&quot;onnx-community/tiny-clip-test-ONNX&quot;, &quot;onnx/model.onnx&quot;);
+</code></pre>
+<p>Use <code>LoadModelAsync</code>: it works on every platform and for both delivery modes. If another package uses the same model, pass your package id as the first argument. See <a href="import-cache-runtime.html#load-models-at-runtime">Load models at runtime</a>.</p>
+<p><a href="package-model-api.html">Design Your Package's Model API</a> shows which constructors and methods to offer, so users can load your package's models, pick a variant in the Inspector, or bring their own model.</p>
+<p>Use <a href="manifest-reference.html">Manifest Schema</a> for field-level rules and validation details.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

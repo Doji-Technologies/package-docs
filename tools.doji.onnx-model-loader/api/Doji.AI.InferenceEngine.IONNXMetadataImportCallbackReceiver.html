@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Interface IONNXMetadataImportCallbackReceiver </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Interface IONNXMetadataImportCallbackReceiver ">
+    
+    <meta name="description" content="Interface for receiving callbacks for metadata during ONNX import.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/">
+                <img id="logo" class="svg" src="../images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver">
+
+
+
+  <h1 id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver" data-uid="Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver" class="text-break">Interface IONNXMetadataImportCallbackReceiver</h1>
+  <div class="markdown level0 summary"><p>Interface for receiving callbacks for metadata during ONNX import.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.InferenceEngine.html">InferenceEngine</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[MovedFrom(&quot;Unity.Sentis&quot;)]
+public interface IONNXMetadataImportCallbackReceiver</code></pre>
+  </div>
+  <h5 id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>Implement this interface to import metadata from the ONNX model to Sentis.
+The ONNX import calls the <code>OnMetadataImported</code> method to capture the <a class="xref" href="Doji.AI.InferenceEngine.ONNXModelMetadata.html">ONNXModelMetadata</a>.</p>
+</div>
+  <h5 id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_examples"><strong>Examples</strong></h5>
+  <pre><code class="lang-csharp">// Class to read and store the metadata from the ONNX file
+public class MyMetadataCallbackHandler : IONNXMetadataImportCallbackReceiver
+{
+    public ONNXModelMetadata Metadata { get; private set; }
+
+    // Callback for metadata import. Member Metadata is of type ONNXModelMetadata.
+    public void OnMetadataImported(AssetImportContext ctx, ONNXModelMetadata metadata)
+    {
+        Metadata = metadata;
+    }
+}</code></pre>
+
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_OnMetadataImported_" data-uid="Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported*"></a>
+  <h4 id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_OnMetadataImported_UnityEditor_AssetImporters_AssetImportContext_Doji_AI_InferenceEngine_ONNXModelMetadata_" data-uid="Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported(UnityEditor.AssetImporters.AssetImportContext,Doji.AI.InferenceEngine.ONNXModelMetadata)">OnMetadataImported(AssetImportContext, ONNXModelMetadata)</h4>
+  <div class="markdown level1 summary"><p>This method is called when metadata is loaded during ONNX import, before the model is serialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void OnMetadataImported(AssetImportContext ctx, ONNXModelMetadata metadata)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AssetImporters.AssetImportContext.html">AssetImportContext</a></td>
+        <td><span class="parametername">ctx</span></td>
+        <td><p>The context of the current import process.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.InferenceEngine.ONNXModelMetadata.html">ONNXModelMetadata</a></td>
+        <td><span class="parametername">metadata</span></td>
+        <td><p>The metadata fields of the imported ONNX file.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_OnMetadataImported_UnityEditor_AssetImporters_AssetImportContext_Doji_AI_InferenceEngine_ONNXModelMetadata__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Interface for handling metadata during the import process. It provides a way to store metadata for later access and optionally create additional assets using the <a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AssetImporters.AssetImportContext.html">AssetImportContext</a>.
+in a way that it can be accessed later. The <a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AssetImporters.AssetImportContext.html">AssetImportContext</a> is provided to so that
+additional assets can be created and added to the import context, if necessary.
+Note that the model itself is not available in the <a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AssetImporters.AssetImportContext.html">AssetImportContext</a> at this point.</p>
+</div>
+  <h3 id="seealso">See Also</h3>
+  <div class="seealso">
+      <div><a class="xref" href="Doji.AI.InferenceEngine.ONNXModelMetadata.html">ONNXModelMetadata</a></div>
+      <div><a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AssetImporters.AssetImportContext.html">AssetImportContext</a></div>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

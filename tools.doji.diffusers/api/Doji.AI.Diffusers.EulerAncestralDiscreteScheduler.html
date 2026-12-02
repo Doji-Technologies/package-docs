@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class EulerAncestralDiscreteScheduler </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class EulerAncestralDiscreteScheduler ">
+    
+    <meta name="description" content="Ancestral sampling with Euler method steps.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler">
+
+
+
+  <h1 id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler" class="text-break">Class EulerAncestralDiscreteScheduler</h1>
+  <div class="markdown level0 summary"><p>Ancestral sampling with Euler method steps.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a></div>
+    <div class="level2"><a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html">EulerScheduler</a></div>
+    <div class="level3"><span class="xref">EulerAncestralDiscreteScheduler</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html">IConfigurable</a>&lt;<a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a>&gt;</div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_Betas">EulerScheduler.Betas</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_IsScaleInputCalled">EulerScheduler.IsScaleInputCalled</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_InitNoiseSigma">EulerScheduler.InitNoiseSigma</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_StepIndex">EulerScheduler.StepIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_BeginIndex">EulerScheduler.BeginIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_SetBeginIndex_System_Int32_">EulerScheduler.SetBeginIndex(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_Initialize">EulerScheduler.Initialize()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_ScaleModelInput_Unity_InferenceEngine_Tensor_System_Single__System_Single_">EulerScheduler.ScaleModelInput(Tensor&lt;float&gt;, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_AddNoise_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__">EulerScheduler.AddNoise(Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_InitStepIndex_System_Single_">EulerScheduler.InitStepIndex(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_Dispose">EulerScheduler.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Config">Scheduler.Config</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Timesteps">Scheduler.Timesteps</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_AlphasCumprod">Scheduler.AlphasCumprod</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_AlphasCumprodF">Scheduler.AlphasCumprodF</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Order">Scheduler.Order</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_NumInferenceSteps">Scheduler.NumInferenceSteps</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_BetaStart">Scheduler.BetaStart</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_BetaEnd">Scheduler.BetaEnd</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_BetaSchedule">Scheduler.BetaSchedule</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_NumTrainTimesteps">Scheduler.NumTrainTimesteps</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_PredictionType">Scheduler.PredictionType</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SkipPrkSteps">Scheduler.SkipPrkSteps</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SetAlphaToOne">Scheduler.SetAlphaToOne</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_StepsOffset">Scheduler.StepsOffset</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_TrainedBetas">Scheduler.TrainedBetas</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_TimestepSpacing">Scheduler.TimestepSpacing</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_TimestepScaling">Scheduler.TimestepScaling</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_ClipSample">Scheduler.ClipSample</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_ClipSampleRange">Scheduler.ClipSampleRange</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Thresholding">Scheduler.Thresholding</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_DynamicThresholdingRatio">Scheduler.DynamicThresholdingRatio</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_InterpolationType">Scheduler.InterpolationType</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SampleMaxValue">Scheduler.SampleMaxValue</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_RescaleBetasZeroSnr">Scheduler.RescaleBetasZeroSnr</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_TimestepType">Scheduler.TimestepType</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_OriginalInferenceSteps">Scheduler.OriginalInferenceSteps</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_UseKarrasSigmas">Scheduler.UseKarrasSigmas</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SigmaMin">Scheduler.SigmaMin</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SigmaMax">Scheduler.SigmaMax</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_modelOutput">Scheduler.modelOutput</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_timestep">Scheduler.timestep</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_sample">Scheduler.sample</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_eta">Scheduler.eta</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_useClippedModelOutput">Scheduler.useClippedModelOutput</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_generator">Scheduler.generator</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_varianceNoise">Scheduler.varianceNoise</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_s_churn">Scheduler.s_churn</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_s_tmin">Scheduler.s_tmin</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_s_tmax">Scheduler.s_tmax</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_s_noise">Scheduler.s_noise</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Ops">Scheduler.Ops</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Copy">Scheduler.Copy()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SetStepArgs_Doji_AI_Diffusers_Scheduler_StepArgs_">Scheduler.SetStepArgs(Scheduler.StepArgs)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_GetBetas">Scheduler.GetBetas()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_GetTimeStepsLinspace">Scheduler.GetTimeStepsLinspace()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_GetTimeStepsLinspaceF">Scheduler.GetTimeStepsLinspaceF()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_ToFloat_System_Int32___">Scheduler.ToFloat(int[])</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_GetTimeStepsLeading">Scheduler.GetTimeStepsLeading()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_GetTimeStepsTrailing">Scheduler.GetTimeStepsTrailing()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_FromConfig__1_Doji_AI_Diffusers_SchedulerConfig_Unity_InferenceEngine_BackendType_">Scheduler.FromConfig&lt;T&gt;(SchedulerConfig, BackendType)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class EulerAncestralDiscreteScheduler : EulerScheduler, IConfigurable&lt;SchedulerConfig&gt;, IDisposable</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler__ctor_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.#ctor*"></a>
+  <h4 id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler__ctor_Doji_AI_Diffusers_SchedulerConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.#ctor(Doji.AI.Diffusers.SchedulerConfig,Unity.InferenceEngine.BackendType)">EulerAncestralDiscreteScheduler(SchedulerConfig, BackendType)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EulerAncestralDiscreteScheduler(SchedulerConfig config, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_FromConfig_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.FromConfig*"></a>
+  <h4 id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_FromConfig_Doji_AI_Diffusers_SchedulerConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.FromConfig(Doji.AI.Diffusers.SchedulerConfig,Unity.InferenceEngine.BackendType)">FromConfig(SchedulerConfig, BackendType)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EulerAncestralDiscreteScheduler FromConfig(SchedulerConfig cfg, BackendType b)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a></td>
+        <td><span class="parametername">cfg</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">b</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.html">EulerAncestralDiscreteScheduler</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_SetTimesteps_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.SetTimesteps*"></a>
+  <h4 id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_SetTimesteps_System_Int32_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.SetTimesteps(System.Int32)">SetTimesteps(int)</h4>
+  <div class="markdown level1 summary"><p>Sets the discrete timesteps used for the diffusion chain (to be run before inference).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void SetTimesteps(int numInferenceSteps)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">numInferenceSteps</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html#Doji_AI_Diffusers_EulerScheduler_SetTimesteps_System_Int32_">EulerScheduler.SetTimesteps(int)</a></div>
+  <a id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_Step_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.Step*"></a>
+  <h4 id="Doji_AI_Diffusers_EulerAncestralDiscreteScheduler_Step_Doji_AI_Diffusers_Scheduler_StepArgs_" data-uid="Doji.AI.Diffusers.EulerAncestralDiscreteScheduler.Step(Doji.AI.Diffusers.Scheduler.StepArgs)">Step(StepArgs)</h4>
+  <div class="markdown level1 summary"><p>Predict the sample from the previous timestep by reversing the SDE.
+This function propagates the diffusion process from the learned model
+outputs (most often the predicted noise).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override SchedulerOutput Step(Scheduler.StepArgs args)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a>.<a class="xref" href="Doji.AI.Diffusers.Scheduler.StepArgs.html">StepArgs</a></td>
+        <td><span class="parametername">args</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.SchedulerOutput.html">SchedulerOutput</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_Step_Doji_AI_Diffusers_Scheduler_StepArgs_">Scheduler.Step(Scheduler.StepArgs)</a></div>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html">IConfigurable&lt;T&gt;</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

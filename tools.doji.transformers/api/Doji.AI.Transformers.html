@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Namespace Doji.AI.Transformers </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Namespace Doji.AI.Transformers ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Transformers">
+
+  <h1 id="Doji_AI_Transformers" data-uid="Doji.AI.Transformers" class="text-break">Namespace Doji.AI.Transformers</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+    <h3 id="classes">
+Classes
+</h3>
+      <h4><a class="xref" href="Doji.AI.Transformers.AutoModelForCausalLM.html">AutoModelForCausalLM</a></h4>
+      <section><p>Loads a pretrained model with a causal language modeling head, choosing the class from the
+<code>architectures</code> of its <code>config.json</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.AutoTokenizer.html">AutoTokenizer</a></h4>
+      <section><p>Loads the tokenizer of a pretrained model, choosing the class as transformers v5 does: from the model type of
+<code>config.json</code> and the <code>tokenizer_class</code> of <code>tokenizer_config.json</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.BaseStreamer.html">BaseStreamer</a></h4>
+      <section><p>Gets the tokens of <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Generate_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_">Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random)</a> as they come: first the prompt, then each new token.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.BatchEncoding.html">BatchEncoding</a></h4>
+      <section><p>Represents the encoded output for a batch of text inputs.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.BatchInput.html">BatchInput</a></h4>
+      <section><p>Represents a sequence/batch of inputs for the tokenizer.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.CLIPTokenizer.html">CLIPTokenizer</a></h4>
+      <section><p>The tokenizer of CLIP, as transformers' <code>CLIPTokenizer</code> builds it: lowercase byte-level BPE with an
+end-of-word suffix, between a start and an end token.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Cache.html">Cache</a></h4>
+      <section><p>The keys and values of the attention layers for the tokens seen so far, so that each step of generation only
+runs the new tokens.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.DynamicCache.html">DynamicCache</a></h4>
+      <section><p>A cache that grows with each token, as transformers' <code>DynamicCache</code>: each run gives the keys and values of
+all tokens so far. It owns its tensors, which stay on the model's device.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Encoding.html">Encoding</a></h4>
+      <section><p>A dictionary that holds the output of <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a>
+and PreTrainedTokenizerBase.EncodePlus methods
+(tokens, attention_masks, etc).</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.EosTokenCriteria.html">EosTokenCriteria</a></h4>
+      <section><p>Ends generation when the last token is an end-of-sequence token.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.GPT2Tokenizer.html">GPT2Tokenizer</a></h4>
+      <section><p>The byte-level BPE tokenizer of GPT-2, as transformers' <code>GPT2Tokenizer</code> builds it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></h4>
+      <section><p>The settings of <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Generate_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_">Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random)</a>, read from a model's <code>generation_config.json</code>.
+Has the fields of transformers' <code>GenerationConfig</code> that this package supports, with the same defaults.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.GenerationPacing.html">GenerationPacing</a></h4>
+      <section><p>How much work <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerateAsync_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_System_Threading_CancellationToken_">GenerateAsync(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random, CancellationToken)</a>
+does per frame on the GPU backend. Lower the limits to leave more of each frame to the rest of the app.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.GgufTokenizer.html">GgufTokenizer</a></h4>
+      <section><p>The tokenizer of a GGUF file of llama.cpp, from its <code>tokenizer.ggml.*</code> metadata: a <code>tokenizer.json</code>
+and a <a class="xref" href="Doji.AI.Transformers.TokenizerConfig.html">TokenizerConfig</a>, as transformers' <code>convert_gguf_tokenizer</code> builds them.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.GgufWeights.html">GgufWeights</a></h4>
+      <section><p>The tensors of a GGUF file as weights of a <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a>. Each weight stays in the file until
+the <span class="xref">Doji.AI.ModelFile</span> of <a class="xref" href="Doji.AI.Transformers.GgufWeights.html#Doji_AI_Transformers_GgufWeights_Compile">Compile()</a> creates a worker, and is then converted straight into the
+staging memory of the upload.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Input.html">Input</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.InputConverter.html">InputConverter</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.InputEncoding.html">InputEncoding</a></h4>
+      <section><p>Represents the encoded output for a single text input.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a></h4>
+      <section><p>A Llama model with a language modeling head, for text generation.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.LlamaGguf.html">LlamaGguf</a></h4>
+      <section><p>Decoder-only models with the layers of Llama from a GGUF file of llama.cpp: the architectures <code>llama</code>
+(<a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a>, for example SmolLM2), <code>qwen2</code> (<a class="xref" href="Doji.AI.Transformers.Qwen2ForCausalLM.html">Qwen2ForCausalLM</a>),
+<code>qwen3</code> (<a class="xref" href="Doji.AI.Transformers.Qwen3ForCausalLM.html">Qwen3ForCausalLM</a>) and <code>phi3</code> (<a class="xref" href="Doji.AI.Transformers.Phi3ForCausalLM.html">Phi3ForCausalLM</a>). Builds their config, and their graph with the inputs and outputs of
+the ONNX export (<a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html">PreTrainedModel</a>).</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.LlamaTokenizer.html">LlamaTokenizer</a></h4>
+      <section><p>The sentencepiece-style BPE tokenizer of Llama, as transformers' <code>LlamaTokenizer</code> builds it: a metaspace
+pre-tokenizer and byte fallback.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Log.html">Log</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.LogitsProcessor.html">LogitsProcessor</a></h4>
+      <section><p>Changes the scores of the next token during generation, as transformers' logits processors do.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.LogitsProcessorList.html">LogitsProcessorList</a></h4>
+      <section><p>Applies a list of <a class="xref" href="Doji.AI.Transformers.LogitsProcessor.html">LogitsProcessor</a>s in order.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.MaxLengthCriteria.html">MaxLengthCriteria</a></h4>
+      <section><p>Ends generation when the sequence, prompt included, has <a class="xref" href="Doji.AI.Transformers.MaxLengthCriteria.html#Doji_AI_Transformers_MaxLengthCriteria_MaxLength">MaxLength</a> tokens.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.MaxTimeCriteria.html">MaxTimeCriteria</a></h4>
+      <section><p>Ends generation after <a class="xref" href="Doji.AI.Transformers.MaxTimeCriteria.html#Doji_AI_Transformers_MaxTimeCriteria_MaxTime">MaxTime</a> seconds.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor.html">MinNewTokensLengthLogitsProcessor</a></h4>
+      <section><p>Prevents the end-of-sequence tokens until <a class="xref" href="Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor.html#Doji_AI_Transformers_MinNewTokensLengthLogitsProcessor_MinNewTokens">MinNewTokens</a> tokens are generated.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.MinPLogitsWarper.html">MinPLogitsWarper</a></h4>
+      <section><p>Keeps the tokens whose probability is at least <a class="xref" href="Doji.AI.Transformers.MinPLogitsWarper.html#Doji_AI_Transformers_MinPLogitsWarper_MinP">MinP</a> times the probability of the most likely token.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Phi3ForCausalLM.html">Phi3ForCausalLM</a></h4>
+      <section><p>A Phi3 model with a language modeling head, for text generation.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html">PreTrainedModel</a></h4>
+      <section><p>The base class of the models: a decoder-only language model in one ONNX file, run with Unity Inference Engine.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html">PreTrainedTokenizerBase</a></h4>
+      <section><p>The base of all tokenizers: encoding with special tokens, truncation and padding, decoding, the special tokens
+and the chat template. <a class="xref" href="Doji.AI.Transformers.TokenizersBackend.html">TokenizersBackend</a> implements it with the tokenizers library.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.PretokenizedBatchInput.html">PretokenizedBatchInput</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.PretokenizedInput.html">PretokenizedInput</a></h4>
+      <section><p>Base class for inputs that represent pretokenized input for a tokenizer.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.PretokenizedSingleInput.html">PretokenizedSingleInput</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></h4>
+      <section><p>Base class for all configuration classes. Handles a few parameters common to all models' configurations
+as well as methods for loading configurations.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Qwen2ForCausalLM.html">Qwen2ForCausalLM</a></h4>
+      <section><p>A Qwen2 model with a language modeling head, for text generation.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Qwen2Tokenizer.html">Qwen2Tokenizer</a></h4>
+      <section><p>The byte-level BPE tokenizer of Qwen2, Qwen2.5 and Qwen3, as transformers' <code>Qwen2Tokenizer</code> builds it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Qwen3ForCausalLM.html">Qwen3ForCausalLM</a></h4>
+      <section><p>A Qwen3 model with a language modeling head, for text generation.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Qwen3_5ForCausalLM.html">Qwen3_5ForCausalLM</a></h4>
+      <section><p>A Qwen3.5 language model with a language modeling head, for text generation. Its layers mix full attention
+with the linear attention of Gated DeltaNet, which needs tools.doji.sentis-utils (<code>GatedDeltaRule</code>).
+It also loads the text model of a Qwen3.5 checkpoint with a vision tower (Qwen3_5ForConditionalGeneration).</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.RepetitionPenaltyLogitsProcessor.html">RepetitionPenaltyLogitsProcessor</a></h4>
+      <section><p>Makes repeated tokens less likely: divides positive scores of tokens in <code>inputIds</code> by the penalty and
+multiplies negative ones.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.SecurityError.html">SecurityError</a></h4>
+      <section><p>The template called a method that the immutable sandbox of transformers blocks, for example
+<code>list.append</code>.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.SingleInput.html">SingleInput</a></h4>
+      <section><p>Represents a single text input for the tokenizer.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.StaticCache.html">StaticCache</a></h4>
+      <section><p>A cache of fixed length, as transformers' <code>StaticCache</code>: the keys and values of each layer have
+<a class="xref" href="Doji.AI.Transformers.StaticCache.html#Doji_AI_Transformers_StaticCache_MaxCacheLen">MaxCacheLen</a> positions from the first run on, and each run writes the new tokens at their
+positions in place, so a step does not copy the cache. The attention reads all positions, and the attention
+mask hides the free ones.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.StoppingCriteria.html">StoppingCriteria</a></h4>
+      <section><p>Decides when generation ends, as transformers' stopping criteria do.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.StoppingCriteriaList.html">StoppingCriteriaList</a></h4>
+      <section><p>Ends generation when any of its criteria is met.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TemperatureLogitsWarper.html">TemperatureLogitsWarper</a></h4>
+      <section><p>Divides the scores by the temperature: below 1 sharpens the distribution, above 1 flattens it.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TemplateError.html">TemplateError</a></h4>
+      <section><p>An error of a chat template: a syntax error, an undefined value used in a way that needs a value, a type error,
+or a <code>raise_exception</code> call of the template itself (for example a template that accepts no system message).</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TemplateRuntimeError.html">TemplateRuntimeError</a></h4>
+      <section><p>An error while the template runs, where Python raises a TypeError, ValueError or similar.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TemplateSyntaxError.html">TemplateSyntaxError</a></h4>
+      <section><p>The template is not valid Jinja.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TextInput.html">TextInput</a></h4>
+      <section><p>Base class for tokenizer inputs that represent text or sequences/batches of text.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TextStreamer.html">TextStreamer</a></h4>
+      <section><p>Decodes the tokens as they come and passes on each new piece of text, as transformers' <code>TextStreamer</code> does.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TokenizerConfig.html">TokenizerConfig</a></h4>
+      <section><p>The content of <code>tokenizer_config.json</code>: the special tokens and the settings of a tokenizer.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TokenizersBackend.html">TokenizersBackend</a></h4>
+      <section><p>A tokenizer on top of a <span class="xref">Doji.AI.Tokenizers.Tokenizer</span> of the tokenizers library, as all tokenizers of transformers v5
+are. Loaded from <code>tokenizer.json</code>, it keeps the whole pipeline of the file. The model classes, such as
+<a class="xref" href="Doji.AI.Transformers.LlamaTokenizer.html">LlamaTokenizer</a>, build the pipeline of their model instead and only take the vocabulary from the file.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TopKLogitsWarper.html">TopKLogitsWarper</a></h4>
+      <section><p>Keeps the <a class="xref" href="Doji.AI.Transformers.TopKLogitsWarper.html#Doji_AI_Transformers_TopKLogitsWarper_TopK">TopK</a> highest scores and sets the others to minus infinity.</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.TopPLogitsWarper.html">TopPLogitsWarper</a></h4>
+      <section><p>Keeps the smallest set of most likely tokens whose probabilities add up to <a class="xref" href="Doji.AI.Transformers.TopPLogitsWarper.html#Doji_AI_Transformers_TopPLogitsWarper_TopP">TopP</a> (nucleus sampling).</p>
+</section>
+      <h4><a class="xref" href="Doji.AI.Transformers.UndefinedError.html">UndefinedError</a></h4>
+      <section><p>The template used an undefined value in a way that needs a value, for example an attribute of it.</p>
+</section>
+    <h3 id="structs">
+Structs
+</h3>
+      <h4><a class="xref" href="Doji.AI.Transformers.ChatMessage.html">ChatMessage</a></h4>
+      <section><p>One message of a chat, for <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ApplyChatTemplate_System_Collections_Generic_IEnumerable_Doji_AI_Transformers_ChatMessage__System_Collections_Generic_IEnumerable_System_Object__System_Collections_Generic_IEnumerable_System_Object__System_String_System_Boolean_System_Boolean_System_Collections_Generic_IDictionary_System_String_System_Object__">ApplyChatTemplate(IEnumerable&lt;ChatMessage&gt;, IEnumerable&lt;object&gt;, IEnumerable&lt;object&gt;, string, bool, bool, IDictionary&lt;string, object&gt;)</a>.
+For other fields of a message, such as <code>reasoning_content</code> or <code>tool_calls</code>, pass dictionaries instead.</p>
+</section>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+      <h4><a class="xref" href="Doji.AI.Transformers.IBatchInput.html">IBatchInput</a></h4>
+      <section></section>
+    <h3 id="enums">
+Enums
+</h3>
+      <h4><a class="xref" href="Doji.AI.Transformers.Padding.html">Padding</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Side.html">Side</a></h4>
+      <section></section>
+      <h4><a class="xref" href="Doji.AI.Transformers.Truncation.html">Truncation</a></h4>
+      <section></section>
+
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

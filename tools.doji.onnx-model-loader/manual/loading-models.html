@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Loading models </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Loading models ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/">
+                <img id="logo" class="svg" src="../images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="loading-models">Loading models</h1>
+
+<h2 id="read-metadata-without-loading-the-model">Read metadata without loading the model</h2>
+<p><code>OnnxModelLoader.LoadMetadata</code> returns the model-level fields of the file:
+producer, IR version, model version, domain, doc string and <code>metadata_props</code>.
+It seeks past the graph and the weights, so it is fast even for
+multi-gigabyte models.</p>
+<pre><code class="lang-csharp">ONNXModelMetadata metadata = OnnxModelLoader.LoadMetadata(path);
+Debug.Log($&quot;{metadata.ProducerName} {metadata.ProducerVersion}, IR {metadata.IRVersion}&quot;);
+foreach (var pair in metadata.MetadataProps)
+    Debug.Log($&quot;{pair.Key} = {pair.Value}&quot;);
+</code></pre>
+<h2 id="read-the-inputs-without-loading-the-model">Read the inputs without loading the model</h2>
+<p>To read input names, element types and shapes, use <code>OnnxModelSignatureReader</code>
+from the ONNX package (<code>tools.doji.formats.onnx</code>). It is installed with the
+loader:</p>
+<pre><code class="lang-csharp">using Doji.ONNX;
+
+OnnxModelSignature signature = OnnxModelSignatureReader.ReadSignature(path);
+foreach (OnnxModelInputSignature input in signature.Inputs)
+    Debug.Log($&quot;{input.Name}: {input.ElementType}, {input.Dimensions.Length} dimensions&quot;);
+</code></pre>
+<h2 id="external-weights">External weights</h2>
+<p>Models larger than 2 GB keep their weights in separate files next to the
+<code>.onnx</code> file. <code>Load</code> opens these files from the folder of the <code>.onnx</code> file,
+with the names that the model stores. Keep all files of a model in one folder.</p>
+<p>If a weights file is missing, <code>Load</code> throws <code>FileNotFoundException</code>. The
+message names the missing file and the folder it was expected in.</p>
+<h2 id="errors-and-warnings">Errors and warnings</h2>
+<p><code>Load</code> throws <code>OnnxImportException</code> (namespace <code>Doji.AI.InferenceEngine</code>) when
+the model cannot be converted, for example when it uses an operator or a
+tensor data type that Inference Engine does not support. The message names
+the model file and lists every error:</p>
+<pre><code class="lang-csharp">try
+{
+    model = OnnxModelLoader.Load(path);
+}
+catch (OnnxImportException e)
+{
+    Debug.LogError(e.Message);
+}
+</code></pre>
+<p>Attribute values that Inference Engine does not support, such as an unknown
+<code>auto_pad</code> mode, fall back to the same default as the Editor importer. <code>Load</code>
+logs each of these with <code>Debug.LogWarning</code>, prefixed with the model file
+name.</p>
+<h2 id="supported-inference-engine-version">Supported Inference Engine version</h2>
+<p>The converter uses internal APIs of Inference Engine, so each release supports
+one Inference Engine version: 2.6.1 for this release. Do not upgrade Inference
+Engine on its own; upgrade ONNX Model Loader to a release for the new
+version.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

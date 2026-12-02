@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class ExternalWeights </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class ExternalWeights ">
+    
+    <meta name="description" content="Weights of a  whose data comes from an  instead of managed arrays. Build the graph with  for each weight, then  it to a , which reads each weight from the source when it creates a worker.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.ExternalWeights">
+
+
+
+  <h1 id="Doji_AI_ExternalWeights" data-uid="Doji.AI.ExternalWeights" class="text-break">Class ExternalWeights</h1>
+  <div class="markdown level0 summary"><p>Weights of a <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a> whose data comes from an <a class="xref" href="Doji.AI.IWeightSource.html">IWeightSource</a> instead of
+managed arrays. Build the graph with <a class="xref" href="Doji.AI.ExternalWeights.html#Doji_AI_ExternalWeights_Add_System_String_Unity_InferenceEngine_DataType_Unity_InferenceEngine_TensorShape_">Add(string, DataType, TensorShape)</a> for each weight, then <a class="xref" href="Doji.AI.ExternalWeights.html#Doji_AI_ExternalWeights_Compile">Compile()</a> it to a
+<a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a>, which reads each weight from the source when it creates a worker.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">ExternalWeights</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_ExternalWeights_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ExternalWeights</code></pre>
+  </div>
+  <h5 id="Doji_AI_ExternalWeights_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>While the graph is built and compiled, each weight is a graph input with a fixed shape. The optimizer sees
+only the shapes, so it neither folds nor copies weight data. A pass that would fold a weight (a Cast of a
+float16 weight, for example) leaves the layer in the model. <a class="xref" href="Doji.AI.ExternalWeights.html#Doji_AI_ExternalWeights_Compile">Compile()</a> then makes each input a
+constant without data.</p>
+</div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_AI_ExternalWeights__ctor_" data-uid="Doji.AI.ExternalWeights.#ctor*"></a>
+  <h4 id="Doji_AI_ExternalWeights__ctor_Unity_InferenceEngine_FunctionalGraph_Doji_AI_IWeightSource_" data-uid="Doji.AI.ExternalWeights.#ctor(Unity.InferenceEngine.FunctionalGraph,Doji.AI.IWeightSource)">ExternalWeights(FunctionalGraph, IWeightSource)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExternalWeights(FunctionalGraph graph, IWeightSource source)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a></td>
+        <td><span class="parametername">graph</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.IWeightSource.html">IWeightSource</a></td>
+        <td><span class="parametername">source</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_ExternalWeights_Add_" data-uid="Doji.AI.ExternalWeights.Add*"></a>
+  <h4 id="Doji_AI_ExternalWeights_Add_System_String_Unity_InferenceEngine_DataType_Unity_InferenceEngine_TensorShape_" data-uid="Doji.AI.ExternalWeights.Add(System.String,Unity.InferenceEngine.DataType,Unity.InferenceEngine.TensorShape)">Add(string, DataType, TensorShape)</h4>
+  <div class="markdown level1 summary"><p>Adds the weight <code class="paramref">key</code> of the source to the graph. Adding a key again returns the same
+tensor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FunctionalTensor Add(string key, DataType dataType, TensorShape shape)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">key</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html">DataType</a></td>
+        <td><span class="parametername">dataType</span></td>
+        <td><p><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Float">Float</a>, <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Short">Short</a> (float16 data, to be
+cast to float with FunctionalTensor.Type), <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Int">Int</a> or
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Byte">Byte</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.TensorShape.html">TensorShape</a></td>
+        <td><span class="parametername">shape</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_ExternalWeights_Compile_" data-uid="Doji.AI.ExternalWeights.Compile*"></a>
+  <h4 id="Doji_AI_ExternalWeights_Compile" data-uid="Doji.AI.ExternalWeights.Compile">Compile()</h4>
+  <div class="markdown level1 summary"><p>Compiles the graph, as <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html#Unity_InferenceEngine_FunctionalGraph_Compile">Compile()</a> does, and returns a
+<a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a> whose weights come from the source. Add the outputs to the graph first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModelFile Compile()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

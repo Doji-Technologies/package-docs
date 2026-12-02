@@ -1,0 +1,239 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.formats.gguf/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufConvert.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufConvert.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufConvert",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufConvert.yml\" sourcestartlinenumber=\"1\">Converts GGUF tensor data to float32 or float16 with Burst jobs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufFile",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufFile.yml\" sourcestartlinenumber=\"1\">A GGUF file (version 2 or 3): its metadata and tensor table. The header is read when the file is opened; the\ntensor data stays in the file until <xref href=\"Doji.Gguf.GgufFile.ReadTensor(Doji.Gguf.GgufTensorInfo%2cUnity.Collections.NativeArray%7bSystem.Byte%7d)\" data-throw-if-not-resolved=\"false\"></xref> reads it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufOutput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufOutput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufOutput",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufOutput.yml\" sourcestartlinenumber=\"1\">The value type that <xref href=\"Doji.Gguf.GgufConvert\" data-throw-if-not-resolved=\"false\"></xref> writes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufTensorInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufTensorInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufTensorInfo",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufTensorInfo.yml\" sourcestartlinenumber=\"1\">A tensor of a GGUF file: its name, shape, type, and where its data is in the file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufType",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufType.yml\" sourcestartlinenumber=\"1\">The type of the values of a tensor: ggml's <code>ggml_type</code>, and <code>GGMLQuantizationType</code> of gguf-py.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufTypes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufTypes.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufTypes",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufTypes.yml\" sourcestartlinenumber=\"1\">Block sizes of the tensor types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.GgufValueType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.GgufValueType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.GgufValueType",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.GgufValueType.yml\" sourcestartlinenumber=\"1\">The type of a metadata value: <code>gguf_type</code> of ggml, and <code>GGUFValueType</code> of gguf-py.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.Tests.GgufFileTest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.Tests.GgufFileTest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.Tests.GgufFileTest",
+      "Summary": "<p sourcefile=\"api/Doji.Gguf.Tests.GgufFileTest.yml\" sourcestartlinenumber=\"1\">Reads Data/test.gguf, which tools/make_test_data.py writes with gguf-py.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.Tests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.Tests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf.Tests",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Gguf.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Gguf.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Gguf",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

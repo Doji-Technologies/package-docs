@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>ONNX Format </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="ONNX Format ">
+    
+    
+      <link rel="shortcut icon" href="images/favicon.ico">
+      <link rel="stylesheet" href="styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="styles/docfx.css">
+      <link rel="stylesheet" href="styles/main.css">
+      <meta property="docfx:navrel" content="toc.html">
+      <meta property="docfx:tocrel" content="manual/toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://www.doji-tech.com/">
+                <img id="logo" class="svg" src="images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="onnx-format">ONNX Format</h1>
+
+<p>Reads ONNX model files in Unity without a protobuf library or ONNX Runtime.
+Works on every Unity platform, including IL2CPP and Web builds.</p>
+<p>The package contains C# deserializers generated from <code>onnx.proto3</code> and a small
+wire-format helper, <code>ProtoReader</code>. It only reads; it does not write or edit
+ONNX files, and it does not run models.</p>
+<h2 id="choose-a-reader">Choose a reader</h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Use</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor data in your own storage, for example an inference engine's weights</td>
+<td><code>OnnxModelData</code></td>
+<td>The file buffer. Raw tensor data is borrowed, not copied.</td>
+</tr>
+<tr>
+<td>A complete <code>ModelProto</code> from a file</td>
+<td><code>ModelProto.Deserialize(Stream)</code></td>
+<td>About the file size</td>
+</tr>
+<tr>
+<td>A complete <code>ModelProto</code> from bytes in memory</td>
+<td><code>ModelProto.Deserialize(ReadOnlySpan&lt;byte&gt;)</code></td>
+<td>The input plus a copy of the tensor data</td>
+</tr>
+<tr>
+<td>Only the graph inputs</td>
+<td><code>OnnxModelSignatureReader</code></td>
+<td>A few kilobytes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-a-whole-model">Read a whole model</h2>
+<p>From a file, use the stream parser. It reads <code>raw_data</code> directly into each
+tensor's <code>RawData</code> array, so it needs about as much memory as the file:</p>
+<pre><code class="lang-csharp">using Doji.ONNX;
+
+using var stream = File.OpenRead(&quot;model.onnx&quot;);
+ModelProto model = ModelProto.Deserialize(stream);
+
+Debug.Log($&quot;IR {model.IrVersion}, {model.ProducerName} {model.ProducerVersion}&quot;);
+foreach (NodeProto node in model.Graph.Node)
+    Debug.Log($&quot;{node.OpType}: {string.Join(&quot;, &quot;, node.Input)} -&gt; {string.Join(&quot;, &quot;, node.Output)}&quot;);
+</code></pre>
+<p>A non-seekable stream is copied into memory first.</p>
+<p>When the bytes are already in memory, for example after a download, use the
+span parser. It decodes strings without a temporary array and copies packed
+values in bulk, so it is faster for graphs with many nodes and for tensors in
+typed fields such as <code>float_data</code>:</p>
+<pre><code class="lang-csharp">ModelProto model = ModelProto.Deserialize(bytes.AsSpan());
+</code></pre>
+<p>The span parser copies each tensor's <code>RawData</code> out of the input, so the input
+and the copies are in memory at the same time. <code>ModelProto.Load(path)</code> reads
+the whole file and then calls the span parser. For a file where most bytes are
+<code>raw_data</code>, which is typical of exported models, it is slower than the stream
+parser and needs about twice the file size in memory.</p>
+<h2 id="load-tensor-data-into-your-own-storage">Load tensor data into your own storage</h2>
+<p><code>OnnxModelData</code> parses the model metadata and leaves tensor data in the input
+buffer. Use it when tensor bytes go straight to their final storage, for
+example an inference engine's weight arrays:</p>
+<pre><code class="lang-csharp">OnnxModelData data = OnnxModelData.Load(&quot;model.onnx&quot;);
+ModelProto model = data.Model; // tensor RawData is null, typed data lists are empty
+using var external = new OnnxExternalDataReader(modelDirectory);
+
+foreach (TensorProto initializer in model.Graph.Initializer)
+{
+    if (!data.TryGetData(initializer, out OnnxTensorData tensor)) continue;
+    if (tensor.IsExternal)
+    {
+        var bytes = new byte[tensor.GetExternalRange().Length.Value];
+        external.Read(tensor, bytes);
+    }
+    else if (tensor.TryGetRawBytes(out ArraySegment&lt;byte&gt; raw))
+    {
+        // No copy: the segment points into the loaded file buffer.
+    }
+    else
+    {
+        var bytes = new byte[tensor.DecodedByteLength];
+        tensor.DecodeTo(bytes); // float_data, int32_data, int64_data, ...
+    }
+}
+</code></pre>
+<p><code>TryGetData</code> finds the data of any <code>TensorProto</code> in <code>Model</code>, including
+<code>Constant</code> node values and sparse tensors. <code>DecodeTo</code> and <code>ReadExternalTo</code>
+write into any <code>Span&lt;byte&gt;</code>: a managed array, a <code>NativeArray</code> or memory from
+<code>GraphicsBuffer.LockBufferForWrite</code>.</p>
+<p>Decoded data has the <code>raw_data</code> layout: row-major, little-endian elements, and
+4-bit types packed two per byte. <code>int32_data</code> values are narrowed to the element
+size of the data type (for example <code>FLOAT16</code> to 2 bytes). A tensor that stores
+data in more than one field, or in a field that does not match its data type,
+throws <code>InvalidDataException</code>. String tensors have no <code>raw_data</code> layout; read
+their <code>string_data</code> payloads through <code>Payloads</code> and <code>GetEncodedPayload</code>.</p>
+<p>Raw segments and payloads borrow the input. Do not change the input while you
+use them. A segment keeps the whole input alive. Segment offsets are not aligned
+to the element size.</p>
+<p><code>OnnxExternalDataReader</code> reads stored bytes without conversion. It opens each
+external file once and reuses it for every tensor in that file; dispose it to
+close the files. Locations must be relative paths inside the model directory.
+Offsets are 64-bit, and <code>tensorByteOffset</code> lets you read a tensor larger than
+one destination in chunks. Prefer the <code>byte[]</code> overloads on Mono, where
+<code>Stream.Read(Span&lt;byte&gt;)</code> copies through a temporary buffer.
+<code>OnnxTensorData.ReadExternalTo</code> reads one tensor and opens the file for that
+call only.</p>
+<h2 id="read-only-the-inputs">Read only the inputs</h2>
+<p><code>OnnxModelSignatureReader</code> reads the graph inputs (name, element type, shape)
+and seeks past weights and nodes. It touches a few kilobytes even in a
+multi-gigabyte model.</p>
+<pre><code class="lang-csharp">OnnxModelSignature signature = OnnxModelSignatureReader.ReadSignature(&quot;model.onnx&quot;);
+foreach (OnnxModelInputSignature input in signature.Inputs)
+{
+    var dims = input.Dimensions.Select(d =&gt; d.DimValue?.ToString() ?? d.DimParam ?? &quot;?&quot;);
+    Debug.Log($&quot;{input.Name}: {input.ElementType} [{string.Join(&quot;, &quot;, dims)}]&quot;);
+}
+</code></pre>
+<p>Inputs that are backed by an initializer are left out.</p>
+<h2 id="generated-types">Generated types</h2>
+<ul>
+<li>One <code>sealed partial</code> class per ONNX message in namespace <code>Doji.ONNX</code>, for
+example <code>ModelProto</code>, <code>GraphProto</code>, <code>NodeProto</code>, <code>TensorProto</code>.</li>
+<li>Nested types and enums are in a <code>Types</code> class:
+<code>TensorProto.Types.DataType</code>, <code>TypeProto.Types.Tensor</code>.</li>
+<li>Unset strings, byte arrays, and messages are <code>null</code>. Repeated fields are
+empty lists. Oneofs expose a <code>...Case</code> property.</li>
+<li><code>TensorProto.DataType</code> is an <code>int</code>, as in the schema. Cast it to
+<code>TensorProto.Types.DataType</code>.</li>
+<li><code>MergeFrom(stream, end)</code> reads one message from a seekable stream up to an
+absolute position. Use it with <code>ProtoReader</code> to write your own streaming
+reader that skips what it does not need.</li>
+</ul>
+<h2 id="errors">Errors</h2>
+<p>Malformed data throws <code>InvalidDataException</code> (for example a length that runs
+past its message) or <code>EndOfStreamException</code> (the file ends early). Unknown
+fields from newer ONNX versions are skipped.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Protobuf files are at most 2 GB. For larger models, ONNX stores tensors in
+external files. <code>ModelProto</code> parsers read the <code>ExternalData</code> entries but do
+not open those files; <code>OnnxExternalDataReader</code> reads them.</li>
+<li>No serialization, JSON, or reflection API.</li>
+</ul>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="styles/docfx.js"></script>
+    <script type="text/javascript" src="styles/main.js"></script>
+  </body>
+</html>

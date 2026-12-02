@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class UnetConfig </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class UnetConfig ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Diffusers.UnetConfig">
+
+
+
+  <h1 id="Doji_AI_Diffusers_UnetConfig" data-uid="Doji.AI.Diffusers.UnetConfig" class="text-break">Class UnetConfig</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="Doji.AI.Diffusers.Config.html">Config</a></div>
+    <div class="level2"><span class="xref">UnetConfig</span></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_ConfigName">Config.ConfigName</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_ClassName">Config.ClassName</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_DiffusersVersion">Config.DiffusersVersion</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Diffusers_UnetConfig_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class UnetConfig : Config</code></pre>
+  </div>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_AI_Diffusers_UnetConfig_ActFn_" data-uid="Doji.AI.Diffusers.UnetConfig.ActFn*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ActFn" data-uid="Doji.AI.Diffusers.UnetConfig.ActFn">ActFn</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;act_fn&quot;)]
+public string ActFn { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedType_" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedType*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedType" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedType">AdditionEmbedType</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;addition_embed_type&quot;)]
+public string AdditionEmbedType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedTypeNumHeads_" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedTypeNumHeads*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedTypeNumHeads" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedTypeNumHeads">AdditionEmbedTypeNumHeads</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;addition_embed_type_num_heads&quot;)]
+public int? AdditionEmbedTypeNumHeads { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_AdditionTimeEmbedDim_" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionTimeEmbedDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_AdditionTimeEmbedDim" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionTimeEmbedDim">AdditionTimeEmbedDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;addition_time_embed_dim&quot;)]
+public int? AdditionTimeEmbedDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_AttentionHeadDim_" data-uid="Doji.AI.Diffusers.UnetConfig.AttentionHeadDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_AttentionHeadDim" data-uid="Doji.AI.Diffusers.UnetConfig.AttentionHeadDim">AttentionHeadDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;attention_head_dim&quot;)]
+[JsonConverter(typeof(SingleOrArrayConverter&lt;int?&gt;))]
+public int?[] AttentionHeadDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_BlockOutChannels_" data-uid="Doji.AI.Diffusers.UnetConfig.BlockOutChannels*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_BlockOutChannels" data-uid="Doji.AI.Diffusers.UnetConfig.BlockOutChannels">BlockOutChannels</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;block_out_channels&quot;)]
+public int?[] BlockOutChannels { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_CenterInputSample_" data-uid="Doji.AI.Diffusers.UnetConfig.CenterInputSample*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_CenterInputSample" data-uid="Doji.AI.Diffusers.UnetConfig.CenterInputSample">CenterInputSample</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;center_input_sample&quot;)]
+public bool? CenterInputSample { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ClassEmbedType_" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbedType*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ClassEmbedType" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbedType">ClassEmbedType</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;class_embed_type&quot;)]
+public object ClassEmbedType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ClassEmbeddingsConcat_" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbeddingsConcat*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ClassEmbeddingsConcat" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbeddingsConcat">ClassEmbeddingsConcat</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;class_embeddings_concat&quot;)]
+public bool? ClassEmbeddingsConcat { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ConvInKernel_" data-uid="Doji.AI.Diffusers.UnetConfig.ConvInKernel*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ConvInKernel" data-uid="Doji.AI.Diffusers.UnetConfig.ConvInKernel">ConvInKernel</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;conv_in_kernel&quot;)]
+public int? ConvInKernel { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ConvOutKernel_" data-uid="Doji.AI.Diffusers.UnetConfig.ConvOutKernel*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ConvOutKernel" data-uid="Doji.AI.Diffusers.UnetConfig.ConvOutKernel">ConvOutKernel</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;conv_out_kernel&quot;)]
+public int? ConvOutKernel { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_CrossAttentionDim_" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_CrossAttentionDim" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionDim">CrossAttentionDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;cross_attention_dim&quot;)]
+public int? CrossAttentionDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_CrossAttentionNorm_" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionNorm*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_CrossAttentionNorm" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionNorm">CrossAttentionNorm</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;cross_attention_norm&quot;)]
+public object CrossAttentionNorm { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_DownBlockTypes_" data-uid="Doji.AI.Diffusers.UnetConfig.DownBlockTypes*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_DownBlockTypes" data-uid="Doji.AI.Diffusers.UnetConfig.DownBlockTypes">DownBlockTypes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;down_block_types&quot;)]
+public string[] DownBlockTypes { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_DownsamplePadding_" data-uid="Doji.AI.Diffusers.UnetConfig.DownsamplePadding*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_DownsamplePadding" data-uid="Doji.AI.Diffusers.UnetConfig.DownsamplePadding">DownsamplePadding</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;downsample_padding&quot;)]
+public int? DownsamplePadding { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_DualCrossAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.DualCrossAttention*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_DualCrossAttention" data-uid="Doji.AI.Diffusers.UnetConfig.DualCrossAttention">DualCrossAttention</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;dual_cross_attention&quot;)]
+public bool? DualCrossAttention { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_EncoderHidDim_" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_EncoderHidDim" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDim">EncoderHidDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;encoder_hid_dim&quot;)]
+public object EncoderHidDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_EncoderHidDimType_" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDimType*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_EncoderHidDimType" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDimType">EncoderHidDimType</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;encoder_hid_dim_type&quot;)]
+public object EncoderHidDimType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_FlipSinToCos_" data-uid="Doji.AI.Diffusers.UnetConfig.FlipSinToCos*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_FlipSinToCos" data-uid="Doji.AI.Diffusers.UnetConfig.FlipSinToCos">FlipSinToCos</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;flip_sin_to_cos&quot;)]
+public bool? FlipSinToCos { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_FreqShift_" data-uid="Doji.AI.Diffusers.UnetConfig.FreqShift*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_FreqShift" data-uid="Doji.AI.Diffusers.UnetConfig.FreqShift">FreqShift</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;freq_shift&quot;)]
+public int? FreqShift { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_InChannels_" data-uid="Doji.AI.Diffusers.UnetConfig.InChannels*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_InChannels" data-uid="Doji.AI.Diffusers.UnetConfig.InChannels">InChannels</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;in_channels&quot;)]
+public int? InChannels { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_LayersPerBlock_" data-uid="Doji.AI.Diffusers.UnetConfig.LayersPerBlock*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_LayersPerBlock" data-uid="Doji.AI.Diffusers.UnetConfig.LayersPerBlock">LayersPerBlock</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;layers_per_block&quot;)]
+public int? LayersPerBlock { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_MidBlockOnlyCrossAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockOnlyCrossAttention*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_MidBlockOnlyCrossAttention" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockOnlyCrossAttention">MidBlockOnlyCrossAttention</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;mid_block_only_cross_attention&quot;)]
+public object MidBlockOnlyCrossAttention { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_MidBlockScaleFactor_" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockScaleFactor*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_MidBlockScaleFactor" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockScaleFactor">MidBlockScaleFactor</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;mid_block_scale_factor&quot;)]
+public int? MidBlockScaleFactor { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_MidBlockType_" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockType*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_MidBlockType" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockType">MidBlockType</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;mid_block_type&quot;)]
+public string MidBlockType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_NormEps_" data-uid="Doji.AI.Diffusers.UnetConfig.NormEps*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_NormEps" data-uid="Doji.AI.Diffusers.UnetConfig.NormEps">NormEps</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;norm_eps&quot;)]
+public double NormEps { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_NormNumGroups_" data-uid="Doji.AI.Diffusers.UnetConfig.NormNumGroups*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_NormNumGroups" data-uid="Doji.AI.Diffusers.UnetConfig.NormNumGroups">NormNumGroups</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;norm_num_groups&quot;)]
+public int? NormNumGroups { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_NumAttentionHeads_" data-uid="Doji.AI.Diffusers.UnetConfig.NumAttentionHeads*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_NumAttentionHeads" data-uid="Doji.AI.Diffusers.UnetConfig.NumAttentionHeads">NumAttentionHeads</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_attention_heads&quot;)]
+public object NumAttentionHeads { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_NumClassEmbeds_" data-uid="Doji.AI.Diffusers.UnetConfig.NumClassEmbeds*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_NumClassEmbeds" data-uid="Doji.AI.Diffusers.UnetConfig.NumClassEmbeds">NumClassEmbeds</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_class_embeds&quot;)]
+public object NumClassEmbeds { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_OnlyCrossAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.OnlyCrossAttention*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_OnlyCrossAttention" data-uid="Doji.AI.Diffusers.UnetConfig.OnlyCrossAttention">OnlyCrossAttention</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;only_cross_attention&quot;)]
+public bool? OnlyCrossAttention { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_OutChannels_" data-uid="Doji.AI.Diffusers.UnetConfig.OutChannels*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_OutChannels" data-uid="Doji.AI.Diffusers.UnetConfig.OutChannels">OutChannels</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;out_channels&quot;)]
+public int? OutChannels { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ProjectionClassEmbeddingsInputDim_" data-uid="Doji.AI.Diffusers.UnetConfig.ProjectionClassEmbeddingsInputDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ProjectionClassEmbeddingsInputDim" data-uid="Doji.AI.Diffusers.UnetConfig.ProjectionClassEmbeddingsInputDim">ProjectionClassEmbeddingsInputDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;projection_class_embeddings_input_dim&quot;)]
+public int? ProjectionClassEmbeddingsInputDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ResnetOutScaleFactor_" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetOutScaleFactor*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ResnetOutScaleFactor" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetOutScaleFactor">ResnetOutScaleFactor</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;resnet_out_scale_factor&quot;)]
+public float? ResnetOutScaleFactor { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ResnetSkipTimeAct_" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetSkipTimeAct*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ResnetSkipTimeAct" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetSkipTimeAct">ResnetSkipTimeAct</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;resnet_skip_time_act&quot;)]
+public bool? ResnetSkipTimeAct { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_ResnetTimeScaleShift_" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetTimeScaleShift*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_ResnetTimeScaleShift" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetTimeScaleShift">ResnetTimeScaleShift</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;resnet_time_scale_shift&quot;)]
+public string ResnetTimeScaleShift { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_SampleSize_" data-uid="Doji.AI.Diffusers.UnetConfig.SampleSize*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_SampleSize" data-uid="Doji.AI.Diffusers.UnetConfig.SampleSize">SampleSize</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;sample_size&quot;)]
+public int SampleSize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeCondProjDim_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeCondProjDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_TimeCondProjDim" data-uid="Doji.AI.Diffusers.UnetConfig.TimeCondProjDim">TimeCondProjDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_cond_proj_dim&quot;)]
+public object TimeCondProjDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingActFn_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingActFn*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingActFn" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingActFn">TimeEmbeddingActFn</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_embedding_act_fn&quot;)]
+public object TimeEmbeddingActFn { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingDim_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingDim*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingDim" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingDim">TimeEmbeddingDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_embedding_dim&quot;)]
+public object TimeEmbeddingDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingType_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingType*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingType" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingType">TimeEmbeddingType</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_embedding_type&quot;)]
+public string TimeEmbeddingType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_TimestepPostAct_" data-uid="Doji.AI.Diffusers.UnetConfig.TimestepPostAct*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_TimestepPostAct" data-uid="Doji.AI.Diffusers.UnetConfig.TimestepPostAct">TimestepPostAct</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;timestep_post_act&quot;)]
+public object TimestepPostAct { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_TransformerLayersPerBlock_" data-uid="Doji.AI.Diffusers.UnetConfig.TransformerLayersPerBlock*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_TransformerLayersPerBlock" data-uid="Doji.AI.Diffusers.UnetConfig.TransformerLayersPerBlock">TransformerLayersPerBlock</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;transformer_layers_per_block&quot;)]
+[JsonConverter(typeof(SingleOrArrayConverter&lt;int?&gt;))]
+public int?[] TransformerLayersPerBlock { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_UpBlockTypes_" data-uid="Doji.AI.Diffusers.UnetConfig.UpBlockTypes*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_UpBlockTypes" data-uid="Doji.AI.Diffusers.UnetConfig.UpBlockTypes">UpBlockTypes</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;up_block_types&quot;)]
+public string[] UpBlockTypes { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_UpcastAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.UpcastAttention*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_UpcastAttention" data-uid="Doji.AI.Diffusers.UnetConfig.UpcastAttention">UpcastAttention</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;upcast_attention&quot;)]
+public object UpcastAttention { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_UnetConfig_UseLinearProjection_" data-uid="Doji.AI.Diffusers.UnetConfig.UseLinearProjection*"></a>
+  <h4 id="Doji_AI_Diffusers_UnetConfig_UseLinearProjection" data-uid="Doji.AI.Diffusers.UnetConfig.UseLinearProjection">UseLinearProjection</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;use_linear_projection&quot;)]
+public bool? UseLinearProjection { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

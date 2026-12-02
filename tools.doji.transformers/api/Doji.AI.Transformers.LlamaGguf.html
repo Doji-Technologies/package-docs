@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class LlamaGguf </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class LlamaGguf ">
+    
+    <meta name="description" content="Decoder-only models with the layers of Llama from a GGUF file of llama.cpp: the architectures llama (, for example SmolLM2), qwen2 (), qwen3 () and phi3 (). Builds their config, and their graph with the inputs and outputs of the ONNX export ().">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Transformers.LlamaGguf">
+
+
+
+  <h1 id="Doji_AI_Transformers_LlamaGguf" data-uid="Doji.AI.Transformers.LlamaGguf" class="text-break">Class LlamaGguf</h1>
+  <div class="markdown level0 summary"><p>Decoder-only models with the layers of Llama from a GGUF file of llama.cpp: the architectures <code>llama</code>
+(<a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a>, for example SmolLM2), <code>qwen2</code> (<a class="xref" href="Doji.AI.Transformers.Qwen2ForCausalLM.html">Qwen2ForCausalLM</a>),
+<code>qwen3</code> (<a class="xref" href="Doji.AI.Transformers.Qwen3ForCausalLM.html">Qwen3ForCausalLM</a>) and <code>phi3</code> (<a class="xref" href="Doji.AI.Transformers.Phi3ForCausalLM.html">Phi3ForCausalLM</a>). Builds their config, and their graph with the inputs and outputs of
+the ONNX export (<a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html">PreTrainedModel</a>).</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">LlamaGguf</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Transformers.html">Transformers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Transformers_LlamaGguf_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class LlamaGguf</code></pre>
+  </div>
+  <h5 id="Doji_AI_Transformers_LlamaGguf_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>convert_hf_to_gguf.py of llama.cpp changes the tensors of transformers, and the graph undoes that:</p>
+<ul><li>For <code>llama</code>, the rows of the query and key weights of each head are permuted: row 2j holds row j
+and row 2j + 1 holds row j + head_dim / 2. llama.cpp then rotates the pairs of neighbor values. The graph does
+the same: the rotary embedding of neighbor pairs on the permuted heads gives the dot products of the rotary
+embedding of transformers on the original heads, because the query and the key are permuted alike. The keys
+in the cache are in the permuted order, which the cache does not see.</li><li>For <code>phi3</code>, <code>attn_qkv</code> holds the rows of the query, key and value weights, and <code>ffn_up</code>
+the rows of the gate and up weights, as in transformers. A long-context Phi-3 model has the LongRoPE factors
+<code>rope_factors_short</code> and <code>rope_factors_long</code>.</li></ul>
+<a class="xref" href="Doji.AI.Transformers.LlamaGguf.html#Doji_AI_Transformers_LlamaGguf_HiddenStates_Doji_AI_Transformers_GgufWeights_Doji_AI_Transformers_PretrainedConfig_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_System_Int32_Unity_InferenceEngine_FunctionalTensor_">HiddenStates(GgufWeights, PretrainedConfig, FunctionalTensor, FunctionalTensor, int, FunctionalTensor)</a> builds the layers into a graph of another package, for example the text encoder of
+a diffusion model. It also reads <code>qwen3vl</code> files, the language model of Qwen3-VL, for text without images:
+all three axes of its multimodal rotary embedding then have the position of the token, which is the rotary
+embedding of Qwen3. <a class="xref" href="Doji.AI.Transformers.LlamaGguf.html#Doji_AI_Transformers_LlamaGguf_Config_Doji_Gguf_GgufFile_">Config(GgufFile)</a> reads these files too, but they do not generate text here.
+</div>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Transformers_LlamaGguf_Config_" data-uid="Doji.AI.Transformers.LlamaGguf.Config*"></a>
+  <h4 id="Doji_AI_Transformers_LlamaGguf_Config_Doji_Gguf_GgufFile_" data-uid="Doji.AI.Transformers.LlamaGguf.Config(Doji.Gguf.GgufFile)">Config(GgufFile)</h4>
+  <div class="markdown level1 summary"><p>The config of the model class of transformers for the architecture of <code class="paramref">file</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PretrainedConfig Config(GgufFile file)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">GgufFile</span></td>
+        <td><span class="parametername">file</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_LlamaGguf_HiddenStates_" data-uid="Doji.AI.Transformers.LlamaGguf.HiddenStates*"></a>
+  <h4 id="Doji_AI_Transformers_LlamaGguf_HiddenStates_Doji_AI_Transformers_GgufWeights_Doji_AI_Transformers_PretrainedConfig_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_System_Int32_Unity_InferenceEngine_FunctionalTensor_" data-uid="Doji.AI.Transformers.LlamaGguf.HiddenStates(Doji.AI.Transformers.GgufWeights,Doji.AI.Transformers.PretrainedConfig,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,System.Int32,Unity.InferenceEngine.FunctionalTensor)">HiddenStates(GgufWeights, PretrainedConfig, FunctionalTensor, FunctionalTensor, int, FunctionalTensor)</h4>
+  <div class="markdown level1 summary"><p>Adds the first <code class="paramref">layers</code> layers of the model in <code class="paramref">weights</code> to its graph,
+without a KV cache, and returns the hidden states of transformers' <code>output_hidden_states</code>: element k
+is the input of layer k, and element <code class="paramref">layers</code> the output of the last layer. When
+<code class="paramref">layers</code> is all the layers of the model, the last element is after the final norm, as in
+transformers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor[] HiddenStates(GgufWeights weights, PretrainedConfig config, FunctionalTensor inputIds, FunctionalTensor attentionMask, int layers, FunctionalTensor positionIds = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.GgufWeights.html">GgufWeights</a></td>
+        <td><span class="parametername">weights</span></td>
+        <td><p>The weights of a GGUF file of the architecture <code>llama</code>, <code>qwen2</code>,
+<code>qwen3</code>, <code>phi3</code> or <code>qwen3vl</code>. Add the inputs of the graph before you call this: the weights
+become inputs of the graph after them.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td><span class="parametername">config</span></td>
+        <td><p>The config of <a class="xref" href="Doji.AI.Transformers.LlamaGguf.html#Doji_AI_Transformers_LlamaGguf_Config_Doji_Gguf_GgufFile_">Config(GgufFile)</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">inputIds</span></td>
+        <td><p>(1, tokens) int.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">attentionMask</span></td>
+        <td><p>(1, tokens) int, 0 for padding.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">layers</span></td>
+        <td><p>The number of layers to run, at most <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html#Doji_AI_Transformers_PretrainedConfig_NumHiddenLayers">NumHiddenLayers</a>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></td>
+        <td><span class="parametername">positionIds</span></td>
+        <td><p>(1, tokens) int, the positions of the rotary embedding, as transformers'
+<code>position_ids</code>. Without them, 0, 1, 2, .... The attention mask does not use them: a token sees the
+tokens before it in the sequence, as in transformers.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

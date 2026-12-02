@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class PretrainedConfig </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class PretrainedConfig ">
+    
+    <meta name="description" content="Base class for all configuration classes. Handles a few parameters common to all models&#39; configurations as well as methods for loading configurations.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Transformers.PretrainedConfig">
+
+
+
+  <h1 id="Doji_AI_Transformers_PretrainedConfig" data-uid="Doji.AI.Transformers.PretrainedConfig" class="text-break">Class PretrainedConfig</h1>
+  <div class="markdown level0 summary"><p>Base class for all configuration classes. Handles a few parameters common to all models' configurations
+as well as methods for loading configurations.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">PretrainedConfig</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Transformers.html">Transformers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Transformers_PretrainedConfig_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PretrainedConfig</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_AI_Transformers_PretrainedConfig__ctor_" data-uid="Doji.AI.Transformers.PretrainedConfig.#ctor*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig__ctor" data-uid="Doji.AI.Transformers.PretrainedConfig.#ctor">PretrainedConfig()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PretrainedConfig()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_AI_Transformers_PretrainedConfig_Architectures_" data-uid="Doji.AI.Transformers.PretrainedConfig.Architectures*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_Architectures" data-uid="Doji.AI.Transformers.PretrainedConfig.Architectures">Architectures</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;architectures&quot;)]
+public List&lt;string&gt; Architectures { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_HeadDim_" data-uid="Doji.AI.Transformers.PretrainedConfig.HeadDim*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_HeadDim" data-uid="Doji.AI.Transformers.PretrainedConfig.HeadDim">HeadDim</h4>
+  <div class="markdown level1 summary"><p>The size of one attention head. Null means <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html#Doji_AI_Transformers_PretrainedConfig_HiddenSize">HiddenSize</a> / <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html#Doji_AI_Transformers_PretrainedConfig_NumAttentionHeads">NumAttentionHeads</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;head_dim&quot;)]
+public int? HeadDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_HiddenSize_" data-uid="Doji.AI.Transformers.PretrainedConfig.HiddenSize*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_HiddenSize" data-uid="Doji.AI.Transformers.PretrainedConfig.HiddenSize">HiddenSize</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;hidden_size&quot;)]
+public int HiddenSize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_IsEncoderDecoder_" data-uid="Doji.AI.Transformers.PretrainedConfig.IsEncoderDecoder*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_IsEncoderDecoder" data-uid="Doji.AI.Transformers.PretrainedConfig.IsEncoderDecoder">IsEncoderDecoder</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;is_encoder_decoder&quot;)]
+public bool IsEncoderDecoder { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_LayerTypes_" data-uid="Doji.AI.Transformers.PretrainedConfig.LayerTypes*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_LayerTypes" data-uid="Doji.AI.Transformers.PretrainedConfig.LayerTypes">LayerTypes</h4>
+  <div class="markdown level1 summary"><p>The kind of each layer of a model that mixes layer kinds: <code>&quot;full_attention&quot;</code> or
+<code>&quot;linear_attention&quot;</code>. Null means all layers are full attention.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;layer_types&quot;)]
+public List&lt;string&gt; LayerTypes { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_LinearConvKernelDim_" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearConvKernelDim*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_LinearConvKernelDim" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearConvKernelDim">LinearConvKernelDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;linear_conv_kernel_dim&quot;)]
+public int? LinearConvKernelDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_LinearKeyHeadDim_" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearKeyHeadDim*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_LinearKeyHeadDim" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearKeyHeadDim">LinearKeyHeadDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;linear_key_head_dim&quot;)]
+public int? LinearKeyHeadDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_LinearNumKeyHeads_" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearNumKeyHeads*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_LinearNumKeyHeads" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearNumKeyHeads">LinearNumKeyHeads</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;linear_num_key_heads&quot;)]
+public int? LinearNumKeyHeads { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_LinearNumValueHeads_" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearNumValueHeads*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_LinearNumValueHeads" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearNumValueHeads">LinearNumValueHeads</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;linear_num_value_heads&quot;)]
+public int? LinearNumValueHeads { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_LinearValueHeadDim_" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearValueHeadDim*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_LinearValueHeadDim" data-uid="Doji.AI.Transformers.PretrainedConfig.LinearValueHeadDim">LinearValueHeadDim</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;linear_value_head_dim&quot;)]
+public int? LinearValueHeadDim { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_MaxPositionEmbeddings_" data-uid="Doji.AI.Transformers.PretrainedConfig.MaxPositionEmbeddings*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_MaxPositionEmbeddings" data-uid="Doji.AI.Transformers.PretrainedConfig.MaxPositionEmbeddings">MaxPositionEmbeddings</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;max_position_embeddings&quot;)]
+public int? MaxPositionEmbeddings { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_ModelType_" data-uid="Doji.AI.Transformers.PretrainedConfig.ModelType*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_ModelType" data-uid="Doji.AI.Transformers.PretrainedConfig.ModelType">ModelType</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;model_type&quot;)]
+public string ModelType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_NameOrPath_" data-uid="Doji.AI.Transformers.PretrainedConfig.NameOrPath*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_NameOrPath" data-uid="Doji.AI.Transformers.PretrainedConfig.NameOrPath">NameOrPath</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;_name_or_path&quot;)]
+public string NameOrPath { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_NumAttentionHeads_" data-uid="Doji.AI.Transformers.PretrainedConfig.NumAttentionHeads*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_NumAttentionHeads" data-uid="Doji.AI.Transformers.PretrainedConfig.NumAttentionHeads">NumAttentionHeads</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_attention_heads&quot;)]
+public int NumAttentionHeads { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_NumHiddenLayers_" data-uid="Doji.AI.Transformers.PretrainedConfig.NumHiddenLayers*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_NumHiddenLayers" data-uid="Doji.AI.Transformers.PretrainedConfig.NumHiddenLayers">NumHiddenLayers</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_hidden_layers&quot;)]
+public int NumHiddenLayers { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_NumKeyValueHeads_" data-uid="Doji.AI.Transformers.PretrainedConfig.NumKeyValueHeads*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_NumKeyValueHeads" data-uid="Doji.AI.Transformers.PretrainedConfig.NumKeyValueHeads">NumKeyValueHeads</h4>
+  <div class="markdown level1 summary"><p>The number of key and value heads of grouped-query attention. Null means <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html#Doji_AI_Transformers_PretrainedConfig_NumAttentionHeads">NumAttentionHeads</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_key_value_heads&quot;)]
+public int? NumKeyValueHeads { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_OriginalMaxPositionEmbeddings_" data-uid="Doji.AI.Transformers.PretrainedConfig.OriginalMaxPositionEmbeddings*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_OriginalMaxPositionEmbeddings" data-uid="Doji.AI.Transformers.PretrainedConfig.OriginalMaxPositionEmbeddings">OriginalMaxPositionEmbeddings</h4>
+  <div class="markdown level1 summary"><p>The context of training before the rope scaling, for example of the LongRoPE of the long-context Phi-3
+models.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;original_max_position_embeddings&quot;)]
+public int? OriginalMaxPositionEmbeddings { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_SlidingWindow_" data-uid="Doji.AI.Transformers.PretrainedConfig.SlidingWindow*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_SlidingWindow" data-uid="Doji.AI.Transformers.PretrainedConfig.SlidingWindow">SlidingWindow</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;sliding_window&quot;)]
+public int? SlidingWindow { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_TextConfig_" data-uid="Doji.AI.Transformers.PretrainedConfig.TextConfig*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_TextConfig" data-uid="Doji.AI.Transformers.PretrainedConfig.TextConfig">TextConfig</h4>
+  <div class="markdown level1 summary"><p>The config of the language model, in the config of a model that also has a vision tower, such as
+Qwen3.5. Null when the config is that of the language model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;text_config&quot;)]
+public PretrainedConfig TextConfig { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_VocabSize_" data-uid="Doji.AI.Transformers.PretrainedConfig.VocabSize*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_VocabSize" data-uid="Doji.AI.Transformers.PretrainedConfig.VocabSize">VocabSize</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;vocab_size&quot;)]
+public int VocabSize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Transformers_PretrainedConfig_GetTextConfig_" data-uid="Doji.AI.Transformers.PretrainedConfig.GetTextConfig*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_GetTextConfig" data-uid="Doji.AI.Transformers.PretrainedConfig.GetTextConfig">GetTextConfig()</h4>
+  <div class="markdown level1 summary"><p>The config of the language model, as transformers' <code>get_text_config</code>: <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html#Doji_AI_Transformers_PretrainedConfig_TextConfig">TextConfig</a>, or
+this config when it has none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PretrainedConfig GetTextConfig()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Transformers_PretrainedConfig_IsLinearAttention_" data-uid="Doji.AI.Transformers.PretrainedConfig.IsLinearAttention*"></a>
+  <h4 id="Doji_AI_Transformers_PretrainedConfig_IsLinearAttention_System_Int32_" data-uid="Doji.AI.Transformers.PretrainedConfig.IsLinearAttention(System.Int32)">IsLinearAttention(int)</h4>
+  <div class="markdown level1 summary"><p>Whether layer <code class="paramref">layerIdx</code> is a linear attention layer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsLinearAttention(int layerIdx)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">layerIdx</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

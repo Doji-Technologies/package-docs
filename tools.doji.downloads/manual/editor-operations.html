@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Persistent Editor operations </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Persistent Editor operations ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.downloads">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="persistent-editor-operations">Persistent Editor operations</h1>
+
+<p>A domain reload stops every running <code>async</code> method in the Editor. That happens
+whenever scripts recompile or you enter Play mode. For a download that takes
+minutes, that is not good enough.</p>
+<p><code>EditorPersistentOperationRunner</code> and <code>EditorPersistentItemQueueExecutor</code> keep
+a queue of work on disk, so the work continues after a domain reload or an
+Editor restart:</p>
+<ul>
+<li>the <strong>runner</strong> saves the queue, shows an entry in the <strong>Background Tasks</strong>
+window with a cancel button, and deletes the queue when the work is done or
+cancelled</li>
+<li>the <strong>executor</strong> processes the queue one item at a time and saves it between
+items</li>
+</ul>
+<p>Your item code only does the work. It never saves or resumes anything itself.</p>
+<h2 id="example-download-a-list-of-files">Example: download a list of files</h2>
+<pre><code class="lang-csharp">using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Doji.Downloads;
+using Doji.Downloads.Editor;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+static class ModelDownloads
+{
+    static readonly string[] Urls =
+    {
+        &quot;https://example.com/models/encoder.onnx&quot;,
+        &quot;https://example.com/models/decoder.onnx&quot;,
+    };
+
+    static readonly EditorPersistentOperationRunner Runner = new(
+        &quot;Model Downloads&quot;,
+        &quot;Preparing&quot;,
+        &quot;Library/ModelDownloads/state.json&quot;);
+
+    // Continue an interrupted queue after a domain reload or an Editor restart.
+    static ModelDownloads()
+    {
+        EditorApplication.delayCall += () =&gt;
+        {
+            if (Runner.HasPersistedState())
+            {
+                Start();
+            }
+        };
+    }
+
+    [MenuItem(&quot;Tools/Download Models&quot;)]
+    static void Start()
+    {
+        Runner.StartOrResume(
+            () =&gt; PersistentItemQueueState.Create(Urls),
+            RunAsync,
+            exception =&gt; Debug.LogError(exception.Message),
+            () =&gt; Debug.Log(&quot;Model download canceled.&quot;));
+    }
+
+    static async Task&lt;bool&gt; RunAsync(PersistentItemQueueState state, EditorPersistentOperationContext context)
+    {
+        var downloader = new ResumableDownloader();
+        await EditorPersistentItemQueueExecutor.ExecuteAsync(
+            state,
+            Urls,
+            url =&gt; url,
+            Runner.SaveState,
+            async (url, index, count, itemContext) =&gt;
+            {
+                itemContext.ReportProgress(index / (float)count, $&quot;Downloading {Path.GetFileName(url)}&quot;);
+                var target = Path.Combine(&quot;Library/ModelDownloads&quot;, Path.GetFileName(url));
+                await downloader.DownloadFileAsync(url, target, null, null, itemContext.CancellationToken);
+            },
+            context);
+
+        return true;
+    }
+}
+</code></pre>
+<h2 id="how-the-pieces-fit">How the pieces fit</h2>
+<ol>
+<li><code>StartOrResume</code> loads the saved queue, or creates it with the first callback
+and saves it.</li>
+<li>The executor skips items whose keys are no longer in the queue, so a resumed
+queue continues where it stopped. Pass the full list every time.</li>
+<li>Before each item, the executor saves the queue with that item as the current
+item. After the item, it removes the item's key and saves again.</li>
+<li>When <code>RunAsync</code> returns <code>true</code>, the runner deletes the queue. Return <code>false</code>
+to keep it, for example after a failure the user should retry.</li>
+</ol>
+<p>Item keys must be stable across reloads: use a URL, a path or another ID, not an
+index.</p>
+<h2 id="cancellation">Cancellation</h2>
+<p>The <strong>Background Tasks</strong> cancel button and <code>Runner.Cancel()</code> cancel
+<code>context.CancellationToken</code>. Pass it on to downloads and other async work, and
+let the resulting <code>OperationCanceledException</code> through. The runner then deletes
+the queue, so a cancelled operation does not resume, and calls your
+<code>onCanceled</code> callback.</p>
+<h2 id="failures">Failures</h2>
+<p>If <code>RunAsync</code> throws, the runner calls <code>onUnhandledException</code> on the main thread
+and keeps the queue. The next <code>StartOrResume</code>, or the next domain reload with
+the code above, retries from the item that failed. Downloads in that item
+resume from their partial files.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

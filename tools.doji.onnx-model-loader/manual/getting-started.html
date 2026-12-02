@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Getting started </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Getting started ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/">
+                <img id="logo" class="svg" src="../images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<h2 id="installation">Installation</h2>
+<p>ONNX Model Loader is published on OpenUPM. Add a scoped registry for
+<code>tools.doji</code> to <code>Packages/manifest.json</code>, then add the package:</p>
+<pre><code class="lang-json">{
+  &quot;scopedRegistries&quot;: [
+    {
+      &quot;name&quot;: &quot;OpenUPM&quot;,
+      &quot;url&quot;: &quot;https://package.openupm.com&quot;,
+      &quot;scopes&quot;: [ &quot;tools.doji&quot; ]
+    }
+  ],
+  &quot;dependencies&quot;: {
+    &quot;tools.doji.onnx-model-loader&quot;: &quot;1.0.0&quot;
+  }
+}
+</code></pre>
+<p>Package Manager also installs the dependencies:</p>
+<ul>
+<li>Inference Engine (<code>com.unity.ai.inference</code>) 2.6.1</li>
+<li>ONNX Format (<code>tools.doji.formats.onnx</code>), which parses the ONNX files</li>
+</ul>
+<p>ONNX Model Loader requires Unity 6000.3 LTS or later.</p>
+<p>If you build a package on top of ONNX Model Loader, add
+<code>tools.doji.onnx-model-loader</code> to the <code>dependencies</code> of your own
+<code>package.json</code> instead.</p>
+<h2 id="reference-the-assembly">Reference the assembly</h2>
+<p>If your code is in an assembly definition, add <code>Doji.AI.ONNXModelLoader</code> and
+<code>Unity.InferenceEngine</code> to its references. Code in <code>Assembly-CSharp</code> needs no
+change.</p>
+<h2 id="your-first-model">Your first model</h2>
+<p><code>OnnxModelLoader.Load</code> reads the file, converts it, and returns an Inference
+Engine <code>Model</code>. Run it with a <code>Worker</code> as you would run an imported model:</p>
+<pre><code class="lang-csharp">using Doji.AI;
+using Unity.InferenceEngine;
+using UnityEngine;
+
+public class RunModel : MonoBehaviour
+{
+    Worker m_Worker;
+
+    void Start()
+    {
+        string path = System.IO.Path.Combine(Application.persistentDataPath, &quot;model.onnx&quot;);
+        Model model = OnnxModelLoader.Load(path);
+        m_Worker = new Worker(model, BackendType.GPUCompute);
+    }
+
+    void OnDestroy()
+    {
+        m_Worker?.Dispose();
+    }
+}
+</code></pre>
+<p><code>Load</code> works in the Editor and in players. It reads a local file. On Android
+and Web, <code>StreamingAssets</code> is not a local file: download or copy the model
+into <code>Application.persistentDataPath</code> first.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

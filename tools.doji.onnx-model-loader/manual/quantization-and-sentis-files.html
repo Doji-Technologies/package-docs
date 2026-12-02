@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Quantization and .sentis files </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Quantization and .sentis files ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/">
+                <img id="logo" class="svg" src="../images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="quantization-and-sentis-files">Quantization and .sentis files</h1>
+
+<p>A model reaches your application as one of two file types. Each type loads
+with a different API:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Load with</th>
+<th>Conversion at load</th>
+<th>Weights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.onnx</code></td>
+<td><code>OnnxModelLoader.Load</code> (this package)</td>
+<td>Yes, on every load</td>
+<td>float32, or quantized while loading</td>
+</tr>
+<tr>
+<td><code>.sentis</code></td>
+<td><code>ModelLoader.Load</code> (Inference Engine)</td>
+<td>No</td>
+<td>As stored in the file</td>
+</tr>
+</tbody>
+</table>
+<p><code>OnnxModelLoader.Load</code> does not read <code>.sentis</code> files, and <code>ModelLoader.Load</code>
+does not read <code>.onnx</code> files.</p>
+<h2 id="load-an-onnx-file">Load an ONNX file</h2>
+<p><code>OnnxModelLoader.Load(path)</code> converts the file and returns a model with
+float32 weights, the same as the ONNX file.</p>
+<p><code>OnnxModelLoader.Load(path, quantization)</code> converts the file and quantizes the
+weights while it loads. Pass <code>QuantizationType.Float16</code> or
+<code>QuantizationType.Uint8</code>:</p>
+<pre><code class="lang-csharp">Model model = OnnxModelLoader.Load(path, QuantizationType.Float16);
+</code></pre>
+<ul>
+<li>The quantized weights are the weights of <code>MatMul</code>, <code>Gemm</code>, <code>Conv</code>,
+<code>ConvTranspose</code> and <code>Gather</code>, the same weights that Inference Engine's
+<code>ModelQuantizer.QuantizeWeights</code> quantizes. Rank-1 tensors, such as
+biases, stay float32.</li>
+<li>The loader quantizes one weight at a time. Only that weight is in memory as
+float32, so a model loads if its quantized weights fit in memory, even if
+its float32 weights do not.</li>
+<li>The returned model holds all the quantized weights. A float16 model needs
+about half the memory of the float32 model, a uint8 model about a quarter.</li>
+<li>The model dequantizes each weight to float32 when it runs, as a model
+quantized with <code>ModelQuantizer</code> does.</li>
+</ul>
+<p><code>Load</code> converts the file every time. To load the same model often, convert
+it to a <code>.sentis</code> file once.</p>
+<h2 id="convert-an-onnx-file-to-a-sentis-file">Convert an ONNX file to a .sentis file</h2>
+<p><code>OnnxModelLoader.Save</code> converts an ONNX file and writes a <code>.sentis</code> file. With
+a quantization type, the file holds the quantized weights:</p>
+<pre><code class="lang-csharp">OnnxModelLoader.Save(onnxPath, sentisPath, QuantizationType.Float16);
+</code></pre>
+<p><code>Save</code> never holds all weights in memory, quantized or not. It reads each
+weight from the ONNX file, quantizes it, and writes it to the <code>.sentis</code> file,
+one weight at a time. Use <code>Save</code> instead of <code>Load</code> followed by
+<code>ModelWriter.Save</code>, which needs all weights in memory.</p>
+<p><code>Save</code> can change the model before it writes it, for example to fix input
+shapes. When <code>beforeSave</code> runs, the weight constants have no data yet: change
+only the layers, inputs and outputs.</p>
+<pre><code class="lang-csharp">OnnxModelLoader.Save(onnxPath, sentisPath, QuantizationType.Uint8, model =&gt;
+{
+    // Change model.inputs or model.layers here.
+});
+</code></pre>
+<h2 id="load-a-sentis-file">Load a .sentis file</h2>
+<p>Load a <code>.sentis</code> file with Inference Engine. It needs no conversion, and its
+weights load as the file stores them: a file that <code>Save</code> wrote with
+quantization loads with quantized weights.</p>
+<pre><code class="lang-csharp">Model model = ModelLoader.Load(sentisPath);
+</code></pre>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class PngMetadata </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class PngMetadata ">
+    
+    <meta name="description" content="Image Metadata, wrapper over a ChunksList">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.Pngcs.Chunks.PngMetadata">
+
+
+
+  <h1 id="Doji_Pngcs_Chunks_PngMetadata" data-uid="Doji.Pngcs.Chunks.PngMetadata" class="text-break">Class PngMetadata</h1>
+  <div class="markdown level0 summary"><p>Image Metadata, wrapper over a ChunksList</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">PngMetadata</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a>.<a class="xref" href="Doji.Pngcs.Chunks.html">Chunks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PngMetadata</code></pre>
+  </div>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>Additional image info, apart from the ImageInfo and the pixels themselves.
+Includes Palette and ancillary chunks.
+This class provides a wrapper over the collection of chunks of a image (read or to write) and provides some high
+level methods to access them</p>
+</div>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_CreatePLTEChunk_" data-uid="Doji.Pngcs.Chunks.PngMetadata.CreatePLTEChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_CreatePLTEChunk" data-uid="Doji.Pngcs.Chunks.PngMetadata.CreatePLTEChunk">CreatePLTEChunk()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkPLTE CreatePLTEChunk()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkPLTE.html">PngChunkPLTE</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_CreateTRNSChunk_" data-uid="Doji.Pngcs.Chunks.PngMetadata.CreateTRNSChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_CreateTRNSChunk" data-uid="Doji.Pngcs.Chunks.PngMetadata.CreateTRNSChunk">CreateTRNSChunk()</h4>
+  <div class="markdown level1 summary"><p>Creates a new empty TRNS chunk, queues it for write and return it to the caller, who should fill its entries</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTRNS CreateTRNSChunk()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTRNS.html">PngChunkTRNS</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetDpi_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetDpi*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetDpi" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetDpi">GetDpi()</h4>
+  <div class="markdown level1 summary"><p>Returns physical resolution, in DPI, in both coordinates</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double[] GetDpi()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[]</td>
+        <td><p>[dpix,dpiy], -1 if not set or unknown dimensions</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetPLTE_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetPLTE*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetPLTE" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetPLTE">GetPLTE()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkPLTE GetPLTE()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkPLTE.html">PngChunkPLTE</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetTRNS_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTRNS*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetTRNS" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTRNS">GetTRNS()</h4>
+  <div class="markdown level1 summary"><p>Returns the TRNS chunk, if present</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTRNS GetTRNS()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTRNS.html">PngChunkTRNS</a></td>
+        <td><p>null if not present</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetTime_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTime*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetTime" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTime">GetTime()</h4>
+  <div class="markdown level1 summary"><p>Gets image timestamp, TIME chunk</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTIME GetTime()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTIME.html">PngChunkTIME</a></td>
+        <td><p>TIME chunk, null if not present</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetTimeAsString_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTimeAsString*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetTimeAsString" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTimeAsString">GetTimeAsString()</h4>
+  <div class="markdown level1 summary"><p>Gets image timestamp, TIME chunk, as a String</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetTimeAsString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>Formated TIME, empty string if not present</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetTxtForKey_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTxtForKey*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetTxtForKey_System_String_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTxtForKey(System.String)">GetTxtForKey(string)</h4>
+  <div class="markdown level1 summary"><p>Joins all strings for a given key</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetTxtForKey(string key)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">key</span></td>
+        <td><p>Key</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>Concatenated (with newlines) if several found, empty string if none</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_GetTxtForKey_System_String__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>You'd perhaps prefer GetTxtsForKey</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_GetTxtsForKey_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTxtsForKey*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_GetTxtsForKey_System_String_" data-uid="Doji.Pngcs.Chunks.PngMetadata.GetTxtsForKey(System.String)">GetTxtsForKey(string)</h4>
+  <div class="markdown level1 summary"><p>Retrieves all text chunks with a given key</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;PngChunkTextVar&gt; GetTxtsForKey(string key)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">key</span></td>
+        <td><p>Key</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Doji.Pngcs.Chunks.PngChunkTextVar.html">PngChunkTextVar</a>&gt;</td>
+        <td><p>Empty list if nothing found</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_GetTxtsForKey_System_String__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Can mix tEXt zTXt and iTXt chunks</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_QueueChunk_" data-uid="Doji.Pngcs.Chunks.PngMetadata.QueueChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_QueueChunk_Doji_Pngcs_Chunks_PngChunk_" data-uid="Doji.Pngcs.Chunks.PngMetadata.QueueChunk(Doji.Pngcs.Chunks.PngChunk)">QueueChunk(PngChunk)</h4>
+  <div class="markdown level1 summary"><p>Queues the chunk at the writer</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueueChunk(PngChunk chunk)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">chunk</span></td>
+        <td><p>Chunk, ready for write</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_QueueChunk_" data-uid="Doji.Pngcs.Chunks.PngMetadata.QueueChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_QueueChunk_Doji_Pngcs_Chunks_PngChunk_System_Boolean_" data-uid="Doji.Pngcs.Chunks.PngMetadata.QueueChunk(Doji.Pngcs.Chunks.PngChunk,System.Boolean)">QueueChunk(PngChunk, bool)</h4>
+  <div class="markdown level1 summary"><p>Queues the chunk at the writer</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueueChunk(PngChunk chunk, bool lazyOverwrite)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">chunk</span></td>
+        <td><p>Chunk, ready for write</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">lazyOverwrite</span></td>
+        <td><p>Ovewrite lazily equivalent chunks</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_QueueChunk_Doji_Pngcs_Chunks_PngChunk_System_Boolean__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Warning: the overwriting applies to equivalent chunks, see <code>ChunkPredicateEquiv</code>
+and will only make sense for queued (not yet writen) chunks</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetDpi_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetDpi*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetDpi_System_Double_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetDpi(System.Double)">SetDpi(double)</h4>
+  <div class="markdown level1 summary"><p>Sets physical resolution, in DPI, both value in x and y dimensions</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetDpi(double dpi)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></td>
+        <td><span class="parametername">dpi</span></td>
+        <td><p>Resolution in dpi</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_SetDpi_System_Double__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>This is a utility method that creates and enqueues a PHYS chunk</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetDpi_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetDpi*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetDpi_System_Double_System_Double_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetDpi(System.Double,System.Double)">SetDpi(double, double)</h4>
+  <div class="markdown level1 summary"><p>Sets physical resolution, in DPI</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetDpi(double dpix, double dpiy)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></td>
+        <td><span class="parametername">dpix</span></td>
+        <td><p>Resolution in x</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></td>
+        <td><span class="parametername">dpiy</span></td>
+        <td><p>Resolution in y</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_PngMetadata_SetDpi_System_Double_System_Double__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>This is a utility method that creates and enqueues a PHYS chunk</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetText_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetText*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetText_System_String_System_String_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetText(System.String,System.String)">SetText(string, string)</h4>
+  <div class="markdown level1 summary"><p>Creates a plain text chunk (tEXT) and enqueues it</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTextVar SetText(string key, string val)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">key</span></td>
+        <td><p>Key</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">val</span></td>
+        <td><p>Text</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTextVar.html">PngChunkTextVar</a></td>
+        <td><p>The created and enqueued chunk</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetText_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetText*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetText_System_String_System_String_System_Boolean_System_Boolean_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetText(System.String,System.String,System.Boolean,System.Boolean)">SetText(string, string, bool, bool)</h4>
+  <div class="markdown level1 summary"><p>Creates a text chunk and enqueues it</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTextVar SetText(string key, string val, bool useLatin1, bool compress)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">key</span></td>
+        <td><p>Key. Short and ASCII string</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">val</span></td>
+        <td><p>Text.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">useLatin1</span></td>
+        <td><p>Flag. If false, will use UTF-8 (iTXt)</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">compress</span></td>
+        <td><p>Flag. Uses zTXt chunk.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTextVar.html">PngChunkTextVar</a></td>
+        <td><p>The created and enqueued chunk</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetTimeNow_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetTimeNow*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetTimeNow" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetTimeNow">SetTimeNow()</h4>
+  <div class="markdown level1 summary"><p>Creates a TIME chunk with current time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTIME SetTimeNow()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTIME.html">PngChunkTIME</a></td>
+        <td><p>The created and queued chunk</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetTimeNow_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetTimeNow*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetTimeNow_System_Int32_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetTimeNow(System.Int32)">SetTimeNow(int)</h4>
+  <div class="markdown level1 summary"><p>Creates a TIME chunk,  <code>nsecs</code> in the past from now.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTIME SetTimeNow(int nsecs)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">nsecs</span></td>
+        <td><p>Seconds in the past. If negative, it's a future time</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTIME.html">PngChunkTIME</a></td>
+        <td><p>The created and queued chunk</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngMetadata_SetTimeYMDHMS_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetTimeYMDHMS*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngMetadata_SetTimeYMDHMS_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_" data-uid="Doji.Pngcs.Chunks.PngMetadata.SetTimeYMDHMS(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">SetTimeYMDHMS(int, int, int, int, int, int)</h4>
+  <div class="markdown level1 summary"><p>Creates a TIME chunk with given date and time</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkTIME SetTimeYMDHMS(int year, int mon, int day, int hour, int min, int sec)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">year</span></td>
+        <td><p>Year</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">mon</span></td>
+        <td><p>Month (1-12)</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">day</span></td>
+        <td><p>Day of month (1-31)</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">hour</span></td>
+        <td><p>Hour (0-23)</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">min</span></td>
+        <td><p>Minute (0-59)</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">sec</span></td>
+        <td><p>Seconds (0-59)</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTIME.html">PngChunkTIME</a></td>
+        <td><p>The created and queued chunk</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

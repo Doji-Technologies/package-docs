@@ -1,0 +1,172 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: Doji.AI.Depth
+  name: Doji.AI.Depth
+  href: api/Doji.AI.Depth.html
+  commentId: N:Doji.AI.Depth
+  fullName: Doji.AI.Depth
+  nameWithType: Doji.AI.Depth
+- uid: Doji.AI.Depth.EstimationFinished
+  name: EstimationFinished
+  href: api/Doji.AI.Depth.EstimationFinished.html
+  commentId: T:Doji.AI.Depth.EstimationFinished
+  fullName: Doji.AI.Depth.EstimationFinished
+  nameWithType: EstimationFinished
+- uid: Doji.AI.Depth.Midas
+  name: Midas
+  href: api/Doji.AI.Depth.Midas.html
+  commentId: T:Doji.AI.Depth.Midas
+  fullName: Doji.AI.Depth.Midas
+  nameWithType: Midas
+- uid: Doji.AI.Depth.Midas.#ctor(Unity.InferenceEngine.Model,Unity.InferenceEngine.BackendType)
+  name: Midas(Model, BackendType)
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas__ctor_Unity_InferenceEngine_Model_Unity_InferenceEngine_BackendType_
+  commentId: M:Doji.AI.Depth.Midas.#ctor(Unity.InferenceEngine.Model,Unity.InferenceEngine.BackendType)
+  name.vb: New(Model, BackendType)
+  fullName: Doji.AI.Depth.Midas.Midas(Unity.InferenceEngine.Model, Unity.InferenceEngine.BackendType)
+  fullName.vb: Doji.AI.Depth.Midas.New(Unity.InferenceEngine.Model, Unity.InferenceEngine.BackendType)
+  nameWithType: Midas.Midas(Model, BackendType)
+  nameWithType.vb: Midas.New(Model, BackendType)
+- uid: Doji.AI.Depth.Midas.#ctor(Unity.InferenceEngine.ModelAsset,Unity.InferenceEngine.BackendType)
+  name: Midas(ModelAsset, BackendType)
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas__ctor_Unity_InferenceEngine_ModelAsset_Unity_InferenceEngine_BackendType_
+  commentId: M:Doji.AI.Depth.Midas.#ctor(Unity.InferenceEngine.ModelAsset,Unity.InferenceEngine.BackendType)
+  name.vb: New(ModelAsset, BackendType)
+  fullName: Doji.AI.Depth.Midas.Midas(Unity.InferenceEngine.ModelAsset, Unity.InferenceEngine.BackendType)
+  fullName.vb: Doji.AI.Depth.Midas.New(Unity.InferenceEngine.ModelAsset, Unity.InferenceEngine.BackendType)
+  nameWithType: Midas.Midas(ModelAsset, BackendType)
+  nameWithType.vb: Midas.New(ModelAsset, BackendType)
+- uid: Doji.AI.Depth.Midas.#ctor*
+  name: Midas
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas__ctor_
+  commentId: Overload:Doji.AI.Depth.Midas.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Doji.AI.Depth.Midas.Midas
+  fullName.vb: Doji.AI.Depth.Midas.New
+  nameWithType: Midas.Midas
+  nameWithType.vb: Midas.New
+- uid: Doji.AI.Depth.Midas.AutoResize
+  name: AutoResize
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_AutoResize
+  commentId: P:Doji.AI.Depth.Midas.AutoResize
+  fullName: Doji.AI.Depth.Midas.AutoResize
+  nameWithType: Midas.AutoResize
+- uid: Doji.AI.Depth.Midas.AutoResize*
+  name: AutoResize
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_AutoResize_
+  commentId: Overload:Doji.AI.Depth.Midas.AutoResize
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.AutoResize
+  nameWithType: Midas.AutoResize
+- uid: Doji.AI.Depth.Midas.EstimateDepth(UnityEngine.Texture)
+  name: EstimateDepth(Texture)
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_EstimateDepth_UnityEngine_Texture_
+  commentId: M:Doji.AI.Depth.Midas.EstimateDepth(UnityEngine.Texture)
+  fullName: Doji.AI.Depth.Midas.EstimateDepth(UnityEngine.Texture)
+  nameWithType: Midas.EstimateDepth(Texture)
+- uid: Doji.AI.Depth.Midas.EstimateDepth*
+  name: EstimateDepth
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_EstimateDepth_
+  commentId: Overload:Doji.AI.Depth.Midas.EstimateDepth
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.EstimateDepth
+  nameWithType: Midas.EstimateDepth
+- uid: Doji.AI.Depth.Midas.EstimateDepthAsync(UnityEngine.Texture,Doji.AI.Depth.EstimationFinished,System.Int32)
+  name: EstimateDepthAsync(Texture, EstimationFinished, int)
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_EstimateDepthAsync_UnityEngine_Texture_Doji_AI_Depth_EstimationFinished_System_Int32_
+  commentId: M:Doji.AI.Depth.Midas.EstimateDepthAsync(UnityEngine.Texture,Doji.AI.Depth.EstimationFinished,System.Int32)
+  name.vb: EstimateDepthAsync(Texture, EstimationFinished, Integer)
+  fullName: Doji.AI.Depth.Midas.EstimateDepthAsync(UnityEngine.Texture, Doji.AI.Depth.EstimationFinished, int)
+  fullName.vb: Doji.AI.Depth.Midas.EstimateDepthAsync(UnityEngine.Texture, Doji.AI.Depth.EstimationFinished, Integer)
+  nameWithType: Midas.EstimateDepthAsync(Texture, EstimationFinished, int)
+  nameWithType.vb: Midas.EstimateDepthAsync(Texture, EstimationFinished, Integer)
+- uid: Doji.AI.Depth.Midas.EstimateDepthAsync*
+  name: EstimateDepthAsync
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_EstimateDepthAsync_
+  commentId: Overload:Doji.AI.Depth.Midas.EstimateDepthAsync
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.EstimateDepthAsync
+  nameWithType: Midas.EstimateDepthAsync
+- uid: Doji.AI.Depth.Midas.GetMinMax
+  name: GetMinMax()
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_GetMinMax
+  commentId: M:Doji.AI.Depth.Midas.GetMinMax
+  fullName: Doji.AI.Depth.Midas.GetMinMax()
+  nameWithType: Midas.GetMinMax()
+- uid: Doji.AI.Depth.Midas.GetMinMax*
+  name: GetMinMax
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_GetMinMax_
+  commentId: Overload:Doji.AI.Depth.Midas.GetMinMax
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.GetMinMax
+  nameWithType: Midas.GetMinMax
+- uid: Doji.AI.Depth.Midas.Initialize
+  name: Initialize()
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_Initialize
+  commentId: M:Doji.AI.Depth.Midas.Initialize
+  fullName: Doji.AI.Depth.Midas.Initialize()
+  nameWithType: Midas.Initialize()
+- uid: Doji.AI.Depth.Midas.Initialize*
+  name: Initialize
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_Initialize_
+  commentId: Overload:Doji.AI.Depth.Midas.Initialize
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.Initialize
+  nameWithType: Midas.Initialize
+- uid: Doji.AI.Depth.Midas.NormalizeDepth
+  name: NormalizeDepth
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_NormalizeDepth
+  commentId: P:Doji.AI.Depth.Midas.NormalizeDepth
+  fullName: Doji.AI.Depth.Midas.NormalizeDepth
+  nameWithType: Midas.NormalizeDepth
+- uid: Doji.AI.Depth.Midas.NormalizeDepth*
+  name: NormalizeDepth
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_NormalizeDepth_
+  commentId: Overload:Doji.AI.Depth.Midas.NormalizeDepth
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.NormalizeDepth
+  nameWithType: Midas.NormalizeDepth
+- uid: Doji.AI.Depth.Midas.Release
+  name: Release()
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_Release
+  commentId: M:Doji.AI.Depth.Midas.Release
+  fullName: Doji.AI.Depth.Midas.Release()
+  nameWithType: Midas.Release()
+- uid: Doji.AI.Depth.Midas.Release*
+  name: Release
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_Release_
+  commentId: Overload:Doji.AI.Depth.Midas.Release
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.Release
+  nameWithType: Midas.Release
+- uid: Doji.AI.Depth.Midas.Result
+  name: Result
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_Result
+  commentId: P:Doji.AI.Depth.Midas.Result
+  fullName: Doji.AI.Depth.Midas.Result
+  nameWithType: Midas.Result
+- uid: Doji.AI.Depth.Midas.Result*
+  name: Result
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas_Result_
+  commentId: Overload:Doji.AI.Depth.Midas.Result
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas.Result
+  nameWithType: Midas.Result
+- uid: Doji.AI.Depth.Midas._EstimateDepth(UnityEngine.Texture,Doji.AI.Depth.EstimationFinished,System.Int32)
+  name: _EstimateDepth(Texture, EstimationFinished, int)
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas__EstimateDepth_UnityEngine_Texture_Doji_AI_Depth_EstimationFinished_System_Int32_
+  commentId: M:Doji.AI.Depth.Midas._EstimateDepth(UnityEngine.Texture,Doji.AI.Depth.EstimationFinished,System.Int32)
+  name.vb: _EstimateDepth(Texture, EstimationFinished, Integer)
+  fullName: Doji.AI.Depth.Midas._EstimateDepth(UnityEngine.Texture, Doji.AI.Depth.EstimationFinished, int)
+  fullName.vb: Doji.AI.Depth.Midas._EstimateDepth(UnityEngine.Texture, Doji.AI.Depth.EstimationFinished, Integer)
+  nameWithType: Midas._EstimateDepth(Texture, EstimationFinished, int)
+  nameWithType.vb: Midas._EstimateDepth(Texture, EstimationFinished, Integer)
+- uid: Doji.AI.Depth.Midas._EstimateDepth*
+  name: _EstimateDepth
+  href: api/Doji.AI.Depth.Midas.html#Doji_AI_Depth_Midas__EstimateDepth_
+  commentId: Overload:Doji.AI.Depth.Midas._EstimateDepth
+  isSpec: "True"
+  fullName: Doji.AI.Depth.Midas._EstimateDepth
+  nameWithType: Midas._EstimateDepth

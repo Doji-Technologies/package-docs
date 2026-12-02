@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class DiffusionPipeline&lt;TParameters, TOutput&gt; </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class DiffusionPipeline&lt;TParameters, TOutput&gt; ">
+    
+    <meta name="description" content="A pipeline that takes TParameters and returns TOutput. Each pipeline implements  once:  runs it on the main thread and returns when it is done,  runs it over several frames.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2">
+
+
+
+  <h1 id="Doji_AI_Diffusers_DiffusionPipeline_2" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2" class="text-break">Class DiffusionPipeline&lt;TParameters, TOutput&gt;</h1>
+  <div class="markdown level0 summary"><p>A pipeline that takes <code class="typeparamref">TParameters</code> and returns <code class="typeparamref">TOutput</code>. Each
+pipeline implements <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_RunAsync_System_Boolean_">RunAsync(bool)</a> once: <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_Generate__0_">Generate(TParameters)</a> runs it on the main thread and
+returns when it is done, <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_GenerateAsync__0_">GenerateAsync(TParameters)</a> runs it over several frames.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html">DiffusionPipeline</a></div>
+    <div class="level2"><span class="xref">DiffusionPipeline&lt;TParameters, TOutput&gt;</span></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.Flux2KleinPipeline.html">Flux2KleinPipeline</a></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.Flux3KleinPipeline.html">Flux3KleinPipeline</a></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.StableDiffusionImg2ImgPipeline.html">StableDiffusionImg2ImgPipeline</a></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.StableDiffusionPipeline.html">StableDiffusionPipeline</a></div>
+      <div class="level3"><a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLPipelineBase-1.html">StableDiffusionXLPipelineBase&lt;TParameters&gt;</a></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="Doji.AI.Diffusers.IDiffusionPipeline.html">IDiffusionPipeline</a></div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_ModelId">DiffusionPipeline.ModelId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_Config">DiffusionPipeline.Config</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_VaeEncoder">DiffusionPipeline.VaeEncoder</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_VaeDecoder">DiffusionPipeline.VaeDecoder</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_Tokenizer">DiffusionPipeline.Tokenizer</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_TextEncoder">DiffusionPipeline.TextEncoder</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_Scheduler">DiffusionPipeline.Scheduler</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_Unet">DiffusionPipeline.Unet</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_ImageProcessor">DiffusionPipeline.ImageProcessor</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_VaeScaleFactor">DiffusionPipeline.VaeScaleFactor</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_VaeScalingFactor">DiffusionPipeline.VaeScalingFactor</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_prompt">DiffusionPipeline.prompt</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_height">DiffusionPipeline.height</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_width">DiffusionPipeline.width</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_numInferenceSteps">DiffusionPipeline.numInferenceSteps</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_guidanceScale">DiffusionPipeline.guidanceScale</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_negativePrompt">DiffusionPipeline.negativePrompt</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_numImagesPerPrompt">DiffusionPipeline.numImagesPerPrompt</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_eta">DiffusionPipeline.eta</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_seed">DiffusionPipeline.seed</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_generator">DiffusionPipeline.generator</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_latents">DiffusionPipeline.latents</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_guidanceRescale">DiffusionPipeline.guidanceRescale</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_callback">DiffusionPipeline.callback</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_image">DiffusionPipeline.image</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_batchSize">DiffusionPipeline.batchSize</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_doClassifierFreeGuidance">DiffusionPipeline.doClassifierFreeGuidance</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_CheckInputs">DiffusionPipeline.CheckInputs()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_PrepareLatents">DiffusionPipeline.PrepareLatents()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_GetImg2ImgTimesteps_System_Int32_System_Single_">DiffusionPipeline.GetImg2ImgTimesteps(int, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_PrepareImg2ImgLatentsAsync_System_Single_System_Boolean_">DiffusionPipeline.PrepareImg2ImgLatentsAsync(float, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_RescaleNoiseCfg_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__System_Single_">DiffusionPipeline.RescaleNoiseCfg(Tensor&lt;float&gt;, Tensor&lt;float&gt;, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_DecodeAsync_Unity_InferenceEngine_Tensor_System_Single__System_Boolean_">DiffusionPipeline.DecodeAsync(Tensor&lt;float&gt;, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_GetBatchSize_Doji_AI_Transformers_Input_Unity_InferenceEngine_Tensor_">DiffusionPipeline.GetBatchSize(Input, Tensor)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_Models">DiffusionPipeline.Models</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_EnableModelCpuOffload_System_Boolean_">DiffusionPipeline.EnableModelCpuOffload(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_EnableAttentionSlicing_System_Int64_">DiffusionPipeline.EnableAttentionSlicing(long)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_EnableFlashAttention">DiffusionPipeline.EnableFlashAttention()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_EnableSequentialCpuOffload_System_Boolean_">DiffusionPipeline.EnableSequentialCpuOffload(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_EnableVaeTiling">DiffusionPipeline.EnableVaeTiling()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_Dispose">DiffusionPipeline.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_FromPretrainedAsync_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_">DiffusionPipeline.FromPretrainedAsync(string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_FromPretrained_System_String_Unity_InferenceEngine_BackendType_">DiffusionPipeline.FromPretrained(string, BackendType)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Diffusers_DiffusionPipeline_2_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class DiffusionPipeline&lt;TParameters, TOutput&gt; : DiffusionPipeline, IDiffusionPipeline, IDisposable where TParameters : PipelineParameters, new() where TOutput : PipelineOutput</code></pre>
+  </div>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">TParameters</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="parametername">TOutput</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_AI_Diffusers_DiffusionPipeline_2__ctor_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.#ctor*"></a>
+  <h4 id="Doji_AI_Diffusers_DiffusionPipeline_2__ctor_Doji_AI_Diffusers_VaeDecoder_Doji_AI_Diffusers_TextEncoder_Doji_AI_Transformers_CLIPTokenizer_Doji_AI_Diffusers_Scheduler_Doji_AI_Diffusers_Unet_Unity_InferenceEngine_BackendType_Doji_AI_Diffusers_VaeEncoder_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.#ctor(Doji.AI.Diffusers.VaeDecoder,Doji.AI.Diffusers.TextEncoder,Doji.AI.Transformers.CLIPTokenizer,Doji.AI.Diffusers.Scheduler,Doji.AI.Diffusers.Unet,Unity.InferenceEngine.BackendType,Doji.AI.Diffusers.VaeEncoder)">DiffusionPipeline(VaeDecoder, TextEncoder, CLIPTokenizer, Scheduler, Unet, BackendType, VaeEncoder)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected DiffusionPipeline(VaeDecoder vaeDecoder, TextEncoder textEncoder, CLIPTokenizer tokenizer, Scheduler scheduler, Unet unet, BackendType backend, VaeEncoder vaeEncoder = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.VaeDecoder.html">VaeDecoder</a></td>
+        <td><span class="parametername">vaeDecoder</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.TextEncoder.html">TextEncoder</a></td>
+        <td><span class="parametername">textEncoder</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.doji-tech.com/tools.doji.transformers/api/Doji.AI.Transformers.CLIPTokenizer.html">CLIPTokenizer</a></td>
+        <td><span class="parametername">tokenizer</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a></td>
+        <td><span class="parametername">scheduler</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.Unet.html">Unet</a></td>
+        <td><span class="parametername">unet</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></td>
+        <td><span class="parametername">backend</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.AI.Diffusers.VaeEncoder.html">VaeEncoder</a></td>
+        <td><span class="parametername">vaeEncoder</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_AI_Diffusers_DiffusionPipeline_2_Parameters_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.Parameters*"></a>
+  <h4 id="Doji_AI_Diffusers_DiffusionPipeline_2_Parameters" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.Parameters">Parameters</h4>
+  <div class="markdown level1 summary"><p>The parameters of the current run, with the defaults filled in.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TParameters Parameters { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TParameters</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Diffusers_DiffusionPipeline_2_Generate_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.Generate*"></a>
+  <h4 id="Doji_AI_Diffusers_DiffusionPipeline_2_Generate__0_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.Generate(`0)">Generate(TParameters)</h4>
+  <div class="markdown level1 summary"><p>Runs the pipeline on the main thread and returns when it is done.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TOutput Generate(TParameters parameters)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TParameters</span></td>
+        <td><span class="parametername">parameters</span></td>
+        <td><p>The parameters of the run. The pipeline does not change them.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TOutput</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_DiffusionPipeline_2_GenerateAsync_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.GenerateAsync*"></a>
+  <h4 id="Doji_AI_Diffusers_DiffusionPipeline_2_GenerateAsync__0_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.GenerateAsync(`0)">GenerateAsync(TParameters)</h4>
+  <div class="markdown level1 summary"><p>Runs the pipeline over several frames: the main thread goes on while the models run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;TOutput&gt; GenerateAsync(TParameters parameters)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TParameters</span></td>
+        <td><span class="parametername">parameters</span></td>
+        <td><p>The parameters of the run. The pipeline does not change them.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;TOutput&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_DiffusionPipeline_2_GetDefaultParameters_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.GetDefaultParameters*"></a>
+  <h4 id="Doji_AI_Diffusers_DiffusionPipeline_2_GetDefaultParameters" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.GetDefaultParameters">GetDefaultParameters()</h4>
+  <div class="markdown level1 summary"><p>The defaults of this pipeline: the values that it uses for the parameters left null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract TParameters GetDefaultParameters()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TParameters</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_DiffusionPipeline_2_RunAsync_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.RunAsync*"></a>
+  <h4 id="Doji_AI_Diffusers_DiffusionPipeline_2_RunAsync_System_Boolean_" data-uid="Doji.AI.Diffusers.DiffusionPipeline`2.RunAsync(System.Boolean)">RunAsync(bool)</h4>
+  <div class="markdown level1 summary"><p>The steps of the pipeline, on <a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline-2.html#Doji_AI_Diffusers_DiffusionPipeline_2_Parameters">Parameters</a>. With <code class="paramref">sync</code>, the returned task is
+complete when this method returns.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract Task&lt;TOutput&gt; RunAsync(bool sync)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">sync</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;TOutput&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="Doji.AI.Diffusers.IDiffusionPipeline.html">IDiffusionPipeline</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

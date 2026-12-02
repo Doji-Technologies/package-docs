@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class ChunkHelper </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class ChunkHelper ">
+    
+    <meta name="description" content="Static utility methods for CHunks">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.Pngcs.Chunks.ChunkHelper">
+
+
+
+  <h1 id="Doji_Pngcs_Chunks_ChunkHelper" data-uid="Doji.Pngcs.Chunks.ChunkHelper" class="text-break">Class ChunkHelper</h1>
+  <div class="markdown level0 summary"><p>Static utility methods for CHunks</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">ChunkHelper</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a>.<a class="xref" href="Doji.Pngcs.Chunks.html">Chunks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_Pngcs_Chunks_ChunkHelper_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ChunkHelper</code></pre>
+  </div>
+  <h5 id="Doji_Pngcs_Chunks_ChunkHelper_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>Client code should rarely need this, see PngMetada and ChunksList</p>
+</div>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_Equivalent_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.Equivalent*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_Equivalent_Doji_Pngcs_Chunks_PngChunk_Doji_Pngcs_Chunks_PngChunk_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.Equivalent(Doji.Pngcs.Chunks.PngChunk,Doji.Pngcs.Chunks.PngChunk)">Equivalent(PngChunk, PngChunk)</h4>
+  <div class="markdown level1 summary"><p>Ad-hoc criteria for 'equivalent' chunks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Equivalent(PngChunk c1, PngChunk c2)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">c1</span></td>
+        <td><p>Chunk1</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">c2</span></td>
+        <td><p>Chunk1</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>true if equivalent</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_ChunkHelper_Equivalent_Doji_Pngcs_Chunks_PngChunk_Doji_Pngcs_Chunks_PngChunk__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Two chunks are equivalent if they have the same Id AND either:</p>
+<ol>
+<li>they are Single</li>
+<li>both are textual and have the same key</li>
+<li>both are SPLT and have the same palette name
+Bear in mind that this is an ad-hoc, non-standard, nor required (nor wrong)
+criterion. Use it only if you find it useful. Notice that PNG allows to have
+repeated textual keys with same keys.</li>
+</ol>
+</div>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_FilterList_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.FilterList*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_FilterList_System_Collections_Generic_List_Doji_Pngcs_Chunks_PngChunk__Doji_Pngcs_Chunks_ChunkPredicate_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.FilterList(System.Collections.Generic.List{Doji.Pngcs.Chunks.PngChunk},Doji.Pngcs.Chunks.ChunkPredicate)">FilterList(List&lt;PngChunk&gt;, ChunkPredicate)</h4>
+  <div class="markdown level1 summary"><p>Filters a list of Chunks, keeping those which match the predicate</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;PngChunk&gt; FilterList(List&lt;PngChunk&gt; list, ChunkPredicate predicateKeep)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a>&gt;</td>
+        <td><span class="parametername">list</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.ChunkPredicate.html">ChunkPredicate</a></td>
+        <td><span class="parametername">predicateKeep</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_ChunkHelper_FilterList_System_Collections_Generic_List_Doji_Pngcs_Chunks_PngChunk__Doji_Pngcs_Chunks_ChunkPredicate__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The original list is not altered</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_IsCritical_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsCritical*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_IsCritical_System_String_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsCritical(System.String)">IsCritical(string)</h4>
+  <div class="markdown level1 summary"><p>Critical chunks: first letter is uppercase</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsCritical(string id)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">id</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_IsPublic_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsPublic*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_IsPublic_System_String_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsPublic(System.String)">IsPublic(string)</h4>
+  <div class="markdown level1 summary"><p>Public chunks: second letter is uppercase</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsPublic(string id)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">id</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_IsSafeToCopy_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsSafeToCopy*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_IsSafeToCopy_System_String_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsSafeToCopy(System.String)">IsSafeToCopy(string)</h4>
+  <div class="markdown level1 summary"><p>Safe to copy chunk: fourth letter is lower case</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsSafeToCopy(string id)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">id</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_IsText_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsText*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_IsText_Doji_Pngcs_Chunks_PngChunk_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsText(Doji.Pngcs.Chunks.PngChunk)">IsText(PngChunk)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsText(PngChunk c)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">c</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_IsUnknown_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsUnknown*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_IsUnknown_Doji_Pngcs_Chunks_PngChunk_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.IsUnknown(Doji.Pngcs.Chunks.PngChunk)">IsUnknown(PngChunk)</h4>
+  <div class="markdown level1 summary"><p>We consider a chunk as &quot;unknown&quot; if our chunk factory (even when it has been augmented by client code) doesn't recognize it</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsUnknown(PngChunk chunk)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">chunk</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_PosNullByte_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.PosNullByte*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_PosNullByte_System_Byte___" data-uid="Doji.Pngcs.Chunks.ChunkHelper.PosNullByte(System.Byte[])">PosNullByte(byte[])</h4>
+  <div class="markdown level1 summary"><p>Finds position of null byte in array</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int PosNullByte(byte[] bytes)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">bytes</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><p>-1 if not found</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ShouldLoad_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ShouldLoad*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ShouldLoad_System_String_Doji_Pngcs_Chunks_ChunkLoadBehaviour_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ShouldLoad(System.String,Doji.Pngcs.Chunks.ChunkLoadBehaviour)">ShouldLoad(string, ChunkLoadBehaviour)</h4>
+  <div class="markdown level1 summary"><p>Decides if a chunk should be loaded, according to a ChunkLoadBehaviour</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool ShouldLoad(string id, ChunkLoadBehaviour behav)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">id</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.ChunkLoadBehaviour.html">ChunkLoadBehaviour</a></td>
+        <td><span class="parametername">behav</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ToBytes_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToBytes*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ToBytes_System_String_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToBytes(System.String)">ToBytes(string)</h4>
+  <div class="markdown level1 summary"><p>Converts to bytes using Latin1 (ISO-8859-1)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] ToBytes(string x)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">x</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ToBytesUTF8_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToBytesUTF8*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ToBytesUTF8_System_String_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToBytesUTF8(System.String)">ToBytesUTF8(string)</h4>
+  <div class="markdown level1 summary"><p>Converts to bytes using UTF-8</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] ToBytesUTF8(string x)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">x</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ToString_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToString*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ToString_System_Byte___" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToString(System.Byte[])">ToString(byte[])</h4>
+  <div class="markdown level1 summary"><p>Converts to String using Latin1 (ISO-8859-1)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ToString(byte[] x)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">x</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ToString_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToString*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ToString_System_Byte___System_Int32_System_Int32_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToString(System.Byte[],System.Int32,System.Int32)">ToString(byte[], int, int)</h4>
+  <div class="markdown level1 summary"><p>Converts to String using Latin1 (ISO-8859-1)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ToString(byte[] x, int offset, int len)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">x</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">offset</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">len</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ToStringUTF8_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToStringUTF8*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ToStringUTF8_System_Byte___" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToStringUTF8(System.Byte[])">ToStringUTF8(byte[])</h4>
+  <div class="markdown level1 summary"><p>Converts to string using UTF-8</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ToStringUTF8(byte[] x)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">x</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_ToStringUTF8_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToStringUTF8*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_ToStringUTF8_System_Byte___System_Int32_System_Int32_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.ToStringUTF8(System.Byte[],System.Int32,System.Int32)">ToStringUTF8(byte[], int, int)</h4>
+  <div class="markdown level1 summary"><p>Converts to string using UTF-8</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ToStringUTF8(byte[] x, int offset, int len)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">x</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">offset</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">len</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_TrimList_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.TrimList*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_TrimList_System_Collections_Generic_List_Doji_Pngcs_Chunks_PngChunk__Doji_Pngcs_Chunks_ChunkPredicate_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.TrimList(System.Collections.Generic.List{Doji.Pngcs.Chunks.PngChunk},Doji.Pngcs.Chunks.ChunkPredicate)">TrimList(List&lt;PngChunk&gt;, ChunkPredicate)</h4>
+  <div class="markdown level1 summary"><p>Filters a list of Chunks, removing those which match the predicate</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int TrimList(List&lt;PngChunk&gt; list, ChunkPredicate predicateRemove)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a>&gt;</td>
+        <td><span class="parametername">list</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.ChunkPredicate.html">ChunkPredicate</a></td>
+        <td><span class="parametername">predicateRemove</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_ChunkHelper_TrimList_System_Collections_Generic_List_Doji_Pngcs_Chunks_PngChunk__Doji_Pngcs_Chunks_ChunkPredicate__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The original list is not altered</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_ChunkHelper_WriteBytesToStream_" data-uid="Doji.Pngcs.Chunks.ChunkHelper.WriteBytesToStream*"></a>
+  <h4 id="Doji_Pngcs_Chunks_ChunkHelper_WriteBytesToStream_System_IO_Stream_System_Byte___" data-uid="Doji.Pngcs.Chunks.ChunkHelper.WriteBytesToStream(System.IO.Stream,System.Byte[])">WriteBytesToStream(Stream, byte[])</h4>
+  <div class="markdown level1 summary"><p>Writes full array of bytes to stream</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void WriteBytesToStream(Stream stream, byte[] bytes)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></td>
+        <td><span class="parametername">stream</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">bytes</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

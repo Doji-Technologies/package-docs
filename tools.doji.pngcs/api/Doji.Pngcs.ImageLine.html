@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class ImageLine </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class ImageLine ">
+    
+    <meta name="description" content="Lightweight wrapper for an image scanline, for read and write">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.Pngcs.ImageLine">
+
+
+
+  <h1 id="Doji_Pngcs_ImageLine" data-uid="Doji.Pngcs.ImageLine" class="text-break">Class ImageLine</h1>
+  <div class="markdown level0 summary"><p>Lightweight wrapper for an image scanline, for read and write</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">ImageLine</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_Pngcs_ImageLine_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ImageLine</code></pre>
+  </div>
+  <h5 id="Doji_Pngcs_ImageLine_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>It can be (usually it is) reused while iterating over the image lines
+See <code>scanline</code> field doc, to understand the format.</p>
+</div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_Pngcs_ImageLine__ctor_" data-uid="Doji.Pngcs.ImageLine.#ctor*"></a>
+  <h4 id="Doji_Pngcs_ImageLine__ctor_Doji_Pngcs_ImageInfo_" data-uid="Doji.Pngcs.ImageLine.#ctor(Doji.Pngcs.ImageInfo)">ImageLine(ImageInfo)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine(ImageInfo imgInfo)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td><span class="parametername">imgInfo</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine__ctor_" data-uid="Doji.Pngcs.ImageLine.#ctor*"></a>
+  <h4 id="Doji_Pngcs_ImageLine__ctor_Doji_Pngcs_ImageInfo_Doji_Pngcs_ImageLine_ESampleType_" data-uid="Doji.Pngcs.ImageLine.#ctor(Doji.Pngcs.ImageInfo,Doji.Pngcs.ImageLine.ESampleType)">ImageLine(ImageInfo, ESampleType)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine(ImageInfo imgInfo, ImageLine.ESampleType stype)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td><span class="parametername">imgInfo</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a>.<a class="xref" href="Doji.Pngcs.ImageLine.ESampleType.html">ESampleType</a></td>
+        <td><span class="parametername">stype</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine__ctor_" data-uid="Doji.Pngcs.ImageLine.#ctor*"></a>
+  <h4 id="Doji_Pngcs_ImageLine__ctor_Doji_Pngcs_ImageInfo_Doji_Pngcs_ImageLine_ESampleType_System_Boolean_" data-uid="Doji.Pngcs.ImageLine.#ctor(Doji.Pngcs.ImageInfo,Doji.Pngcs.ImageLine.ESampleType,System.Boolean)">ImageLine(ImageInfo, ESampleType, bool)</h4>
+  <div class="markdown level1 summary"><p>Constructs an ImageLine</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine(ImageInfo imgInfo, ImageLine.ESampleType stype, bool unpackedMode)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td><span class="parametername">imgInfo</span></td>
+        <td><p>Inmutable copy of PNG ImageInfo</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a>.<a class="xref" href="Doji.Pngcs.ImageLine.ESampleType.html">ESampleType</a></td>
+        <td><span class="parametername">stype</span></td>
+        <td><p>Storage for samples:INT (default) or BYTE</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">unpackedMode</span></td>
+        <td><p>If true and bitdepth less than 8, samples are unpacked. This has no effect if biddepth 8 or 16</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_Pngcs_ImageLine_ElementsPerRow_" data-uid="Doji.Pngcs.ImageLine.ElementsPerRow*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_ElementsPerRow" data-uid="Doji.Pngcs.ImageLine.ElementsPerRow">ElementsPerRow</h4>
+  <div class="markdown level1 summary"><p>Hown many elements has the scanline array
+=imgInfo.samplePerRowPacked, if packed, imgInfo.samplePerRow elsewhere</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ElementsPerRow { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_FilterUsed_" data-uid="Doji.Pngcs.ImageLine.FilterUsed*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_FilterUsed" data-uid="Doji.Pngcs.ImageLine.FilterUsed">FilterUsed</h4>
+  <div class="markdown level1 summary"><p>informational only ; filled by the reader</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FilterType FilterUsed { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.FilterType.html">FilterType</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_ImgInfo_" data-uid="Doji.Pngcs.ImageLine.ImgInfo*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_ImgInfo" data-uid="Doji.Pngcs.ImageLine.ImgInfo">ImgInfo</h4>
+  <div class="markdown level1 summary"><p>ImageInfo (readonly inmutable)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageInfo ImgInfo { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_Rown_" data-uid="Doji.Pngcs.ImageLine.Rown*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_Rown" data-uid="Doji.Pngcs.ImageLine.Rown">Rown</h4>
+  <div class="markdown level1 summary"><p>tracks the current row number (from 0 to rows-1)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Rown { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_SampleType_" data-uid="Doji.Pngcs.ImageLine.SampleType*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_SampleType" data-uid="Doji.Pngcs.ImageLine.SampleType">SampleType</h4>
+  <div class="markdown level1 summary"><p>Determines if samples are stored in integers or in bytes</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine.ESampleType SampleType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a>.<a class="xref" href="Doji.Pngcs.ImageLine.ESampleType.html">ESampleType</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_SamplesUnpacked_" data-uid="Doji.Pngcs.ImageLine.SamplesUnpacked*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_SamplesUnpacked" data-uid="Doji.Pngcs.ImageLine.SamplesUnpacked">SamplesUnpacked</h4>
+  <div class="markdown level1 summary"><p>True: each scanline element is a sample.
+False: each scanline element has severals samples packed in a byte</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SamplesUnpacked { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_Scanline_" data-uid="Doji.Pngcs.ImageLine.Scanline*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_Scanline" data-uid="Doji.Pngcs.ImageLine.Scanline">Scanline</h4>
+  <div class="markdown level1 summary"><p>Samples of an image line</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[] Scanline { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_ImageLine_Scanline_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The 'scanline' is an array of integers, corresponds to an image line (row)
+Except for 'packed' formats (gray/indexed with 1-2-4 bitdepth) each int is a
+&quot;sample&quot; (one for channel), (0-255 or 0-65535) in the respective PNG sequence
+sequence : (R G B R G B...) or (R G B A R G B A...) or (g g g ...) or ( i i i
+) (palette index)</p>
+<p>For bitdepth 1/2/4 ,and if samplesUnpacked=false, each value is a PACKED byte! To get an unpacked copy,
+see <code>Pack()</code> and its inverse <code>Unpack()</code></p>
+<p>To convert a indexed line to RGB balues, see ImageLineHelper.PalIdx2RGB()
+(cant do the reverse)</p>
+</div>
+  <a id="Doji_Pngcs_ImageLine_ScanlineB_" data-uid="Doji.Pngcs.ImageLine.ScanlineB*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_ScanlineB" data-uid="Doji.Pngcs.ImageLine.ScanlineB">ScanlineB</h4>
+  <div class="markdown level1 summary"><p>Same as Scanline, but with one byte per sample. Only one of Scanline and ScanlineB is valid - this depends
+on SampleType}</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] ScanlineB { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_maxSampleVal_" data-uid="Doji.Pngcs.ImageLine.maxSampleVal*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_maxSampleVal" data-uid="Doji.Pngcs.ImageLine.maxSampleVal">maxSampleVal</h4>
+  <div class="markdown level1 summary"><p>Maximum sample value that this line admits: typically 255; less if bitdepth less than 8, 65535 if 16bits</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int maxSampleVal { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_Pngcs_ImageLine_GetScanlineByte_" data-uid="Doji.Pngcs.ImageLine.GetScanlineByte*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_GetScanlineByte" data-uid="Doji.Pngcs.ImageLine.GetScanlineByte">GetScanlineByte()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] GetScanlineByte()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_GetScanlineInt_" data-uid="Doji.Pngcs.ImageLine.GetScanlineInt*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_GetScanlineInt" data-uid="Doji.Pngcs.ImageLine.GetScanlineInt">GetScanlineInt()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[] GetScanlineInt()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_IsByte_" data-uid="Doji.Pngcs.ImageLine.IsByte*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_IsByte" data-uid="Doji.Pngcs.ImageLine.IsByte">IsByte()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsByte()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_IsInt_" data-uid="Doji.Pngcs.ImageLine.IsInt*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_IsInt" data-uid="Doji.Pngcs.ImageLine.IsInt">IsInt()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsInt()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_ToString_" data-uid="Doji.Pngcs.ImageLine.ToString*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_ToString" data-uid="Doji.Pngcs.ImageLine.ToString">ToString()</h4>
+  <div class="markdown level1 summary"><p>Returns a string that represents the current object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><p>A string that represents the current object.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
+  <a id="Doji_Pngcs_ImageLine_packToNewImageLine_" data-uid="Doji.Pngcs.ImageLine.packToNewImageLine*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_packToNewImageLine" data-uid="Doji.Pngcs.ImageLine.packToNewImageLine">packToNewImageLine()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine packToNewImageLine()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_ImageLine_unpackToNewImageLine_" data-uid="Doji.Pngcs.ImageLine.unpackToNewImageLine*"></a>
+  <h4 id="Doji_Pngcs_ImageLine_unpackToNewImageLine" data-uid="Doji.Pngcs.ImageLine.unpackToNewImageLine">unpackToNewImageLine()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine unpackToNewImageLine()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

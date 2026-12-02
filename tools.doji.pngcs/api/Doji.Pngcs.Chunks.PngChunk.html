@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class PngChunk </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class PngChunk ">
+    
+    <meta name="description" content="Represents a instance of a PNG chunk">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="#">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.Pngcs.Chunks.PngChunk">
+
+
+
+  <h1 id="Doji_Pngcs_Chunks_PngChunk" data-uid="Doji.Pngcs.Chunks.PngChunk" class="text-break">Class PngChunk</h1>
+  <div class="markdown level0 summary"><p>Represents a instance of a PNG chunk</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><span class="xref">PngChunk</span></div>
+      <div class="level2"><a class="xref" href="Doji.Pngcs.Chunks.PngChunkMultiple.html">PngChunkMultiple</a></div>
+      <div class="level2"><a class="xref" href="Doji.Pngcs.Chunks.PngChunkSingle.html">PngChunkSingle</a></div>
+      <div class="level2"><a class="xref" href="Doji.Pngcs.Chunks.PngChunkSkipped.html">PngChunkSkipped</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a>.<a class="xref" href="Doji.Pngcs.Chunks.html">Chunks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_Pngcs_Chunks_PngChunk_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class PngChunk</code></pre>
+  </div>
+  <h5 id="Doji_Pngcs_Chunks_PngChunk_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>Concrete classes should extend <code>PngChunkSingle</code> or <code>PngChunkMultiple</code></p>
+<p>Note that some methods/fields are type-specific (GetOrderingConstraint(), AllowsMultiple())
+some are 'almost' type-specific (Id,Crit,Pub,Safe; the exception is <code>PngUKNOWN</code>),
+and some are instance-specific</p>
+<p>Ref: <a href="http://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html">http://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html</a></p>
+</div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="Doji_Pngcs_Chunks_PngChunk__ctor_" data-uid="Doji.Pngcs.Chunks.PngChunk.#ctor*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk__ctor_System_String_Doji_Pngcs_ImageInfo_" data-uid="Doji.Pngcs.Chunks.PngChunk.#ctor(System.String,Doji.Pngcs.ImageInfo)">PngChunk(string, ImageInfo)</h4>
+  <div class="markdown level1 summary"><p>Constructs an empty chunk</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PngChunk(string id, ImageInfo imgInfo)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">id</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td><span class="parametername">imgInfo</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fields">Fields
+</h3>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Crit" data-uid="Doji.Pngcs.Chunks.PngChunk.Crit">Crit</h4>
+  <div class="markdown level1 summary"><p>Standard basic properties, implicit in the Id</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly bool Crit</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Id" data-uid="Doji.Pngcs.Chunks.PngChunk.Id">Id</h4>
+  <div class="markdown level1 summary"><p>4 letters. The Id almost determines the concrete type (except for PngUKNOWN)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly string Id</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_ImgInfo" data-uid="Doji.Pngcs.Chunks.PngChunk.ImgInfo">ImgInfo</h4>
+  <div class="markdown level1 summary"><p>Image basic info, mostly for some checks</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected readonly ImageInfo ImgInfo</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Pub" data-uid="Doji.Pngcs.Chunks.PngChunk.Pub">Pub</h4>
+  <div class="markdown level1 summary"><p>Standard basic properties, implicit in the Id</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly bool Pub</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Safe" data-uid="Doji.Pngcs.Chunks.PngChunk.Safe">Safe</h4>
+  <div class="markdown level1 summary"><p>Standard basic properties, implicit in the Id</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly bool Safe</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_Pngcs_Chunks_PngChunk_ChunkGroup_" data-uid="Doji.Pngcs.Chunks.PngChunk.ChunkGroup*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_ChunkGroup" data-uid="Doji.Pngcs.Chunks.PngChunk.ChunkGroup">ChunkGroup</h4>
+  <div class="markdown level1 summary"><p>Chunk group where it was read or writen</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ChunkGroup { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_Length_" data-uid="Doji.Pngcs.Chunks.PngChunk.Length*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Length" data-uid="Doji.Pngcs.Chunks.PngChunk.Length">Length</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Length { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_Offset_" data-uid="Doji.Pngcs.Chunks.PngChunk.Offset*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Offset" data-uid="Doji.Pngcs.Chunks.PngChunk.Offset">Offset</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Offset { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_Priority_" data-uid="Doji.Pngcs.Chunks.PngChunk.Priority*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_Priority" data-uid="Doji.Pngcs.Chunks.PngChunk.Priority">Priority</h4>
+  <div class="markdown level1 summary"><p>For writing. Queued chunks with high priority will be written as soon as possible</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Priority { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_Pngcs_Chunks_PngChunk_AllowsMultiple_" data-uid="Doji.Pngcs.Chunks.PngChunk.AllowsMultiple*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_AllowsMultiple" data-uid="Doji.Pngcs.Chunks.PngChunk.AllowsMultiple">AllowsMultiple()</h4>
+  <div class="markdown level1 summary"><p>This is implemented in PngChunkMultiple/PngChunSingle</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract bool AllowsMultiple()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>Allows more than one chunk of this type in a image</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_CloneChunk_" data-uid="Doji.Pngcs.Chunks.PngChunk.CloneChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_CloneChunk__1___0_Doji_Pngcs_ImageInfo_" data-uid="Doji.Pngcs.Chunks.PngChunk.CloneChunk``1(``0,Doji.Pngcs.ImageInfo)">CloneChunk&lt;T&gt;(T, ImageInfo)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T CloneChunk&lt;T&gt;(T chunk, ImageInfo info) where T : PngChunk</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T</span></td>
+        <td><span class="parametername">chunk</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></td>
+        <td><span class="parametername">info</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_CloneDataFromRead_" data-uid="Doji.Pngcs.Chunks.PngChunk.CloneDataFromRead*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_CloneDataFromRead_Doji_Pngcs_Chunks_PngChunk_" data-uid="Doji.Pngcs.Chunks.PngChunk.CloneDataFromRead(Doji.Pngcs.Chunks.PngChunk)">CloneDataFromRead(PngChunk)</h4>
+  <div class="markdown level1 summary"><p>Override to make a copy (normally deep) from other chunk</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void CloneDataFromRead(PngChunk other)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></td>
+        <td><span class="parametername">other</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_CreateRawChunk_" data-uid="Doji.Pngcs.Chunks.PngChunk.CreateRawChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_CreateRawChunk" data-uid="Doji.Pngcs.Chunks.PngChunk.CreateRawChunk">CreateRawChunk()</h4>
+  <div class="markdown level1 summary"><p>Serialization. Creates a Raw chunk, ready for write, from this chunk content</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract ChunkRaw CreateRawChunk()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.ChunkRaw.html">ChunkRaw</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_FactoryRegister_" data-uid="Doji.Pngcs.Chunks.PngChunk.FactoryRegister*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_FactoryRegister_System_String_System_Type_" data-uid="Doji.Pngcs.Chunks.PngChunk.FactoryRegister(System.String,System.Type)">FactoryRegister(string, Type)</h4>
+  <div class="markdown level1 summary"><p>Registers a Chunk ID in the factory, to instantiate a given type</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void FactoryRegister(string chunkId, Type type)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">chunkId</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
+        <td><span class="parametername">type</span></td>
+        <td><p>should extend PngChunkSingle or PngChunkMultiple</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Doji_Pngcs_Chunks_PngChunk_FactoryRegister_System_String_System_Type__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>This can be called by client code to register additional chunk types</p>
+</div>
+  <a id="Doji_Pngcs_Chunks_PngChunk_GetOrderingConstraint_" data-uid="Doji.Pngcs.Chunks.PngChunk.GetOrderingConstraint*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_GetOrderingConstraint" data-uid="Doji.Pngcs.Chunks.PngChunk.GetOrderingConstraint">GetOrderingConstraint()</h4>
+  <div class="markdown level1 summary"><p>Get ordering constrain</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract PngChunk.ChunkOrderingConstraint GetOrderingConstraint()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a>.<a class="xref" href="Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint.html">ChunkOrderingConstraint</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_ParseFromRaw_" data-uid="Doji.Pngcs.Chunks.PngChunk.ParseFromRaw*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_ParseFromRaw_Doji_Pngcs_Chunks_ChunkRaw_" data-uid="Doji.Pngcs.Chunks.PngChunk.ParseFromRaw(Doji.Pngcs.Chunks.ChunkRaw)">ParseFromRaw(ChunkRaw)</h4>
+  <div class="markdown level1 summary"><p>Deserialization. Given a Raw chunk, just rad, fills this chunk content</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void ParseFromRaw(ChunkRaw c)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.ChunkRaw.html">ChunkRaw</a></td>
+        <td><span class="parametername">c</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_Pngcs_Chunks_PngChunk_ToString_" data-uid="Doji.Pngcs.Chunks.PngChunk.ToString*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_ToString" data-uid="Doji.Pngcs.Chunks.PngChunk.ToString">ToString()</h4>
+  <div class="markdown level1 summary"><p>Basic info: Id, length, Type name</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
+  <a id="Doji_Pngcs_Chunks_PngChunk_createEmptyChunk_" data-uid="Doji.Pngcs.Chunks.PngChunk.createEmptyChunk*"></a>
+  <h4 id="Doji_Pngcs_Chunks_PngChunk_createEmptyChunk_System_Int32_System_Boolean_" data-uid="Doji.Pngcs.Chunks.PngChunk.createEmptyChunk(System.Int32,System.Boolean)">createEmptyChunk(int, bool)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ChunkRaw createEmptyChunk(int len, bool alloc)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">len</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">alloc</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Doji.Pngcs.Chunks.ChunkRaw.html">ChunkRaw</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

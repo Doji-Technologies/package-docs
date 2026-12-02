@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Getting started </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Getting started ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://www.doji-tech.com/">
+                <img id="logo" class="svg" src="../images/doji.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<p>This page will cover the basics of using the Midas package.</p>
+<h2 id="get-the-models">Get The Models</h2>
+<p>The package does not contain model files. It loads them from the Hugging Face repository
+<a href="https://huggingface.co/julienkay/sentis-MiDaS">julienkay/sentis-MiDaS</a> through AI Model Hub
+(<code>tools.doji.model-hub</code>), which Package Manager installs with the package.</p>
+<ol>
+<li>Open <code>Window &gt; AI Model Hub</code>.</li>
+<li>Select <code>julienkay/sentis-MiDaS</code>. <code>midas_v21_small_256</code> is always included. Turn on the other models you
+want to use under <strong>Optional files</strong>.</li>
+<li>Click <strong>Download &amp; Import</strong>.</li>
+</ol>
+<p>Builds bundle the imported models by default. To download them in the player instead, see the
+<a href="https://docs.doji-tech.com/tools.doji.model-hub/manual/getting-started-project-users.html">AI Model Hub manual</a>. A player that downloads ONNX models also needs the ONNX Model Loader
+package (<code>tools.doji.onnx-model-loader</code>) to convert them.</p>
+<h2 id="basic-usage">Basic Usage</h2>
+<p>To start, create a 'Midas' instance. <code>FromPretrainedAsync</code> works on every platform, also when the model is
+downloaded at runtime:</p>
+<pre><code class="lang-CSharp">Midas midas = await Midas.FromPretrainedAsync();
+</code></pre>
+<p><code>FromPretrained</code> loads the model without waiting. It works in the Editor and for bundled models on Windows,
+macOS, Linux and iOS:</p>
+<pre><code class="lang-CSharp">var midas = Midas.FromPretrained();
+</code></pre>
+<p>Then you can pass in a Texture2D to @Doji.AI.Depth.Midas.EstimateDepth(Texture,System.Boolean)</p>
+<pre><code class="lang-CSharp">// Estimate depth from an input texture
+midas.EstimateDepth(inputImage);
+RenderTexture predictedDepth = midas.Result;
+
+// ... use predictedDepth as needed
+</code></pre>
+<p>Finally, when you're done you should call 'Dispose()' to properly free up native memory resources.</p>
+<pre><code class="lang-CSharp">midas.Dispose();
+</code></pre>
+<p>You can reuse the same 'Midas' instance for multiple inferences. But if you only need it once, you might want to use the 'using' statement, so you don't need to worry about disposing it:</p>
+<pre><code class="lang-CSharp">using (Midas midas = Midas.FromPretrained()) {
+    // your code
+}
+</code></pre>
+<p>A simple example on how to use the library can also be found in the 'Basic Sample' that can be imported via the Package Manager.</p>
+<h2 id="choosing-a-model">Choosing a Model</h2>
+<p>The default model, <code>Midas.DefaultModel</code>, is MiDaS v2.1 Small. Pass the path of another model in
+the <a href="https://huggingface.co/julienkay/sentis-MiDaS">julienkay/sentis-MiDaS</a> repository to load it. The project
+must include it in <code>Window &gt; AI Model Hub</code>:</p>
+<pre><code class="lang-CSharp">var midas = await Midas.FromPretrainedAsync(&quot;onnx/dpt_beit_large_384.onnx&quot;);
+</code></pre>
+<p>To let users pick a model in the Inspector, add a <code>HubModelReference</code> field with the <code>HubModel</code> attribute. The
+dropdown lists the MiDaS models, and marks the ones the project does not include yet:</p>
+<pre><code class="lang-CSharp">[HubModel(typeof(Midas))]
+public HubModelReference Model = Midas.DefaultModel;
+
+private async void Start() {
+    _midas = await Midas.FromPretrainedAsync(Model);
+}
+</code></pre>
+<p>The samples use this field. <code>Hub.GetModelFilesAsync(Midas.PackageId)</code> lists the same models at runtime, for
+example for a settings menu.</p>
+<h3 id="using-your-own-model">Using your own model</h3>
+<p>MiDaS also loads models that do not come through AI Model Hub:</p>
+<pre><code class="lang-CSharp">var fromFile  = await Midas.FromPretrainedAsync(Path.Combine(Application.persistentDataPath, &quot;depth.onnx&quot;));
+var fromAsset = new Midas(myModelAsset);
+var fromModel = new Midas(ModelLoader.Load(path));
+</code></pre>
+<p>A path to a file loads that file: <code>.sentis</code> files directly, <code>.onnx</code> files after conversion. Converting ONNX files
+in a player needs the ONNX Model Loader package (<code>tools.doji.onnx-model-loader</code>). The input size comes from the
+model, so a MiDaS model you converted yourself works too.</p>
+<p>Note, that different models can have different output sizes, so the size of the predicted depth map depends on
+the model.</p>
+<p>For more information on available models and when to use which, see the <a href="models.html">Models</a> page.</p>
+<h2 id="choosing-a-backend">Choosing a Backend</h2>
+<p>Use the Backend property to set the desired backend for model execution (GPUCompute by default).
+Changing the backend creates a new worker for the loaded model.</p>
+<pre><code class="lang-CSharp">midas.Backend = BackendType.CPU;
+</code></pre>
+<h2 id="normalizing-depth">Normalizing Depth</h2>
+<p>Set the NormalizeDepth property to true if you want to normalize the estimated depth values between 0 and 1. This is mainly useful for visualization.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

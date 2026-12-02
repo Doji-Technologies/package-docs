@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Loading Models </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Loading Models ">
+    
+    
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="loading-models">Loading Models</h1>
+
+<p>Diffusers runs diffusion models from Hugging Face. <a href="https://docs.doji-tech.com/tools.doji.model-hub/">AI Model Hub</a>, which is installed with this package, downloads them. The package declares no model: you write the loading code, and the first load asks for the files.</p>
+<p>There are four ways to load a model. Which one to use depends on the files that the model's repository has. The repository <a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0">stabilityai/stable-diffusion-xl-base-1.0</a> has the files for the first two.</p>
+<h2 id="1-a-pipeline-repository-frompretrained">1. A pipeline repository: <code>FromPretrained</code></h2>
+<p>The repository has a <code>model_index.json</code> and one folder per part (<code>unet</code>, <code>text_encoder</code>, <code>vae_decoder</code>, ...), each with a <code>model.onnx</code> or a <code>model.sentis</code> file. This is the layout of diffusers' <code>from_pretrained</code>.</p>
+<pre><code class="lang-csharp">var pipe = await StableDiffusionXLPipeline.FromPretrainedAsync(&quot;stabilityai/stable-diffusion-xl-base-1.0&quot;);
+</code></pre>
+<ul>
+<li>Only the files that the pipeline reads download: <code>model_index.json</code>, the configs and tokenizers, and one model file per part. PyTorch weights, <code>safety_checker</code> and, for text-to-image, <code>vae_encoder</code> stay on Hugging Face.</li>
+<li>AI Model Hub converts each <code>.onnx</code> file once. This takes time and memory. A <code>.sentis</code> file loads as it is, so prefer repositories with <code>.sentis</code> files, such as <a href="https://huggingface.co/julienkay/FLUX.2-klein-4B-sentis-uint8">julienkay/FLUX.2-klein-4B-sentis-uint8</a>. When the project has both files of a part, the pipeline loads the <code>.sentis</code> file.</li>
+<li><code>DiffusionPipeline.FromPretrainedAsync</code> reads <code>model_index.json</code> and creates the pipeline that it names.</li>
+</ul>
+<h2 id="2-one-checkpoint-file-fromsinglefile">2. One checkpoint file: <code>FromSingleFile</code></h2>
+<p>Most fine-tunes are published as one <code>.safetensors</code> file with the weights of all parts. This is the file of diffusers' <code>from_single_file</code>.</p>
+<pre><code class="lang-csharp">var pipe = await StableDiffusionXLPipeline.FromSingleFileAsync(
+    &quot;stabilityai/stable-diffusion-xl-base-1.0&quot;, &quot;sd_xl_base_1.0.safetensors&quot;);
+</code></pre>
+<p>A fine-tune, for example <a href="https://huggingface.co/RunDiffusion/Juggernaut-XI-v11">RunDiffusion/Juggernaut-XI-v11</a>:</p>
+<pre><code class="lang-csharp">var pipe = await StableDiffusionXLPipeline.FromSingleFileAsync(
+    &quot;RunDiffusion/Juggernaut-XI-v11&quot;, &quot;Juggernaut-XI-byRunDiffusion.safetensors&quot;,
+    config: &quot;RunDiffusion/Juggernaut-XI-v11&quot;);
+</code></pre>
+<ul>
+<li>The file holds only weights. The configs, the tokenizers and the scheduler come from the diffusers repository <code>config</code>. The default is <code>stabilityai/stable-diffusion-xl-base-1.0</code>. Only the json and txt files of <code>config</code> download.</li>
+<li>Nothing is converted. Float16 weights go to the GPU as they are.</li>
+<li>SDXL at 1024×1024 can need more GPU memory than the GPU has, for example on a GPU with 12 GB. Call <code>pipe.EnableModelCpuOffload()</code> and set <code>pipe.VaeDecoder.UseTiling = true</code>.</li>
+</ul>
+<h2 id="3-single-parts-fromsinglefile-of-a-model">3. Single parts: <code>FromSingleFile</code> of a model</h2>
+<p>Some repositories have one part of a pipeline in a GGUF or <code>.safetensors</code> file, for example a quantized transformer. Load the part and give it to the pipeline. The pipeline repository then does not download that part:</p>
+<pre><code class="lang-csharp">var transformer = Flux2Transformer.FromSingleFile(&quot;unsloth/FLUX.2-klein-4B-GGUF&quot;, &quot;flux-2-klein-4b-Q8_0.gguf&quot;);
+var textEncoder = TextEncoder.FromSingleFile(&quot;unsloth/Qwen3-4B-GGUF&quot;, &quot;Qwen3-4B-Q8_0.gguf&quot;);
+var pipe = Flux2KleinPipeline.FromPretrained(&quot;julienkay/FLUX.2-klein-4B-sentis-uint8&quot;,
+    transformer: transformer, textEncoder: textEncoder);
+</code></pre>
+<p>Quantized weights stay quantized on the GPU.</p>
+<p>FLUX.3 [klein] loads all its parts from one repository of such files:</p>
+<pre><code class="lang-csharp">var pipe = Flux3KleinPipeline.FromSingleFile(&quot;AtomicChat/FLUX-3-Image-Klein-GGUF&quot;,
+    &quot;FLUX-3-Image-Klein-Q8_0.gguf&quot;, &quot;text_encoders/Qwen3-VL-4B-Instruct-Q8_0.gguf&quot;, &quot;vae/ae.safetensors&quot;);
+</code></pre>
+<h2 id="4-a-folder-on-this-device">4. A folder on this device</h2>
+<p>Give the path of a folder instead of a repository id, as for <code>from_pretrained(path)</code> in diffusers:</p>
+<pre><code class="lang-csharp">var pipe = await DiffusionPipeline.FromPretrainedAsync(&quot;D:/Models/my-pipeline&quot;);
+</code></pre>
+<p>There is no manifest and no download. AI Model Hub does not convert the ONNX files of a folder, so each part of the folder needs a <code>.sentis</code> file.</p>
+<h2 id="the-first-load">The first load</h2>
+<ul>
+<li>In the Editor, a load of a model that the project does not have opens the AI Model Hub load prompt. The prompt shows the files that the load reads and their size. <strong>Add</strong> writes them to the project manifest, with the current commit as <code>revision</code>, and downloads them. Keep the <code>revision</code> for reproducible builds.</li>
+<li>An async load (<code>FromPretrainedAsync</code>, <code>FromSingleFileAsync</code>) waits for the download and then continues. A sync load (<code>FromPretrained</code>, <code>FromSingleFile</code>) fails at once: load again after the download.</li>
+<li>To add or download models without code, use <strong>Project Settings &gt; Doji &gt; AI &gt; AI Model Hub</strong> and <strong>Window &gt; AI Model Hub</strong>.</li>
+<li>Batch mode and players show no prompt. A load of a model that no manifest declares fails with the manifest entry to add. A load of a declared model that is not ready says what is missing and how to download it, for example with <code>unity command model_hub_sync --repo &lt;id&gt;</code>.</li>
+<li>Builds include the models, or download them at runtime, as the AI Model Hub project settings say.</li>
+</ul>
+<p>Review the license of each model on Hugging Face before you use it.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

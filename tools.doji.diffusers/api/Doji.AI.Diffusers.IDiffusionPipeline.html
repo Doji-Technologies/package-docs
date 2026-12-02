@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Interface IDiffusionPipeline </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Interface IDiffusionPipeline ">
+    
+    <meta name="description" content="What all pipelines have: the model and the memory options.">
+      <link rel="shortcut icon" href="../images/favicon.ico">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+                <img id="logo" class="svg" src="../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="Doji.AI.Diffusers.IDiffusionPipeline">
+
+
+
+  <h1 id="Doji_AI_Diffusers_IDiffusionPipeline" data-uid="Doji.AI.Diffusers.IDiffusionPipeline" class="text-break">Interface IDiffusionPipeline</h1>
+  <div class="markdown level0 summary"><p>What all pipelines have: the model and the memory options.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable.dispose">IDisposable.Dispose()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="Doji_AI_Diffusers_IDiffusionPipeline_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IDiffusionPipeline : IDisposable</code></pre>
+  </div>
+  <h3 id="properties">Properties
+</h3>
+  <a id="Doji_AI_Diffusers_IDiffusionPipeline_ModelId_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.ModelId*"></a>
+  <h4 id="Doji_AI_Diffusers_IDiffusionPipeline_ModelId" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.ModelId">ModelId</h4>
+  <div class="markdown level1 summary"><p>The repo id of the model, for example <code>julienkay/sd-turbo</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">string ModelId { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="Doji_AI_Diffusers_IDiffusionPipeline_EnableAttentionSlicing_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableAttentionSlicing*"></a>
+  <h4 id="Doji_AI_Diffusers_IDiffusionPipeline_EnableAttentionSlicing_System_Int64_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableAttentionSlicing(System.Int64)">EnableAttentionSlicing(long)</h4>
+  <div class="markdown level1 summary"><p>Computes each attention of the models for a few queries at a time, like diffusers'
+<code>enable_attention_slicing</code>, so an attention never holds the scores of all queries. The image is the
+same. This lowers the GPU memory of large images, where the attention scores need the most.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void EnableAttentionSlicing(long maxScoreBytes = 268435456)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td><span class="parametername">maxScoreBytes</span></td>
+        <td><p>The bytes of attention scores to compute at a time.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_IDiffusionPipeline_EnableFlashAttention_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableFlashAttention*"></a>
+  <h4 id="Doji_AI_Diffusers_IDiffusionPipeline_EnableFlashAttention" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableFlashAttention">EnableFlashAttention()</h4>
+  <div class="markdown level1 summary"><p>Computes each attention of the models in one GPU kernel that keeps the attention scores out of memory, like
+flash attention or diffusers' memory-efficient attention backends. The image is the same, apart from
+rounding. Attentions the kernel does not support, and other backends than
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_GPUCompute">GPUCompute</a>, use attention slicing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void EnableFlashAttention()</code></pre>
+  </div>
+  <a id="Doji_AI_Diffusers_IDiffusionPipeline_EnableModelCpuOffload_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableModelCpuOffload*"></a>
+  <h4 id="Doji_AI_Diffusers_IDiffusionPipeline_EnableModelCpuOffload_System_Boolean_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableModelCpuOffload(System.Boolean)">EnableModelCpuOffload(bool)</h4>
+  <div class="markdown level1 summary"><p>Keeps one model on the GPU at a time, like diffusers' <code>enable_model_cpu_offload</code>. A model moves to the
+GPU when it runs, and frees the GPU memory of the model that ran before it. This lowers the GPU memory a
+pipeline needs to about that of its largest model, but each move takes time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void EnableModelCpuOffload(bool keepInRam = false)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">keepInRam</span></td>
+        <td><p>Whether the weights of the models that <code>FromPretrained</code> loaded stay in RAM,
+which makes a move faster. Otherwise a model reads them from its file again. A model created from a
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Model.html">Model</a> always keeps them in RAM.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_IDiffusionPipeline_EnableSequentialCpuOffload_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableSequentialCpuOffload*"></a>
+  <h4 id="Doji_AI_Diffusers_IDiffusionPipeline_EnableSequentialCpuOffload_System_Boolean_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableSequentialCpuOffload(System.Boolean)">EnableSequentialCpuOffload(bool)</h4>
+  <div class="markdown level1 summary"><p>Streams the weights of each model to the GPU layer by layer while it runs, like diffusers'
+<code>enable_sequential_cpu_offload</code>, and keeps one model on the GPU at a time, as
+<a class="xref" href="Doji.AI.Diffusers.DiffusionPipeline.html#Doji_AI_Diffusers_DiffusionPipeline_EnableModelCpuOffload_System_Boolean_">EnableModelCpuOffload(bool)</a> does. The GPU then holds the weights of a few layers at a time, which
+needs the least GPU memory, but each run moves all weights of the model to the GPU again.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void EnableSequentialCpuOffload(bool keepInRam = false)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">keepInRam</span></td>
+        <td><p>Whether the weights of the models that <code>FromPretrained</code> loaded stay in RAM,
+which makes a run faster. Otherwise each run reads them from the file. A model created from a
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Model.html">Model</a> moves to the GPU as a whole, and always keeps its weights in RAM.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Doji_AI_Diffusers_IDiffusionPipeline_EnableVaeTiling_" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableVaeTiling*"></a>
+  <h4 id="Doji_AI_Diffusers_IDiffusionPipeline_EnableVaeTiling" data-uid="Doji.AI.Diffusers.IDiffusionPipeline.EnableVaeTiling">EnableVaeTiling()</h4>
+  <div class="markdown level1 summary"><p>Decodes large latents in overlapping tiles, like diffusers' <code>enable_vae_tiling</code>. This lowers the GPU
+memory of large images. The tile size is <a class="xref" href="Doji.AI.Diffusers.VaeDecoder.html#Doji_AI_Diffusers_VaeDecoder_TileSize">TileSize</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void EnableVaeTiling()</code></pre>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>
