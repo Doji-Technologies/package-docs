@@ -5,6 +5,7 @@ Reads <repo>/docs/docfx.json and writes <repo>/docs/docfx.generated.json with:
   * "references": Unity Editor assemblies, precompiled package DLLs, and
     reference DLLs compiled from the package's UPM dependencies
   * "properties": AllowUnsafeBlocks and Unity scripting defines
+  * "exclude": Tests/ and Samples~/, which are not API
   * build "xref": Unity's xref maps, rewritten to absolute docs.unity3d.com URLs
   * "_appLogoPath" and "_appFaviconPath": the Doji logo and favicon in branding/ at the site root
 
@@ -51,6 +52,8 @@ COMPILE_CACHE_VERSION = "2"
 UNPACK_VERSION = 2
 DOCS = "https://docs.unity3d.com"
 DEFAULT_UNITY = "6000.0"
+# Files of a package that are not its API: excluded from every metadata source.
+NON_API = ["Tests/**", "**/Tests/**", "Samples~/**"]
 
 # Dependencies that are never part of a package's public API.
 SKIP_PACKAGES = re.compile(
@@ -883,6 +886,11 @@ def main():
     defines = list(dict.fromkeys(defines))
 
     for entry in config.get("metadata") or []:
+        # Tests and samples are not API: they reference NUnit and the test framework, which are not compiled here.
+        for src in entry.get("src") or []:
+            exclude = src.get("exclude") or []
+            exclude = [exclude] if isinstance(exclude, str) else list(exclude)
+            src["exclude"] = list(dict.fromkeys(exclude + NON_API))
         entry["references"] = list(entry.get("references") or []) + file_mappings(references)
         properties = dict(entry.get("properties") or {})
         properties.setdefault("AllowUnsafeBlocks", "true")
