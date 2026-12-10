@@ -68,6 +68,13 @@ browsers load it once for every package, and `prepare_docfx.py` points `_appLogo
 `_appFaviconPath` of each package to it. Package repositories need no copy: a local docfx build of a
 package shows docfx's default logo.
 
+## Theme
+
+All packages use the docfx modern template with the Doji theme in `templates/doji`: `main.css` styles code
+blocks, inline code, tables and images in the light and dark themes, and `main.js` names the language in the
+header bar of each code block. `prepare_docfx.py` sets the template list of every package, so a change here
+changes all packages.
+
 ## Run it locally
 
 Needs bash, Python 3, curl, the .NET SDK and docfx 2.78 or newer. Use a local Unity installation

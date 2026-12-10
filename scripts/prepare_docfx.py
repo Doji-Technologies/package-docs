@@ -8,6 +8,7 @@ Reads <repo>/docs/docfx.json and writes <repo>/docs/docfx.generated.json with:
   * "exclude": Tests/ and Samples~/, which are not API
   * build "xref": Unity's xref maps, rewritten to absolute docs.unity3d.com URLs
   * "_appLogoPath" and "_appFaviconPath": the Doji logo and favicon in branding/ at the site root
+  * build "template": the docfx modern template with the Doji theme in templates/doji
 
 Dependencies come from the scoped registries the packages declare, the Unity
 registry, OpenUPM, and as a last fallback from the repositories in packages.txt.
@@ -907,6 +908,10 @@ def main():
     metadata = build.setdefault("globalMetadata", {})
     metadata["_appLogoPath"] = "../branding/logo.png"
     metadata["_appFaviconPath"] = "../branding/favicon.ico"
+
+    # Every package uses the modern template with the Doji theme in templates/doji (code blocks, tables, logo).
+    theme = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates", "doji")
+    build["template"] = ["default", "modern", theme.replace("\\", "/")]
 
     generated = os.path.join(repo, "docs", "docfx.generated.json")
     with open(generated, "w", encoding="utf-8") as f:
