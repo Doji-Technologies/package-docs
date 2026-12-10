@@ -6,6 +6,7 @@ Reads <repo>/docs/docfx.json and writes <repo>/docs/docfx.generated.json with:
     reference DLLs compiled from the package's UPM dependencies
   * "properties": AllowUnsafeBlocks and Unity scripting defines
   * build "xref": Unity's xref maps, rewritten to absolute docs.unity3d.com URLs
+  * "_appLogoPath" and "_appFaviconPath": the Doji logo and favicon in branding/ at the site root
 
 Dependencies come from the scoped registries the packages declare, the Unity
 registry, OpenUPM, and as a last fallback from the repositories in packages.txt.
@@ -892,6 +893,12 @@ def main():
     build = config.setdefault("build", {})
     xref = build.get("xref") or []
     build["xref"] = ([xref] if isinstance(xref, str) else list(xref)) + xref_maps(unity, packages, refs)
+
+    # The Doji logo and favicon live once at the site root (branding/, copied by publish.sh). The template puts the
+    # relative path to the package root in front, so "../" points from there to the site root.
+    metadata = build.setdefault("globalMetadata", {})
+    metadata["_appLogoPath"] = "../branding/logo.png"
+    metadata["_appFaviconPath"] = "../branding/favicon.ico"
 
     generated = os.path.join(repo, "docs", "docfx.generated.json")
     with open(generated, "w", encoding="utf-8") as f:

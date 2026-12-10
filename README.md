@@ -61,6 +61,13 @@ with unresolved Unity types.
 Everything that is downloaded or compiled is stored in `.unity-refs/` and cached between workflow
 runs. The repositories cloned for step 4 go to `.unity-refs/obj/git/`, which is not cached. Unity's assemblies are never committed and never part of the published site.
 
+## Logo and favicon
+
+`branding/` has the Doji logo and favicon of all packages. `publish.sh` copies it to the site root, so
+browsers load it once for every package, and `prepare_docfx.py` points `_appLogoPath` and
+`_appFaviconPath` of each package to it. Package repositories need no copy: a local docfx build of a
+package shows docfx's default logo.
+
 ## Run it locally
 
 Needs bash, Python 3, curl, the .NET SDK and docfx 2.78 or newer. Use a local Unity installation
@@ -71,7 +78,8 @@ UNITY_EDITOR_MANAGED="C:/Program Files/Unity/Hub/Editor/6000.0.60f1/Editor/Data/
 ```
 
 Without arguments, the script clones and builds everything in `packages.txt`. The result is in
-`build/<package name>/`.
+`build/<package name>/`. `docfx serve build` shows it as the site does, at
+`http://localhost:8080/<package name>/`.
 
 ## Add a package
 

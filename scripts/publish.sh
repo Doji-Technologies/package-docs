@@ -35,6 +35,7 @@ with open(path, "w", newline="\n") as f:
 PY
 
 cp index.html CNAME "$site/"
+cp -r branding "$site/"  # the logo and favicon of all packages, see prepare_docfx.py
 touch "$site/.nojekyll"  # docfx output has folders that Jekyll would drop
 
 # Old URLs: "<old folder> <new folder>" per line. A listed old folder becomes a

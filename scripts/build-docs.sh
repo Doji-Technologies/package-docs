@@ -56,6 +56,7 @@ build_package() {
 }
 
 mkdir -p build
+cp -r branding build/  # so build/ previews like the site: docfx serve build
 rm -f build/.built
 for path in "${packages[@]}"; do
   echo "::group::$path"
