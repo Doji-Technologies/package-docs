@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PngChunkTextVar </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PngChunkTextVar ">
+      
+      <meta name="description" content="general class for textual chunks">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.pngcs/new/master/apiSpec/new?filename=Doji_Pngcs_Chunks_PngChunkTextVar.md&amp;value=---%0Auid%3A%20Doji.Pngcs.Chunks.PngChunkTextVar%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.Pngcs.Chunks.PngChunkTextVar">
+
+
+
+  <h1 id="Doji_Pngcs_Chunks_PngChunkTextVar" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar" class="text-break">
+Class PngChunkTextVar  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L6"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a>.<a class="xref" href="Doji.Pngcs.Chunks.html">Chunks</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>general class for textual chunks</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class PngChunkTextVar : PngChunkMultiple</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></div>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunkMultiple.html">PngChunkMultiple</a></div>
+      <div><span class="xref">PngChunkTextVar</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunkITXT.html">PngChunkITXT</a></div>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunkTEXT.html">PngChunkTEXT</a></div>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunkZTXT.html">PngChunkZTXT</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunkMultiple.html#Doji_Pngcs_Chunks_PngChunkMultiple_AllowsMultiple">PngChunkMultiple.AllowsMultiple()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Id">PngChunk.Id</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Crit">PngChunk.Crit</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Pub">PngChunk.Pub</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Safe">PngChunk.Safe</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ImgInfo">PngChunk.ImgInfo</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Priority">PngChunk.Priority</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ChunkGroup">PngChunk.ChunkGroup</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Length">PngChunk.Length</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Offset">PngChunk.Offset</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_FactoryRegister_System_String_System_Type_">PngChunk.FactoryRegister(string, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_createEmptyChunk_System_Int32_System_Boolean_">PngChunk.createEmptyChunk(int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_CloneChunk__1___0_Doji_Pngcs_ImageInfo_">PngChunk.CloneChunk&lt;T&gt;(T, ImageInfo)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ToString">PngChunk.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_CreateRawChunk">PngChunk.CreateRawChunk()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ParseFromRaw_Doji_Pngcs_Chunks_ChunkRaw_">PngChunk.ParseFromRaw(ChunkRaw)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_CloneDataFromRead_Doji_Pngcs_Chunks_PngChunk_">PngChunk.CloneDataFromRead(PngChunk)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkTextVar__ctor_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.#ctor*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar__ctor_System_String_Doji_Pngcs_ImageInfo_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.#ctor(System.String,Doji.Pngcs.ImageInfo)">
+  PngChunkTextVar(string, ImageInfo)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PngChunkTextVar(string id, ImageInfo info)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>info</code> <a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Author" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Author">
+  KEY_Author
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Author = &quot;Author&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Comment" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Comment">
+  KEY_Comment
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Comment = &quot;Comment&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Copyright" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Copyright">
+  KEY_Copyright
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Copyright = &quot;Copyright&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Creation_Time" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Creation_Time">
+  KEY_Creation_Time
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Creation_Time = &quot;Creation Time&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Description" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Description">
+  KEY_Description
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Description = &quot;Description&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Disclaimer" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Disclaimer">
+  KEY_Disclaimer
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Disclaimer = &quot;Disclaimer&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Software" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Software">
+  KEY_Software
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Software = &quot;Software&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Source" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Source">
+  KEY_Source
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Source = &quot;Source&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Title" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Title">
+  KEY_Title
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Title = &quot;Title&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_KEY_Warning" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.KEY_Warning">
+  KEY_Warning
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string KEY_Warning = &quot;Warning&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_key" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.key">
+  key
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected string key</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_val" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.val">
+  val
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected string val</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkTextVar_GetKey_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.GetKey*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_GetKey" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.GetKey">
+  GetKey()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetKey()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkTextVar_GetOrderingConstraint_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.GetOrderingConstraint*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_GetOrderingConstraint" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.GetOrderingConstraint">
+  GetOrderingConstraint()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get ordering constrain</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override PngChunk.ChunkOrderingConstraint GetOrderingConstraint()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a>.<a class="xref" href="Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint.html">ChunkOrderingConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkTextVar_GetVal_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.GetVal*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_GetVal" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.GetVal">
+  GetVal()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GetVal()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkTextVar_SetKeyVal_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.SetKeyVal*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkTextVar_SetKeyVal_System_String_System_String_" data-uid="Doji.Pngcs.Chunks.PngChunkTextVar.SetKeyVal(System.String,System.String)">
+  SetKeyVal(string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkTextVar.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetKeyVal(string key, string val)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>val</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

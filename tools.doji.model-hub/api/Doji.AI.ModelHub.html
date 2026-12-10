@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Doji.AI.ModelHub </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Doji.AI.ModelHub ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.ModelHub">
+
+  <h1 id="Doji_AI_ModelHub" data-uid="Doji.AI.ModelHub" class="text-break">Namespace Doji.AI.ModelHub</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ConvertedModelInfo.html">ConvertedModelInfo</a></dt>
+      <dd><p>One converted Sentis model in the converted folder of this machine or device.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ConvertedModelRecord.html">ConvertedModelRecord</a></dt>
+      <dd><p>Describes one converted model next to its <code>.sentis</code> file.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ConvertedModelStore.html">ConvertedModelStore</a></dt>
+      <dd><p>Converted Sentis models, shared by every project on this machine (or by the application on a device).
+A model is found by what produced it: the source file's etag, the converter and its version, and the
+conversion settings. It never goes into the Hugging Face cache, so Python tools never see it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.Hub.html">Hub</a></dt>
+      <dd><p>Loads the models that packages declare in their AI Model Hub manifests. The same calls work in the Editor and in
+players, whether the project bundles a model or downloads it at runtime.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubModelAttribute.html">HubModelAttribute</a></dt>
+      <dd><p>Shows a picker of one package's model files for a <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a> field, plus a choice for a
+model asset of your own. Without a package id, the picker lists the model files of every package.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubModelFile.html">HubModelFile</a></dt>
+      <dd><p>One model file that a package declares and the project includes, for example a variant in a model picker.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html">HubModelLoader</a></dt>
+      <dd><p>Loads the models of one package from the ways a user can name them: a file of the package's manifest, a file
+path of their own, a <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a>, or nothing for the package's default model. Packages
+keep one instance and call it from their factory methods. <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a> uses it for you.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+      <dd><p>A serializable choice of model: a file that a package declares in its AI Model Hub manifest, or a
+<a class="xref" href="Doji.AI.ModelHub.HubModelReference.html#Doji_AI_ModelHub_HubModelReference_ModelAsset">ModelAsset</a> of your own. Add <a class="xref" href="Doji.AI.ModelHub.HubModelAttribute.html">HubModelAttribute</a> to a field to show a picker of the
+package's model files in the Inspector.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubRepositoryPreview.html">HubRepositoryPreview</a></dt>
+      <dd><p>A look at a repository on Hugging Face before the project uses it. <a class="xref" href="Doji.AI.ModelHub.HubRequest.html#Doji_AI_ModelHub_HubRequest_Select_System_String_System_Func_Doji_AI_ModelHub_HubRepositoryPreview_System_Threading_Tasks_Task_System_Collections_Generic_IReadOnlyList_System_String____">Select(string, Func&lt;HubRepositoryPreview, Task&lt;IReadOnlyList&lt;string&gt;&gt;&gt;)</a> receives it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubRequest.html">HubRequest</a></dt>
+      <dd><p>One repository and the files a loader needs from it, for <a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_EnsureAvailableAsync_Doji_AI_ModelHub_HubRequest___">EnsureAvailableAsync(params HubRequest[])</a>.
+A loader that reads several files, or files of several repositories, names them all in one call, so the Editor
+asks once for everything that is missing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.HubStorage.html">HubStorage</a></dt>
+      <dd><p>Disk space AI Model Hub uses outside the Hugging Face cache. AI Model Hub never deletes these files on its own: the
+application or project decides when, for example after an Inference Engine update or an app update.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.LoadedModel.html">LoadedModel</a></dt>
+      <dd><p>A model that <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html">HubModelLoader</a> loaded, with where it came from.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ModelDependencyDefinition.html">ModelDependencyDefinition</a></dt>
+      <dd><p>Describes one exact file selected by a model dependency manifest entry.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ModelDependencyFileDefinition.html">ModelDependencyFileDefinition</a></dt>
+      <dd><p>Describes one canonical HuggingFace model id that a Unity package requires from the Hub.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ModelFiles.html">ModelFiles</a></dt>
+      <dd><p>Rules for model files: format by extension, ONNX companion files, and repository labels.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxConversionDiagnostic.html">OnnxConversionDiagnostic</a></dt>
+      <dd><p>Stores one conversion warning or error in runtime-safe form.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxConversionRecipe.html">OnnxConversionRecipe</a></dt>
+      <dd><p>Stores conversion settings that materially affect generated Sentis output.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxConversionRequest.html">OnnxConversionRequest</a></dt>
+      <dd><p>Describes one ONNX conversion request so editor and future runtime paths can share one contract.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxConversionResult.html">OnnxConversionResult</a></dt>
+      <dd><p>Describes one finished ONNX conversion.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxConversionSettings.html">OnnxConversionSettings</a></dt>
+      <dd><p>Helpers for the conversion settings of ONNX files.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxModelInputSignature.html">OnnxModelInputSignature</a></dt>
+      <dd><p>Describes one model input in lightweight string form for UI and stale hashing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxModelSignature.html">OnnxModelSignature</a></dt>
+      <dd><p>Describes lightweight signature data discovered for one ONNX model.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.OnnxStaticInputShapeOverride.html">OnnxStaticInputShapeOverride</a></dt>
+      <dd><p>Overrides one input shape when dynamic ONNX dimensions need project-specific concrete values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.PackageManifest.html">PackageManifest</a></dt>
+      <dd><p>Declares the HuggingFace model dependencies required by one Unity package.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.PretrainedModelAttribute.html">PretrainedModelAttribute</a></dt>
+      <dd><p>Names the package and default model of a <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a> class.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a></dt>
+      <dd><p>A base class for a package's model class. It adds the <code>FromPretrained</code> factory methods, the default model,
+and the <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Backend">Backend</a> property, so the class only sets up and releases its own resources.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.PretrainedRepository.html">PretrainedRepository</a></dt>
+      <dd><p>One model of one package in a <code>from_pretrained(...)</code> style API.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ProjectManifestAsset.html">ProjectManifestAsset</a></dt>
+      <dd><p>Stores project-owned AI Model Hub dependencies as a Unity asset so non-package projects can declare models in-editor.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ProjectManifestFileAssetEntry.html">ProjectManifestFileAssetEntry</a></dt>
+      <dd><p>Stores one selected repository file and whether project owners may opt into it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ProjectManifestInputShapeAssetEntry.html">ProjectManifestInputShapeAssetEntry</a></dt>
+      <dd><p>Stores one recommended fixed input shape for an ONNX file.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ProjectManifestModelAssetEntry.html">ProjectManifestModelAssetEntry</a></dt>
+      <dd><p>Stores one project-manifest model entry in Unity-serializable form.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeDataFile.html">RuntimeDataFile</a></dt>
+      <dd><p>One file of a model that is not a model itself, such as <code>config.json</code> or a tokenizer file, addressed by its
+repository path. It reaches the device like the model's runtime models: bundled in StreamingAssets, or downloaded.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeInputShape.html">RuntimeInputShape</a></dt>
+      <dd><p>One input shape setting of an ONNX conversion.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeModelEntry.html">RuntimeModelEntry</a></dt>
+      <dd><p>One model of one package: its repository, pinned commit, delivery, and files.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeModelFile.html">RuntimeModelFile</a></dt>
+      <dd><p>One loadable model file in the registry, addressed by the repository path the package declared.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeNotEnabledModel.html">RuntimeNotEnabledModel</a></dt>
+      <dd><p>An optional model that a package declares and the project did not enable. It is neither bundled nor
+downloadable; the registry lists it only so that loading it fails with a message that says how to enable it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimePackageEntry.html">RuntimePackageEntry</a></dt>
+      <dd><p>The models of one package.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeRegistry.html">RuntimeRegistry</a></dt>
+      <dd><p>The runtime registry the build writes to <code>StreamingAssets/model-hub/model-hub-runtime.json</code>: every model of
+every package, and where its runtime models come from.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RuntimeSourceFile.html">RuntimeSourceFile</a></dt>
+      <dd><p>One file that a downloaded model needs: the model itself or an ONNX companion file.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.SentisCompatibility.html">SentisCompatibility</a></dt>
+      <dd><p>Decides which Inference Engine versions can reuse each other's converted models. Most updates do not change
+the serialized format: an older <code>.sentis</code> file is upgraded on load, and a newer one loads with a warning. So
+AI Model Hub converts again only when the installed version crosses a <b>format generation</b> listed here, not on
+every update.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.IOnnxModelConverter.html">IOnnxModelConverter</a></dt>
+      <dd><p>Converts ONNX files to .sentis files. AI Model Hub uses <code>tools.doji.onnx-model-loader</code>, and
+<a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_RegisterOnnxConverter_Doji_AI_ModelHub_IOnnxModelConverter_System_String_">RegisterOnnxConverter(IOnnxModelConverter, string)</a> can set another converter.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ModelDelivery.html">ModelDelivery</a></dt>
+      <dd><p>How a model reaches the device.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.ModelFileFormat.html">ModelFileFormat</a></dt>
+      <dd><p>What AI Model Hub does with one repository file. The extension decides it; repositories have no format of their own.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelHub.RepositoryModelFormat.html">RepositoryModelFormat</a></dt>
+      <dd><p>Which model formats a repository contains, for labels before anything is downloaded.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

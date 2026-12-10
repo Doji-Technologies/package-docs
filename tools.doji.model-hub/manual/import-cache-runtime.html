@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Setup, Cache, and Runtime Loading </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Setup, Cache, and Runtime Loading ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/blob/master/docs/manual/import-cache-runtime.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="setup-cache-and-runtime-loading">Setup, Cache, and Runtime Loading</h1>
+
+<p>AI Model Hub downloads model files into the shared Hugging Face cache, turns them into Sentis models in a shared folder outside the project, and adds them to builds. Nothing is written into <code>Assets</code> unless you pull a model into the project.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Shared by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Downloaded files</td>
+<td>Hugging Face cache, for example <code>~/.cache/huggingface/hub</code></td>
+<td>All Unity projects and Python tools on this machine</td>
+</tr>
+<tr>
+<td>Converted Sentis models</td>
+<td>AI Model Hub data folder, <code>converted/</code></td>
+<td>All Unity projects on this machine</td>
+</tr>
+<tr>
+<td>Setup records</td>
+<td><code>Library/Doji/ModelHub/imports/</code></td>
+<td>This project only</td>
+</tr>
+<tr>
+<td>Models in a build</td>
+<td>The build's StreamingAssets, added at build time</td>
+<td>That build only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="model-files">Model files</h2>
+<p>The file extension decides how AI Model Hub uses a file:</p>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>What AI Model Hub does</th>
+<th>Conversion settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.onnx</code></td>
+<td>Converts it to a Sentis model.</td>
+<td>Quantization and input shapes apply.</td>
+</tr>
+<tr>
+<td><code>.sentis</code></td>
+<td>Uses the downloaded file as it is. There is no conversion.</td>
+<td>Do not apply.</td>
+</tr>
+<tr>
+<td>anything else</td>
+<td>Downloads it when selected, for example a config or tokenizer file. It is not a model.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Selecting an <code>.onnx</code> file also selects its external weight files, such as <code>model.onnx_data</code>, <code>model.onnx.data</code>, or a <code>weights.pb</code> next to the only <code>.onnx</code> file of its folder, when the model has them.</p>
+<p>A dependency without a file list works when the model has only one format. A model with both <code>.onnx</code> and <code>.sentis</code> files needs a file list, so AI Model Hub never picks a format for you. See <a href="manifest-reference.html#model-files">Manifest Schema</a>.</p>
+<h2 id="setting-up-models">Setting up models</h2>
+<p>A model is ready when its selected files are downloaded, its ONNX files are converted, and this project has a record of both. AI Model Hub splits that work by cost:</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write this project's records, and reuse converted models that exist</td>
+<td>By itself: when the Editor starts, after project changes, after a download, and before Play mode.</td>
+</tr>
+<tr>
+<td>Download files</td>
+<td>After you confirm: the setup prompt, a Model Hub button, or the menu.</td>
+</tr>
+<tr>
+<td>Convert ONNX files</td>
+<td>After you confirm, because large models take CPU, memory, and time. A build or <strong>Apply &amp; Convert</strong> counts as confirmation.</td>
+</tr>
+</tbody>
+</table>
+<p>So a model that another project on this machine already downloaded and converted with the same settings is ready without a prompt. A model needs a new conversion the first time, after its conversion settings change, and after a Sentis update that starts a new format generation. Model Hub then shows <strong>Needs conversion</strong> with the reason.</p>
+<p>Use the setup prompt, the action button of a model in Model Hub, the toolbar button (<strong>Download All</strong>, <strong>Convert All</strong>, or <strong>Set Up All</strong>), or <code>Tools &gt; Doji &gt; AI Model Hub &gt; Set Up All Models</code>. The work runs as a background task with progress and <strong>Cancel</strong>, and the Editor stays usable:</p>
+<ol>
+<li>Find every manifest: installed packages, <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>, and project manifest assets.</li>
+<li>Validate them, and skip models that are ready.</li>
+<li>For models with missing files: resolve the dependency to one commit, read the model's file list at that commit, and download the selected files that are not in the cache yet. Models whose files are all cached skip this step and need no network.</li>
+<li>Convert each selected <code>.onnx</code> file with the Unity Inference Engine importer, unless a conversion with the same source file, format generation, and conversion settings already exists.</li>
+<li>Write the records to <code>Library/Doji/ModelHub/imports/</code>.</li>
+</ol>
+<p>A dependency that selects only <code>.sentis</code> files is <strong>Ready</strong> as soon as its files are downloaded.</p>
+<p>If a project declares the same model at different revisions, AI Model Hub marks each of those rows as <strong>Conflict</strong> and does not download or convert that model. Other models still sync.</p>
+<p>If one ONNX file of a model cannot be converted, AI Model Hub keeps the other converted files. The model is <strong>Ready</strong>, with a warning that lists the skipped files. AI Model Hub does not try again until the model, its file selection, its conversion settings, or the Inference Engine version changes. The setup fails only when no ONNX file converts.</p>
+<h2 id="download-cache">Download cache</h2>
+<p>Downloaded files are stored in the Hugging Face cache, the same cache the <code>huggingface_hub</code> Python library uses. A model that Python tools downloaded is not downloaded again in Unity, and the other way round.</p>
+<p>Cache folder, in this order:</p>
+<ol>
+<li>a custom folder set in <code>Preferences &gt; Doji &gt; AI &gt; AI Model Hub</code> (Editor only, per user)</li>
+<li>the <code>HF_HUB_CACHE</code> environment variable</li>
+<li>the <code>hub</code> folder inside the <code>HF_HOME</code> environment variable</li>
+<li><code>~/.cache/huggingface/hub</code> (on Windows <code>%USERPROFILE%\.cache\huggingface\hub</code>)</li>
+</ol>
+<p>Layout:</p>
+<pre><code class="lang-text">models--&lt;owner&gt;--&lt;name&gt;/refs/&lt;revision&gt;
+models--&lt;owner&gt;--&lt;name&gt;/blobs/&lt;etag&gt;
+models--&lt;owner&gt;--&lt;name&gt;/snapshots/&lt;commit&gt;/&lt;repo-file&gt;
+</code></pre>
+<p>File content is stored once in <code>blobs/</code>. Each snapshot file is a link to its blob. Where the file system does not allow symbolic links (Windows without Developer Mode), snapshot files are copies, as in the Python library.</p>
+<h2 id="ai-model-hub-data-folder">AI Model Hub data folder</h2>
+<p>AI Model Hub keeps its own files outside the Hugging Face cache, so Python tools never see them:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%LocalAppData%\Doji\ModelHub</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Doji/ModelHub</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.cache/doji/model-hub</code></td>
+</tr>
+</tbody>
+</table>
+<p>It holds:</p>
+<ul>
+<li><code>index/</code>: each cached repository's file list per commit</li>
+<li><code>converted/models--&lt;owner&gt;--&lt;name&gt;/&lt;key&gt;.sentis</code>: converted Sentis models, each with a <code>.json</code> file that names the source file, its etag, the converter, and the conversion settings</li>
+</ul>
+<p>A converted model is found by what produced it: the source file's etag, the converter, the Inference Engine <strong>format generation</strong>, and the conversion settings. Projects with the same model and settings share one conversion.</p>
+<p>Most Inference Engine updates keep the <code>.sentis</code> format: older files are upgraded when they load. So an update reuses existing conversions. AI Model Hub converts again only when the update starts a new format generation, which AI Model Hub's own compatibility table decides. Project Settings shows the installed version and its generation.</p>
+<p><strong>Remove from Project</strong> deletes this project's records. Downloaded files and converted models stay, so the model is ready again without a conversion.</p>
+<h3 id="clean-up-converted-models">Clean up converted models</h3>
+<p>AI Model Hub never deletes converted models on its own, because other projects on the machine may use them. Delete them from your own code with <code>HubStorage</code>, for example after moving every project to a new format generation:</p>
+<pre><code class="lang-csharp">using Doji.AI.ModelHub;
+
+string current = HubStorage.FormatGeneration;
+int deleted = HubStorage.DeleteConvertedModels(model =&gt; model.FormatGeneration != current);
+</code></pre>
+<p><code>HubStorage.GetConvertedModels()</code> lists each converted model with its repository, source path, converter, format generation, size, and date. A deleted model is converted again the next time it is needed. Models that are being written are skipped. The same methods work in players, on the device's converted folder.</p>
+<p>Earlier versions of AI Model Hub kept downloads in a private <code>raw</code> folder in the data folder. On the first Editor start after an update, AI Model Hub moves those files into the Hugging Face cache without downloading them again, then deletes <code>raw</code>.</p>
+<h2 id="builds">Builds</h2>
+<p>When you build a player, AI Model Hub adds each model to the build in one of two ways. The project decides, not the package.</p>
+<table>
+<thead>
+<tr>
+<th>In builds</th>
+<th>What the build contains</th>
+<th>What the player does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bundle in the build</strong> (default)</td>
+<td>The Sentis model: the downloaded <code>.sentis</code> file, or the converted model of an <code>.onnx</code> file.</td>
+<td>Loads it from StreamingAssets.</td>
+</tr>
+<tr>
+<td><strong>Download at runtime</strong></td>
+<td>Only the model's entry in AI Model Hub's registry.</td>
+<td>Downloads the files from Hugging Face the first time the model loads, then loads them from the device.</td>
+</tr>
+</tbody>
+</table>
+<p>Set the default in <code>Project Settings &gt; Doji &gt; AI &gt; AI Model Hub &gt; In builds</code>. Override it per model in Model Hub with the <strong>In builds</strong> field.</p>
+<p>The build adds files to StreamingAssets directly from the shared folders. It does not copy them into <code>Assets</code>, so a failed build leaves nothing behind:</p>
+<pre><code class="lang-text">StreamingAssets/model-hub/model-hub-runtime.json
+StreamingAssets/model-hub/models/&lt;owner&gt;/&lt;name&gt;/&lt;repo-path&gt;.sentis
+StreamingAssets/model-hub/files/&lt;owner&gt;/&lt;name&gt;/&lt;repo-path&gt;
+</code></pre>
+<p>For example, <code>onnx/model.onnx</code> of <code>onnx-community/tiny-clip-test-ONNX</code> is bundled as <code>model-hub/models/onnx-community/tiny-clip-test-ONNX/onnx/model.sentis</code>.</p>
+<p>Selected files that are not models, such as <code>config.json</code> or tokenizer files, go the same way as the model: a bundled model bundles them under <code>model-hub/files/</code>, and a model that downloads at runtime downloads them too. A whole-repository dependency includes every such file except dotfiles such as <code>.gitattributes</code>. ONNX external weights are part of their model and are never added as files.</p>
+<p>Rules:</p>
+<ul>
+<li>A build never contains <code>.onnx</code> files. An ONNX model is always bundled as its converted Sentis model, made with the conversion settings tested in the Editor.</li>
+<li>Starting a build counts as confirmation: the build converts every downloaded model that needs it, with a progress bar, before it adds the models.</li>
+<li>A build never downloads. It fails, with a list, when a model is not downloaded. Download it in Model Hub first. A build never ships without a model silently.</li>
+<li>The registry stores the commit that the Editor resolved. Players download exactly that commit and do not ask Hugging Face for the latest revision.</li>
+<li><strong>Download at runtime</strong> for an <code>.onnx</code> file converts it on the device with <code>tools.doji.onnx-model-loader</code>.</li>
+<li>Only public models can download at runtime. A build cannot contain an access token. A gated or private file fails with an <code>IOException</code> that names the model and file.</li>
+<li>A runtime download needs the model to stay on Hugging Face at the pinned commit. A model that is deleted, or a commit removed by a force push, fails with an <code>IOException</code> that says so. Bundle the models whose owners you do not control.</li>
+</ul>
+<h3 id="pull-into-project">Pull into project</h3>
+<p><strong>Pull into Project</strong> in the Model Hub <code>⋮</code> menu copies a model's Sentis files into:</p>
+<pre><code class="lang-text">Assets/StreamingAssets/model-hub/models/&lt;owner&gt;/&lt;name&gt;/
+</code></pre>
+<p>Builds then use these copies instead of adding the model, and Play mode loads them. Use it to keep a model's exact file under version control. <strong>Remove Pulled Copies</strong> deletes them again. <strong>Remove from Project</strong> also deletes them, unless another manifest still uses the repository.</p>
+<h2 id="where-players-store-models">Where players store models</h2>
+<table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Downloaded files</th>
+<th>Converted ONNX models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, macOS, Linux</td>
+<td>The user's Hugging Face cache, shared with Python tools and the Editor</td>
+<td>The AI Model Hub data folder of that user</td>
+</tr>
+<tr>
+<td>Android, iOS, Web</td>
+<td><code>persistentDataPath/huggingface/hub</code></td>
+<td><code>persistentDataPath/model-hub/converted</code></td>
+</tr>
+</tbody>
+</table>
+<p>On the Web, <code>persistentDataPath</code> lives in the browser's IndexedDB. AI Model Hub saves it after each download and conversion, so a model downloads once per browser.</p>
+<p>Desktop players use the same environment variables as the Editor (<code>HF_HUB_CACHE</code>, <code>HF_HOME</code>). The custom folders in Preferences apply to the Editor only. If your application must not write to the user's Hugging Face cache, bundle its models.</p>
+<p>How players read bundled models:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows, macOS, Linux, iOS</td>
+<td>Load from the file in StreamingAssets.</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>StreamingAssets is inside the APK. The first load copies the model once to <code>persistentDataPath/model-hub/bundled/&lt;app-version&gt;/</code>, then loads the copy. Copies of earlier app versions stay until you call <code>HubStorage.DeleteBundledCopiesOfOtherVersions()</code>, for example once after an app update.</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>Download the model from StreamingAssets into memory, then load it.</td>
+</tr>
+</tbody>
+</table>
+<p>Bundled models make the app larger. Google Play limits the base APK to 150 MB, and Web players download everything before they start. Set large models to <strong>Download at runtime</strong>.</p>
+<h2 id="load-models-at-runtime">Load models at runtime</h2>
+<p>Load a model by its model id and the file path the manifest declares. The same code works for bundled and downloaded models, in Play mode and in players:</p>
+<pre><code class="lang-csharp">using Doji.AI.ModelHub;
+using Unity.InferenceEngine;
+
+Model model = await Hub.LoadModelAsync(
+    &quot;onnx-community/tiny-clip-test-ONNX&quot;,
+    &quot;onnx/model.onnx&quot;);
+</code></pre>
+<p>For an <code>.onnx</code> path, AI Model Hub loads its converted Sentis model. A <code>.sentis</code> path loads the downloaded file.</p>
+<p><code>LoadModelAsync</code> works on every platform. In download mode, the first call downloads the files and, for ONNX files, converts them. Pass a progress handler and a cancellation token to show progress:</p>
+<pre><code class="lang-csharp">// DownloadProgress is in the Doji.Downloads namespace. TotalBytes is null when the size is unknown.
+var progress = new Progress&lt;DownloadProgress&gt;(p =&gt; Debug.Log($&quot;{p.DownloadedBytes} / {p.TotalBytes}&quot;));
+Model model = await Hub.LoadModelAsync(repoId, repoPath, progress, cancellationToken);
+</code></pre>
+<p>Fetch every file of a model up front, for example on a loading screen:</p>
+<pre><code class="lang-csharp">await Hub.EnsureAvailableAsync(&quot;onnx-community/tiny-clip-test-ONNX&quot;, progress, cancellationToken);
+</code></pre>
+<p>A loader that reads several files, or files of several models, names them all in one call before it loads the first one:</p>
+<pre><code class="lang-csharp">await Hub.EnsureAvailableAsync(
+    HubRequest.Files(&quot;black-forest-labs/FLUX.2-klein&quot;, &quot;transformer/model.onnx&quot;, &quot;vae/model.onnx&quot;),
+    HubRequest.Files(&quot;Qwen/Qwen3-4B&quot;, &quot;model.onnx&quot;, &quot;tokenizer.json&quot;));
+</code></pre>
+<p>When the loader learns its files from the model, for example from <code>model_index.json</code>, use <code>HubRequest.Select</code>. In the Editor, for a model that the project does not list, AI Model Hub calls the function with the model's file list on Hugging Face, and the function returns the paths to use. <code>preview.ReadTextAsync</code> reads a small file, such as a config, without adding it to the project:</p>
+<pre><code class="lang-csharp">await Hub.EnsureAvailableAsync(HubRequest.Select(modelId, async preview =&gt;
+{
+    string index = await preview.ReadTextAsync(&quot;model_index.json&quot;);
+    return PickFiles(index, preview.Files);
+}));
+</code></pre>
+<p><code>Hub.EnsureAvailable</code> does the same for code that cannot wait. It never waits for a download.</p>
+<h3 id="load-a-model-the-project-does-not-list">Load a model the project does not list</h3>
+<p>In the Editor, outside batch mode, a load of a file that no manifest lists, or that is listed and not downloaded yet, opens the load prompt. It shows one card for each model and the size to download. <strong>Add to Project and Download</strong> adds the files to the project manifest and downloads them. A model that a package declares follows the package's version. Another model gets the version that the prompt showed, so every machine gets the same files. <strong>Choose Files…</strong> picks the files when the code named none, for example <code>Hub.FromPretrained</code> of a model that the project does not list.</p>
+<ul>
+<li>An async call, such as <code>Hub.LoadModelAsync</code>, waits for the download and then loads.</li>
+<li>A call that does not wait, such as <code>Hub.LoadModel</code>, opens the prompt and fails at once. Load again when the download is done.</li>
+<li><strong>Cancel</strong> fails the load. The prompt does not ask again for that model until you restart the Editor.</li>
+</ul>
+<p>See <a href="getting-started-project-users.html#when-code-loads-a-model-the-project-does-not-have">For Unity Project Users</a> for each case of the prompt.</p>
+<p>In batch mode and in players there is no prompt. The error names the manifest entry to add, for example:</p>
+<pre><code class="lang-json">{ &quot;id&quot;: &quot;Qwen/Qwen3-4B&quot;, &quot;files&quot;: [ { &quot;path&quot;: &quot;model.onnx&quot; } ] }
+</code></pre>
+<p><code>from_pretrained(...)</code> style:</p>
+<pre><code class="lang-csharp">PretrainedRepository repo = await Hub.FromPretrainedAsync(&quot;onnx-community/tiny-clip-test-ONNX&quot;);
+Model model = await repo.LoadModelAsync(&quot;onnx/model.onnx&quot;);
+</code></pre>
+<p><code>repo.Files</code> lists the model files the project uses, <code>repo.DataFiles</code> the other files, and <code>repo.Commit</code> is the commit the build uses.</p>
+<p><code>Hub.FromPretrained</code> also takes the path of a folder on this device, like <code>from_pretrained(path)</code> in transformers. An existing folder wins over a model id. Its <code>.sentis</code> files load as models, and its other files read as data files, at their paths relative to the folder. AI Model Hub does not convert ONNX files of a folder, and no manifest needs to list it:</p>
+<pre><code class="lang-csharp">PretrainedRepository local = Hub.FromPretrained(&quot;D:/models/my-model&quot;);
+</code></pre>
+<h3 id="read-configs-and-other-files">Read configs and other files</h3>
+<p>Read a selected file that is not a model, such as <code>config.json</code> or a tokenizer file, by the model id and its path in the manifest:</p>
+<pre><code class="lang-csharp">string json = await Hub.ReadTextAsync(&quot;onnx-community/tiny-clip-test-ONNX&quot;, &quot;preprocessor_config.json&quot;);
+byte[] bytes = await Hub.ReadFileAsync(&quot;onnx-community/tiny-clip-test-ONNX&quot;, &quot;tokenizer.json&quot;);
+</code></pre>
+<p><code>PretrainedRepository</code> has the same <code>ReadTextAsync</code> and <code>ReadFileAsync</code>, and <code>HasFile</code> to check whether the project includes a path. The file must be listed in the manifest's <code>files</code>, or come with a whole-repository dependency. Like models, <code>ReadText</code> and <code>ReadFile</code> do not wait, and work where <code>Hub.LoadModel</code> works.</p>
+<p>A package that reads a large file itself, such as a GGUF file of llama.cpp, asks for its path instead of its bytes:</p>
+<pre><code class="lang-csharp">string path = await Hub.GetFilePathAsync(&quot;ggml-org/Qwen3.5-0.8B-GGUF&quot;, &quot;Qwen3.5-0.8B-Q8_0.gguf&quot;);
+</code></pre>
+<p>The path is the cache file in the Editor, the downloaded file, or the bundled file. On Android, a bundled file is copied once out of the APK. On the Web, a bundled file is not a file, so <code>GetFilePathAsync</code> throws there. <code>GetFilePath</code> does not wait. A manifest entry may select only <code>.gguf</code> or <code>.safetensors</code> files: they count as model files for the selection, and AI Model Hub delivers them as downloaded.</p>
+<h3 id="list-a-packages-models">List a package's models</h3>
+<p><code>Hub.GetModelFilesAsync(packageId)</code> lists the model files of one package that the project includes, for example for a model picker. Each <code>HubModelFile</code> has <code>RepoId</code>, <code>RepoPath</code>, <code>DisplayName</code> (the manifest <code>label</code>, else the path), and <code>ToReference()</code>. Optional files the project does not use are not listed.</p>
+<p>A <code>HubModelReference</code> stores one choice, either a package's file or a <code>ModelAsset</code> of your own, and loads it with <code>LoadAsync</code>. Add <code>[HubModel(&quot;package.id&quot;)]</code> to a <code>HubModelReference</code> field to show a dropdown in the Inspector.</p>
+<p>Package authors get <code>FromPretrained</code> methods for their model class by deriving from <code>PretrainedModel&lt;T&gt;</code>, or load several models with <code>HubModelLoader</code>. See <a href="package-model-api.html">Design Your Package's Model API</a>.</p>
+<h3 id="load-a-file-of-your-own">Load a file of your own</h3>
+<p><code>Hub.LoadModelFromFile(path)</code> loads a model file that did not come through AI Model Hub, for example one your app downloaded:</p>
+<ul>
+<li>A <code>.sentis</code> file loads as it is, with no conversion. Its weights load as the file stores them, quantized or not.</li>
+<li>An <code>.onnx</code> file is converted with <code>tools.doji.onnx-model-loader</code> on every call, with float32 weights. No quantization or input shapes apply, and the converted model is not cached.</li>
+</ul>
+<p>To load an ONNX model often, or quantized, convert it once to a <code>.sentis</code> file. Add the model to a manifest, so AI Model Hub converts it with your conversion settings and caches the result, or call <code>OnnxModelLoader.Save(onnxPath, sentisPath, quantization)</code> yourself and load the <code>.sentis</code> file.</p>
+<h3 id="synchronous-loading">Synchronous loading</h3>
+<p><code>Hub.LoadModel(repoId, repoPath)</code> and <code>Hub.FromPretrained(repoId)</code> do not wait. They work in the Editor, for bundled models on Windows, macOS, Linux, and iOS, and for downloaded models that are already on the device. On Android and the Web, and for models that are not downloaded yet, they throw an error that points to the async method.</p>
+<h3 id="several-packages-one-model">Several packages, one model</h3>
+<p>When two packages use the same model, each sees only the files its own manifest selects. Pass the package id to load the files of one package:</p>
+<pre><code class="lang-csharp">Model model = await Hub.LoadModelAsync(&quot;com.example.depth&quot;, &quot;julienkay/sentis-MiDaS&quot;, &quot;sentis/midas_v21_small_256.sentis&quot;);
+</code></pre>
+<h3 id="errors">Errors</h3>
+<table>
+<thead>
+<tr>
+<th>Message starts with</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI Model Hub has no model '&lt;repo&gt;'</code></td>
+<td>No manifest declares the model, or it is not ready in this project. In a player, the build did not include it.</td>
+</tr>
+<tr>
+<td><code>AI Model Hub model '&lt;repo&gt;' has no file '&lt;path&gt;'</code></td>
+<td>The manifest does not select that file. The message lists the files it does select. For <code>ReadTextAsync</code> and <code>ReadFileAsync</code>, it lists the selected files that are not models.</td>
+</tr>
+<tr>
+<td><code>... is downloaded on first use. Use Hub.LoadModelAsync</code></td>
+<td>A synchronous call for a model that is not on the device yet.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

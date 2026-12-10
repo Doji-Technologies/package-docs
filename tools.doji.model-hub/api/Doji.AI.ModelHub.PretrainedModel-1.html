@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PretrainedModel&lt;T&gt; </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PretrainedModel&lt;T&gt; ">
+      
+      <meta name="description" content="A base class for a package&#39;s model class. It adds the FromPretrained factory methods, the default model, and the  property, so the class only sets up and releases its own resources.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/new/master/apiSpec/new?filename=Doji_AI_ModelHub_PretrainedModel_1.md&amp;value=---%0Auid%3A%20Doji.AI.ModelHub.PretrainedModel%601%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.ModelHub.PretrainedModel`1">
+
+
+
+  <h1 id="Doji_AI_ModelHub_PretrainedModel_1" data-uid="Doji.AI.ModelHub.PretrainedModel`1" class="text-break">
+Class PretrainedModel&lt;T&gt;  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.ModelHub.html">ModelHub</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A base class for a package's model class. It adds the <code>FromPretrained</code> factory methods, the default model,
+and the <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Backend">Backend</a> property, so the class only sets up and releases its own resources.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class PretrainedModel&lt;T&gt; : IDisposable where T : PretrainedModel&lt;T&gt;</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The class that derives from this one.</p>
+</dd>
+  </dl>
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PretrainedModel&lt;T&gt;</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_AI_ModelHub_PretrainedModel_1_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Mark the class with <a class="xref" href="Doji.AI.ModelHub.PretrainedModelAttribute.html">PretrainedModelAttribute</a>, and give it a private parameterless constructor
+for the factory methods:</p>
+<pre><code class="lang-csharp">[PretrainedModel("tools.doji.midas", "julienkay/sentis-MiDaS", "onnx/midas_v21_small_256.onnx")]
+public sealed class Midas : PretrainedModel&lt;Midas&gt;
+{
+    private Midas() { }
+    public Midas(Model model, BackendType backend = BackendType.GPUCompute) : base(model, backend) { }
+
+    protected override void Initialize() { /* create a Worker for Model on Backend */ }
+    protected override void Release() { /* dispose of it */ }
+}</code></pre>
+<p>For a package that runs several models together, use <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html">HubModelLoader</a> directly.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1__ctor_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.#ctor*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1__ctor" data-uid="Doji.AI.ModelHub.PretrainedModel`1.#ctor">
+  PretrainedModel()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>For the factory methods. Derived classes declare a private parameterless constructor that calls it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PretrainedModel()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1__ctor_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.#ctor*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1__ctor_Unity_InferenceEngine_Model_Unity_InferenceEngine_BackendType_System_String_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.#ctor(Unity.InferenceEngine.Model,Unity.InferenceEngine.BackendType,System.String)">
+  PretrainedModel(Model, BackendType, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses a model that is already loaded, and calls <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Initialize">Initialize()</a>. Initialize runs before the body
+of the derived constructor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PretrainedModel(Model model, BackendType backend, string name = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Model.html">Model</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A short name for logs and texture names. Defaults to the class name in lower case.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1__ctor_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.#ctor*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1__ctor_Unity_InferenceEngine_ModelAsset_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.#ctor(Unity.InferenceEngine.ModelAsset,Unity.InferenceEngine.BackendType)">
+  PretrainedModel(ModelAsset, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses a model asset of your own, and calls <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Initialize">Initialize()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected PretrainedModel(ModelAsset modelAsset, BackendType backend)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelAsset</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.ModelAsset.html">ModelAsset</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Backend_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Backend*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Backend" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Backend">
+  Backend
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L128"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Which <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a> runs the model. Changing it calls <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Release">Release()</a> and then
+<a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Initialize">Initialize()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackendType Backend { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_DefaultModel_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.DefaultModel*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_DefaultModel" data-uid="Doji.AI.ModelHub.PretrainedModel`1.DefaultModel">
+  DefaultModel
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The model that loads when you name none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static HubModelReference DefaultModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Loader_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Loader*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Loader" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Loader">
+  Loader
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads the models of this class's package. Its package and default model come from the
+<a class="xref" href="Doji.AI.ModelHub.PretrainedModelAttribute.html">PretrainedModelAttribute</a> on <code class="typeparamref">T</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static HubModelLoader Loader { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html">HubModelLoader</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Model_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Model*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Model" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Model">
+  Model
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The loaded model.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Model Model { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Model.html">Model</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Name_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Name*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Name" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Name">
+  Name
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A short name of the model, for logs and texture names: its file name without the extension.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_PackageId_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.PackageId*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_PackageId" data-uid="Doji.AI.ModelHub.PretrainedModel`1.PackageId">
+  PackageId
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The package id that AI Model Hub knows this package by.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string PackageId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_RepoId_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.RepoId*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_RepoId" data-uid="Doji.AI.ModelHub.PretrainedModel`1.RepoId">
+  RepoId
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The repository that a bare repository path refers to.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string RepoId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Dispose_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Dispose*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Dispose" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Dispose">
+  Dispose()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrained_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrained*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrained_Doji_AI_ModelHub_HubModelReference_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrained(Doji.AI.ModelHub.HubModelReference,Unity.InferenceEngine.BackendType)">
+  FromPretrained(HubModelReference, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L194"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model without waiting, where <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_FromPretrained_System_String_Unity_InferenceEngine_BackendType_">FromPretrained(string, BackendType)</a> can.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T FromPretrained(HubModelReference model, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrained_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrained*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrained_System_String_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrained(System.String,Unity.InferenceEngine.BackendType)">
+  FromPretrained(string, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L186"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model without waiting, like <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_FromPretrainedAsync_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_">FromPretrainedAsync(string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)</a>.
+Works in the Editor and for bundled models on Windows, macOS, Linux, and iOS. On Android and the Web, or
+when the model is downloaded at runtime, use <code>FromPretrainedAsync</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T FromPretrained(string model = null, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrainedAsync_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrainedAsync*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrainedAsync_Doji_AI_ModelHub_HubModelReference_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrainedAsync(Doji.AI.ModelHub.HubModelReference,Unity.InferenceEngine.BackendType,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">
+  FromPretrainedAsync(HubModelReference, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L172"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model chosen with the <a class="xref" href="Doji.AI.ModelHub.HubModelAttribute.html">HubModelAttribute</a> picker or from <a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_GetModelFiles_System_String_">GetModelFiles(string)</a>,
+and creates an instance. Null loads <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_DefaultModel">DefaultModel</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;T&gt; FromPretrainedAsync(HubModelReference model, BackendType backend = BackendType.GPUCompute, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrainedAsync_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrainedAsync*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_FromPretrainedAsync_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.FromPretrainedAsync(System.String,Unity.InferenceEngine.BackendType,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">
+  FromPretrainedAsync(string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L159"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model and creates an instance. Works on every platform; a model that the project downloads at
+runtime is fetched on first use.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;T&gt; FromPretrainedAsync(string model = null, BackendType backend = BackendType.GPUCompute, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Null for <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_DefaultModel">DefaultModel</a>. A path of a <code>.sentis</code> or <code>.onnx</code> file loads that file.
+Anything else is a file of the package's manifest, for example <code>onnx/model.onnx</code>; the project must
+include it in <code>Window &gt; AI Model Hub</code>.</p>
+</dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd><p>The backend to run the model with.</p>
+</dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd><p>Reports download progress when the model is downloaded at runtime.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the download.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Initialize_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Initialize*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Initialize" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Initialize">
+  Initialize()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets up what running <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Model">Model</a> on <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Backend">Backend</a> needs, for example a <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Worker.html">Worker</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void Initialize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_PretrainedModel_1_Release_" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Release*"></a>
+
+  <h3 id="Doji_AI_ModelHub_PretrainedModel_1_Release" data-uid="Doji.AI.ModelHub.PretrainedModel`1.Release">
+  Release()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/PretrainedModel.cs/#L207"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases what <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html#Doji_AI_ModelHub_PretrainedModel_1_Initialize">Initialize()</a> created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void Release()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

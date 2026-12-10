@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Defaults And Presets </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Defaults And Presets ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.package-authoring/blob/master/docs/manual/defaults-and-presets.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="defaults-and-presets">Defaults And Presets</h1>
+
+<p>The package-authoring tools separate persistent project defaults from reusable preset assets.</p>
+<h2 id="project-defaults">Project Defaults</h2>
+<p>Open <code>Project Settings &gt; Doji &gt; Package Authoring</code> to edit the project-wide defaults.</p>
+<p><img src="../images/manual/project-defaults-page.webp" alt="Project settings defaults page"></p>
+<p>These defaults are stored in <code>ProjectSettings/PackageAuthoringProjectSettings.asset</code> and are used whenever a wizard opens without applying a preset first.</p>
+<p>The page contains three blocks:</p>
+<ul>
+<li><code>Package Defaults</code></li>
+<li><code>Repo Defaults</code></li>
+<li><code>Project Defaults</code></li>
+</ul>
+<p>These sections mirror the models used by the package creation and project creation tools.</p>
+<h2 id="why-project-defaults-matter">Why Project Defaults Matter</h2>
+<p>Project defaults feed:</p>
+<ul>
+<li>the initial state of the package creation wizard</li>
+<li>the initial state of the project creation wizard</li>
+<li>the fallback values used when you reset a wizard section back to project defaults</li>
+</ul>
+<p>Changing project defaults does not retroactively update repositories or projects that were already generated.</p>
+<h2 id="preset-assets">Preset Assets</h2>
+<p>Preset assets let you capture a reusable authoring profile inside the Unity project.</p>
+<p>Create one from:</p>
+<ul>
+<li><code>Assets &gt; Create &gt; Doji &gt; Package Authoring Preset</code></li>
+</ul>
+<p><img src="../images/manual/package-authoring-preset-asset_create.webp" alt="Package authoring preset asset"></p>
+<p>A preset stores package, repository, and project values together, the exact same way you can author these in the package creation wizard or the default project settings. Use presets when you need more than one repeatable authoring configuration in the same Unity project.</p>
+<p><img src="../images/manual/package-authoring-preset-asset.webp" alt="Package authoring preset asset"></p>
+<h2 id="where-presets-can-be-applied">Where Presets Can Be Applied</h2>
+<h3 id="in-project-settings">In Project Settings</h3>
+<p>The title bar of <code>Project Settings &gt; Doji &gt; Package Authoring</code> includes a preset button. Applying a preset there copies the preset values into the project defaults and saves them.</p>
+<p><img src="../images/manual/project-settings-preset-menu.webp" alt="Project settings preset menu"></p>
+<h3 id="in-package-creation-wizard">In Package Creation Wizard</h3>
+<p>The wizard intentionally exposes two preset buttons:</p>
+<p><img src="../images/manual/package-creation-wizard-presets.webp" alt="Package wizard preset menu"></p>
+<ul>
+<li><code>Package Definition</code> preset button</li>
+<li><code>Companion Project</code> preset button</li>
+</ul>
+<p>The package-side button applies the preset's package defaults and repository defaults. The companion-project button applies the preset's project defaults only.</p>
+<p>This keeps repository/package concerns independent from project concerns.</p>
+<h3 id="in-project-creation-wizard">In Project Creation Wizard</h3>
+<p>The standalone project creation wizard has a preset button for the generated project settings section. Applying a preset there uses only the project-facing portion of the preset.</p>
+<h2 id="resetting-back-to-project-defaults">Resetting Back To Project Defaults</h2>
+<p>The preset menus do more than apply named preset assets. They also expose the project-default reset action for the relevant scope.</p>
+<p>Use that when you want to discard ad hoc changes in the current window and return to the saved defaults.</p>
+<h2 id="session-state-behavior">Session State Behavior</h2>
+<p>Wizard state is preserved across script recompiles within the current editor session.</p>
+<p>That means:</p>
+<ul>
+<li>changing scripts does not immediately wipe in-progress wizard input</li>
+<li>project defaults remain the source for fresh sessions</li>
+<li>presets are still an explicit apply action, not a hidden background override</li>
+</ul>
+<h2 id="when-to-use-defaults-vs-presets">When To Use Defaults Vs Presets</h2>
+<p>Use project defaults when:</p>
+<ul>
+<li>your team has one primary authoring setup for the current Unity project</li>
+<li>you want new wizard sessions to open with the same baseline values every time</li>
+</ul>
+<p>Use presets when:</p>
+<ul>
+<li>you regularly switch between multiple package families or naming schemes</li>
+<li>you want sharable configurations stored as assets</li>
+<li>you want to mix one preset for package metadata with different companion-project settings</li>
+</ul>
+<h2 id="how-this-differs-from-templates">How This Differs From Templates</h2>
+<p>Defaults and presets control values. Templates control the text files generated from those values.</p>
+<p>For example:</p>
+<ul>
+<li>a preset can change <code>Company Name</code>, <code>Package Name</code>, or <code>Documentation URL</code></li>
+<li>the template system decides how those values are rendered into files such as <code>README.md</code>, <code>AGENTS.md</code>, and <code>docs/index.md</code></li>
+</ul>
+<p>See <a href="templates.html">Templates</a> for the file-generation side of that workflow.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

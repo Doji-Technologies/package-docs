@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PngReader </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PngReader ">
+      
+      <meta name="description" content="Reads a PNG image, line by line">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.pngcs/new/master/apiSpec/new?filename=Doji_Pngcs_PngReader.md&amp;value=---%0Auid%3A%20Doji.Pngcs.PngReader%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.Pngcs.PngReader">
+
+
+
+  <h1 id="Doji_Pngcs_PngReader" data-uid="Doji.Pngcs.PngReader" class="text-break">
+Class PngReader  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Reads a PNG image, line by line</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PngReader</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PngReader</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_Pngcs_PngReader_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The typical reading sequence is as follows:</p>
+<ol>
+<li>At construction time, the header and IHDR chunk are read (basic image info)</li>
+</ol>
+<p>2  (Optional) you can set some global options: UnpackedMode CrcCheckDisabled</p>
+<ol start="3">
+<li>(Optional) If you call GetMetadata() or or GetChunksLisk() before reading the pixels, the chunks before IDAT are automatically loaded and available</li>
+</ol>
+<p>4a. The rows are read, one by one, with the <tt>ReadRowXXX</tt> methods: (ReadRowInt() , ReadRowByte(), etc)
+in order, from 0 to nrows-1 (you can skip or repeat rows, but not go backwards)</p>
+<p>4b. Alternatively, you can read all rows, or a subset, in a single call: see ReadRowsInt(), ReadRowsByte()
+In general this consumes more memory, but for interlaced images this is equally efficient, and more so if reading a small subset of rows.</p>
+<ol start="5">
+<li><p>Read of the last row automatically loads the trailing chunks, and ends the reader.</p>
+</li>
+<li><p>End() forcibly finishes/aborts the reading and closes the stream</p>
+</li>
+</ol>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_Pngcs_PngReader__ctor_" data-uid="Doji.Pngcs.PngReader.#ctor*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader__ctor_System_IO_Stream_" data-uid="Doji.Pngcs.PngReader.#ctor(System.IO.Stream)">
+  PngReader(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L147"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructs a PngReader from a Stream, with no filename information</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngReader(Stream inputStream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inputStream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader__ctor_" data-uid="Doji.Pngcs.PngReader.#ctor*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader__ctor_System_IO_Stream_System_String_" data-uid="Doji.Pngcs.PngReader.#ctor(System.IO.Stream,System.String)">
+  PngReader(Stream, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L159"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructs a PNGReader objet from a opened Stream</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngReader(Stream inputStream, string filename)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inputStream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>filename</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Optional, can be the filename or a description.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader__ctor_System_IO_Stream_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The constructor reads the signature and first chunk (IDHR)<a class="xref" href="Doji.Pngcs.FileHelper.html#Doji_Pngcs_FileHelper_CreatePngReader_System_String_">CreatePngReader(string)</a></p>
+</div>
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_crctest" data-uid="Doji.Pngcs.PngReader.crctest">
+  crctest
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L141"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Adler32 crctest</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Zlib.Adler32.html">Adler32</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_filename" data-uid="Doji.Pngcs.PngReader.filename">
+  filename
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>filename, or description - merely informative, can be empty</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected readonly string filename</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_imgLine" data-uid="Doji.Pngcs.PngReader.imgLine">
+  imgLine
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>buffer: last read line</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected ImageLine imgLine</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_interlaced" data-uid="Doji.Pngcs.PngReader.interlaced">
+  interlaced
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly bool interlaced</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_rowNum" data-uid="Doji.Pngcs.PngReader.rowNum">
+  rowNum
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L133"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>last read row number</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int rowNum</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_rowb" data-uid="Doji.Pngcs.PngReader.rowb">
+  rowb
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>raw current row, as array of bytes,counting from 1 (index 0 is reserved for filter type)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected byte[] rowb</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_rowbfilter" data-uid="Doji.Pngcs.PngReader.rowbfilter">
+  rowbfilter
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>raw current row, after unfiltered</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected byte[] rowbfilter</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_Pngcs_PngReader_rowbprev" data-uid="Doji.Pngcs.PngReader.rowbprev">
+  rowbprev
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>previuos raw row</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected byte[] rowbprev</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_Pngcs_PngReader_ChunkLoadBehaviour_" data-uid="Doji.Pngcs.PngReader.ChunkLoadBehaviour*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ChunkLoadBehaviour" data-uid="Doji.Pngcs.PngReader.ChunkLoadBehaviour">
+  ChunkLoadBehaviour
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Strategy for chunk loading. Default: LOAD_CHUNK_ALWAYS</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ChunkLoadBehaviour ChunkLoadBehaviour { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Chunks.ChunkLoadBehaviour.html">ChunkLoadBehaviour</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_CurrentChunkGroup_" data-uid="Doji.Pngcs.PngReader.CurrentChunkGroup*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_CurrentChunkGroup" data-uid="Doji.Pngcs.PngReader.CurrentChunkGroup">
+  CurrentChunkGroup
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>number of chunk group (0-6) last read, or currently reading</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CurrentChunkGroup { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_CurrentChunkGroup_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>see ChunksList.CHUNK_GROUP_NNN</p>
+</div>
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ImgInfo_" data-uid="Doji.Pngcs.PngReader.ImgInfo*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ImgInfo" data-uid="Doji.Pngcs.PngReader.ImgInfo">
+  ImgInfo
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Basic image info, inmutable</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageInfo ImgInfo { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_MaxBytesMetadata_" data-uid="Doji.Pngcs.PngReader.MaxBytesMetadata*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_MaxBytesMetadata" data-uid="Doji.Pngcs.PngReader.MaxBytesMetadata">
+  MaxBytesMetadata
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum amount of bytes from ancillary chunks to load in memory</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long MaxBytesMetadata { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_MaxBytesMetadata_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Default: 5MB. 0: unlimited. If exceeded, chunks will be skipped</p>
+</div>
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_MaxTotalBytesRead_" data-uid="Doji.Pngcs.PngReader.MaxTotalBytesRead*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_MaxTotalBytesRead" data-uid="Doji.Pngcs.PngReader.MaxTotalBytesRead">
+  MaxTotalBytesRead
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum total bytes to read from stream</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long MaxTotalBytesRead { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_MaxTotalBytesRead_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Default: 200MB. 0: Unlimited. If exceeded, an exception will be thrown</p>
+</div>
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ShouldCloseStream_" data-uid="Doji.Pngcs.PngReader.ShouldCloseStream*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ShouldCloseStream" data-uid="Doji.Pngcs.PngReader.ShouldCloseStream">
+  ShouldCloseStream
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Should close the underlying Input Stream when ends?</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShouldCloseStream { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_SkipChunkIds_" data-uid="Doji.Pngcs.PngReader.SkipChunkIds*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_SkipChunkIds" data-uid="Doji.Pngcs.PngReader.SkipChunkIds">
+  SkipChunkIds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ancillary chunks to skip</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string[] SkipChunkIds { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_SkipChunkIds_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Default: { &quot;fdAT&quot; }. chunks with these ids will be skipped (nor even CRC checked)</p>
+</div>
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_SkipChunkMaxSize_" data-uid="Doji.Pngcs.PngReader.SkipChunkMaxSize*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_SkipChunkMaxSize" data-uid="Doji.Pngcs.PngReader.SkipChunkMaxSize">
+  SkipChunkMaxSize
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum ancillary chunk size</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SkipChunkMaxSize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_SkipChunkMaxSize_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Default: 2MB, 0: unlimited. Chunks exceeding this size will be skipped (nor even CRC checked)</p>
+</div>
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_Pngcs_PngReader_End_" data-uid="Doji.Pngcs.PngReader.End*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_End" data-uid="Doji.Pngcs.PngReader.End">
+  End()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L733"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Normally this does nothing, but it can be used to force a premature closing</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void End()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_GetChunksList_" data-uid="Doji.Pngcs.PngReader.GetChunksList*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_GetChunksList" data-uid="Doji.Pngcs.PngReader.GetChunksList">
+  GetChunksList()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L465"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the ancillary chunks available</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ChunksList GetChunksList()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Chunks.ChunksList.html">ChunksList</a></dt>
+    <dd><p>ChunksList</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_GetChunksList_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>If the rows have not yet still been read, this includes
+only the chunks placed before the pixels (IDAT)</p>
+</div>
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_GetMetadata_" data-uid="Doji.Pngcs.PngReader.GetMetadata*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_GetMetadata" data-uid="Doji.Pngcs.PngReader.GetMetadata">
+  GetMetadata()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L478"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the ancillary chunks available</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngMetadata GetMetadata()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Chunks.PngMetadata.html">PngMetadata</a></dt>
+    <dd><p>PngMetadata</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_Pngcs_PngReader_GetMetadata_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>see GetChunksList</p>
+</div>
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_GetRow_" data-uid="Doji.Pngcs.PngReader.GetRow*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_GetRow_System_Int32_" data-uid="Doji.Pngcs.PngReader.GetRow(System.Int32)">
+  GetRow(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L562"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;GetRow is deprecated,  use ReadRow/ReadRowInt/ReadRowByte instead.&quot;)]
+public ImageLine GetRow(int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_IsInterlaced_" data-uid="Doji.Pngcs.PngReader.IsInterlaced*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_IsInterlaced" data-uid="Doji.Pngcs.PngReader.IsInterlaced">
+  IsInterlaced()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L738"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsInterlaced()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_IsUnpackedMode_" data-uid="Doji.Pngcs.PngReader.IsUnpackedMode*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_IsUnpackedMode" data-uid="Doji.Pngcs.PngReader.IsUnpackedMode">
+  IsUnpackedMode()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L749"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p><a class="xref" href="Doji.Pngcs.PngReader.html#Doji_Pngcs_PngReader_SetUnpackedMode_System_Boolean_">SetUnpackedMode(bool)</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsUnpackedMode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRow_" data-uid="Doji.Pngcs.PngReader.ReadRow*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRow_System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRow(System.Int32)">
+  ReadRow(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L489"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>reads the row using ImageLine as buffer</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine ReadRow(int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>row number - just as a check</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></dt>
+    <dd><p>the ImageLine that also is available inside this object</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRow_" data-uid="Doji.Pngcs.PngReader.ReadRow*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRow_System_Int32___System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRow(System.Int32[],System.Int32)">
+  ReadRow(int[], int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L515"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[] ReadRow(int[] buffer, int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowByte_" data-uid="Doji.Pngcs.PngReader.ReadRowByte*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowByte_System_Byte___System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRowByte(System.Byte[],System.Int32)">
+  ReadRowByte(byte[], int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L538"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] ReadRowByte(byte[] buffer, int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowByte_" data-uid="Doji.Pngcs.PngReader.ReadRowByte*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowByte_System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRowByte(System.Int32)">
+  ReadRowByte(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L504"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine ReadRowByte(int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowInt_" data-uid="Doji.Pngcs.PngReader.ReadRowInt*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowInt_System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRowInt(System.Int32)">
+  ReadRowInt(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L493"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine ReadRowInt(int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowInt_" data-uid="Doji.Pngcs.PngReader.ReadRowInt*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowInt_System_Int32___System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRowInt(System.Int32[],System.Int32)">
+  ReadRowInt(int[], int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L519"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[] ReadRowInt(int[] buffer, int nrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+    <dt><code>nrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowsByte_" data-uid="Doji.Pngcs.PngReader.ReadRowsByte*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowsByte" data-uid="Doji.Pngcs.PngReader.ReadRowsByte">
+  ReadRowsByte()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L659"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLines ReadRowsByte()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLines.html">ImageLines</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowsByte_" data-uid="Doji.Pngcs.PngReader.ReadRowsByte*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowsByte_System_Int32_System_Int32_System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRowsByte(System.Int32,System.Int32,System.Int32)">
+  ReadRowsByte(int, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L627"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLines ReadRowsByte(int rowOffset, int nRows, int rowStep)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rowOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>nRows</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>rowStep</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLines.html">ImageLines</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowsInt_" data-uid="Doji.Pngcs.PngReader.ReadRowsInt*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowsInt" data-uid="Doji.Pngcs.PngReader.ReadRowsInt">
+  ReadRowsInt()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L623"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLines ReadRowsInt()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLines.html">ImageLines</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadRowsInt_" data-uid="Doji.Pngcs.PngReader.ReadRowsInt*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadRowsInt_System_Int32_System_Int32_System_Int32_" data-uid="Doji.Pngcs.PngReader.ReadRowsInt(System.Int32,System.Int32,System.Int32)">
+  ReadRowsInt(int, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L591"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLines ReadRowsInt(int rowOffset, int nRows, int rowStep)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rowOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>nRows</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>rowStep</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLines.html">ImageLines</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ReadSkippingAllRows_" data-uid="Doji.Pngcs.PngReader.ReadSkippingAllRows*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ReadSkippingAllRows" data-uid="Doji.Pngcs.PngReader.ReadSkippingAllRows">
+  ReadSkippingAllRows()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L703"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadSkippingAllRows()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_SetCrcCheckDisabled_" data-uid="Doji.Pngcs.PngReader.SetCrcCheckDisabled*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_SetCrcCheckDisabled" data-uid="Doji.Pngcs.PngReader.SetCrcCheckDisabled">
+  SetCrcCheckDisabled()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L753"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetCrcCheckDisabled()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_SetUnpackedMode_" data-uid="Doji.Pngcs.PngReader.SetUnpackedMode*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_SetUnpackedMode_System_Boolean_" data-uid="Doji.Pngcs.PngReader.SetUnpackedMode(System.Boolean)">
+  SetUnpackedMode(bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L742"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetUnpackedMode(bool unPackedMode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>unPackedMode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_PngReader_ToString_" data-uid="Doji.Pngcs.PngReader.ToString*"></a>
+
+  <h3 id="Doji_Pngcs_PngReader_ToString" data-uid="Doji.Pngcs.PngReader.ToString">
+  ToString()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/PngReader.cs/#L726"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a string that represents the current object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A string that represents the current object.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

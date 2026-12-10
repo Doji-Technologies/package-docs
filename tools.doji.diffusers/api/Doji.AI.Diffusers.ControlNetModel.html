@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ControlNetModel </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ControlNetModel ">
+      
+      <meta name="description" content="diffusers&#39; ControlNetModel: guides the UNet with a conditioning image, for example edges or a depth map. It runs on its weights in diffusers&#39; own format (diffusion_pytorch_model.safetensors), for example diffusers/controlnet-canny-sdxl-1.0. Pass it to .">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/new/master/apiSpec/new?filename=Doji_AI_Diffusers_ControlNetModel.md&amp;value=---%0Auid%3A%20Doji.AI.Diffusers.ControlNetModel%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Diffusers.ControlNetModel">
+
+
+
+  <h1 id="Doji_AI_Diffusers_ControlNetModel" data-uid="Doji.AI.Diffusers.ControlNetModel" class="text-break">
+Class ControlNetModel  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/ControlNetModel.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>diffusers' <code>ControlNetModel</code>: guides the UNet with a conditioning image, for example edges or a depth map.
+It runs on its weights in diffusers' own format (<code>diffusion_pytorch_model.safetensors</code>), for example
+<code>diffusers/controlnet-canny-sdxl-1.0</code>. Pass it to <a class="xref" href="Doji.AI.Diffusers.StableDiffusionXLControlNetPipeline.html">StableDiffusionXLControlNetPipeline</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ControlNetModel : ModelRunner, IDisposable, IModel&lt;ControlNetConfig&gt;, IConfigurable&lt;ControlNetConfig&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.ModelRunner.html">ModelRunner</a></div>
+      <div><span class="xref">ControlNetModel</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.IModel-1.html">IModel</a>&lt;<a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a>&gt;</div>
+      <div><a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html">IConfigurable</a>&lt;<a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Inputs">ModelRunner.Inputs</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Outputs">ModelRunner.Outputs</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Worker">ModelRunner.Worker</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_SetModelFile_Doji_AI_ModelFile_">ModelRunner.SetModelFile(ModelFile)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_HasModel">ModelRunner.HasModel</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_RunAsync_System_Boolean_">ModelRunner.RunAsync(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_SetInput_System_String_Unity_InferenceEngine_Tensor_">ModelRunner.SetInput(string, Tensor)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_SetInput_System_Int32_Unity_InferenceEngine_Tensor_">ModelRunner.SetInput(int, Tensor)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.ModelRunner.html#Doji_AI_Diffusers_ModelRunner_Dispose">ModelRunner.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_ControlNetModel__ctor_" data-uid="Doji.AI.Diffusers.ControlNetModel.#ctor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_ControlNetModel__ctor_Doji_AI_ModelFile_Doji_AI_Diffusers_ControlNetConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.ControlNetModel.#ctor(Doji.AI.ModelFile,Doji.AI.Diffusers.ControlNetConfig,Unity.InferenceEngine.BackendType)">
+  ControlNetModel(ModelFile, ControlNetConfig, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/ControlNetModel.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A model whose weights stay in <code class="paramref">file</code> until its worker needs them. It disposes the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ControlNetModel(ModelFile file, ControlNetConfig config, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>file</code> <span class="xref">ModelFile</span></dt>
+    <dd></dd>
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_ControlNetModel_Config_" data-uid="Doji.AI.Diffusers.ControlNetModel.Config*"></a>
+
+  <h3 id="Doji_AI_Diffusers_ControlNetModel_Config" data-uid="Doji.AI.Diffusers.ControlNetModel.Config">
+  Config
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/ControlNetModel.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ControlNetConfig Config { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_ControlNetModel_ExecuteAsync_" data-uid="Doji.AI.Diffusers.ControlNetModel.ExecuteAsync*"></a>
+
+  <h3 id="Doji_AI_Diffusers_ControlNetModel_ExecuteAsync_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_Unity_InferenceEngine_Tensor_System_Boolean_" data-uid="Doji.AI.Diffusers.ControlNetModel.ExecuteAsync(Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor,Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor,Unity.InferenceEngine.Tensor,System.Boolean)">
+  ExecuteAsync(Tensor&lt;float&gt;, Tensor, Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor, Tensor, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/ControlNetModel.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Runs the ControlNet. The residuals belong to the model: its next run overwrites them. They are not yet
+scaled by the conditioning scale.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;(Tensor&lt;float&gt;[] Down, Tensor&lt;float&gt; Mid)&gt; ExecuteAsync(Tensor&lt;float&gt; sample, Tensor timestep, Tensor&lt;float&gt; encoderHiddenStates, Tensor&lt;float&gt; controlnetCond, Tensor textEmbeds = null, Tensor timeIds = null, bool sync = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sample</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>timestep</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor.html">Tensor</a></dt>
+    <dd></dd>
+    <dt><code>encoderHiddenStates</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>controlnetCond</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>textEmbeds</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor.html">Tensor</a></dt>
+    <dd></dd>
+    <dt><code>timeIds</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor.html">Tensor</a></dt>
+    <dd></dd>
+    <dt><code>sync</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;(<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;[] <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-[],unity.inferenceengine.tensor-system.single--.down">Down</a>, <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-[],unity.inferenceengine.tensor-system.single--.mid">Mid</a>)&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_ControlNetModel_FromPretrained_" data-uid="Doji.AI.Diffusers.ControlNetModel.FromPretrained*"></a>
+
+  <h3 id="Doji_AI_Diffusers_ControlNetModel_FromPretrained_System_String_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.ControlNetModel.FromPretrained(System.String,Unity.InferenceEngine.BackendType)">
+  FromPretrained(string, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/ControlNetModel.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a ControlNet in diffusers' own format: <code>config.json</code> and <code>diffusion_pytorch_model.safetensors</code>
+(the <code>fp16</code> variant when the repository has it) in the root of the repository. Without waiting: works in
+the Editor and for bundled or already downloaded models on Windows, macOS, Linux, and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ControlNetModel FromPretrained(string modelId, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A Hugging Face repository id, for example <code>diffusers/controlnet-canny-sdxl-1.0</code>,
+or the path of a folder on this device.</p>
+</dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.ControlNetModel.html">ControlNetModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_ControlNetModel_FromPretrainedAsync_" data-uid="Doji.AI.Diffusers.ControlNetModel.FromPretrainedAsync*"></a>
+
+  <h3 id="Doji_AI_Diffusers_ControlNetModel_FromPretrainedAsync_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.Diffusers.ControlNetModel.FromPretrainedAsync(System.String,Unity.InferenceEngine.BackendType,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">
+  FromPretrainedAsync(string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/ControlNetModel.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a ControlNet in diffusers' own format: <code>config.json</code> and <code>diffusion_pytorch_model.safetensors</code>
+(the <code>fp16</code> variant when the repository has it) in the root of the repository. Without waiting: works in
+the Editor and for bundled or already downloaded models on Windows, macOS, Linux, and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;ControlNetModel&gt; FromPretrainedAsync(string modelId, BackendType backend = BackendType.GPUCompute, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A Hugging Face repository id, for example <code>diffusers/controlnet-canny-sdxl-1.0</code>,
+or the path of a folder on this device.</p>
+</dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.Diffusers.ControlNetModel.html">ControlNetModel</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_AI_Diffusers_ControlNetModel_FromPretrainedAsync_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Works on every platform except the Web.</p>
+</div>
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

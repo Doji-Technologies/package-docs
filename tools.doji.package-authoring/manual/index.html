@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manual </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manual ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.package-authoring/blob/master/docs/manual/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manual">Manual</h1>
+
+<p><img src="../images/manual/documentation-home-hero.webp" alt="Manual overview"></p>
+<p><code>tools.doji.package-authoring</code> provides Unity editor tooling for scaffolding reusable UPM packages, companion Unity projects, and the repository files that support them.</p>
+<h2 id="manual-contents">Manual Contents</h2>
+<ul>
+<li>understand the main repository-generation workflow</li>
+<li>look up what a specific wizard setting changes</li>
+<li>configure project defaults or reusable presets</li>
+<li>customize generated readmes, licenses, AGENTS files, or DocFX files</li>
+<li>understand what the generated companion or standalone Unity projects contain</li>
+</ul>
+<h2 id="how-the-package-is-organized">How The Package Is Organized</h2>
+<p>The package is centered around two editor windows under <code>Window &gt; Package Authoring</code>:</p>
+<ul>
+<li><code>Window &gt; Package Authoring &gt; Create Package...</code> creates a repository that contains a UPM package, optional supporting folders, and a companion Unity project</li>
+<li><code>Window &gt; Package Authoring &gt; Create Project...</code> creates a standalone Unity project from the shared project defaults</li>
+</ul>
+<p>The package also adds project-scoped defaults and template editors under <code>Project Settings &gt; Doji &gt; Package Authoring</code>.</p>
+<h2 id="read-by-goal">Read By Goal</h2>
+<ul>
+<li><a href="package-creation-wizard.html">Package Creation Wizard</a>: generation flow and repository shape</li>
+<li><a href="package-creation-wizard-settings.html">Package Creation Wizard Settings</a>: field-by-field reference for the main wizard</li>
+<li><a href="defaults-and-presets.html">Defaults And Presets</a>: project defaults, preset assets, and how they relate</li>
+<li><a href="templates.html">Templates</a>: generated file customization</li>
+<li><a href="projects.html">Companion And Standalone Projects</a>: generated Unity project structure and flow differences</li>
+<li><a href="scripting-api.html">Scripting API</a>: automate package or project generation from editor scripts</li>
+</ul>
+<h2 id="three-concepts-to-keep-in-mind">Three Concepts To Keep In Mind</h2>
+<h3 id="defaults">Defaults</h3>
+<p>The settings page at <code>Project Settings &gt; Doji &gt; Package Authoring</code> stores the baseline values used when a new wizard window opens. These defaults are saved per Unity project.</p>
+<h3 id="presets">Presets</h3>
+<p>Preset assets capture reusable authoring configurations. In the package creation wizard, the package/repository side and the companion-project side each have their own preset button so you can apply only the relevant portion of a preset.</p>
+<h3 id="templates">Templates</h3>
+<p>Generated text files such as <code>README.md</code>, <code>AGENTS.md</code>, <code>LICENSE</code>, and the DocFX scaffold are backed by project-scoped templates. Field values decide the data. Templates decide how that data is rendered into files.</p>
+<h2 id="api-reference">API Reference</h2>
+<p>The <a href="../api/index.html">Scripting API</a> documents the editor-facing types exposed by the package.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Scheduler </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Scheduler ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/new/master/apiSpec/new?filename=Doji_AI_Diffusers_Scheduler.md&amp;value=---%0Auid%3A%20Doji.AI.Diffusers.Scheduler%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Diffusers.Scheduler">
+
+
+
+  <h1 id="Doji_AI_Diffusers_Scheduler" data-uid="Doji.AI.Diffusers.Scheduler" class="text-break">
+Class Scheduler  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class Scheduler : IConfigurable&lt;SchedulerConfig&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Scheduler</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Doji.AI.Diffusers.IConfigurable-1.html">IConfigurable</a>&lt;<a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a>&gt;</div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Doji.AI.Diffusers.DDIMScheduler.html">DDIMScheduler</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.EulerScheduler.html">EulerScheduler</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.FlowMatchEulerDiscreteScheduler.html">FlowMatchEulerDiscreteScheduler</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.LCMScheduler.html">LCMScheduler</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.PNDMScheduler.html">PNDMScheduler</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_Scheduler__ctor_" data-uid="Doji.AI.Diffusers.Scheduler.#ctor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler__ctor_Doji_AI_Diffusers_SchedulerConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.Scheduler.#ctor(Doji.AI.Diffusers.SchedulerConfig,Unity.InferenceEngine.BackendType)">
+  Scheduler(SchedulerConfig, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Scheduler(SchedulerConfig config, BackendType backend)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_AlphasCumprod_" data-uid="Doji.AI.Diffusers.Scheduler.AlphasCumprod*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_AlphasCumprod" data-uid="Doji.AI.Diffusers.Scheduler.AlphasCumprod">
+  AlphasCumprod
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Tensor&lt;float&gt; AlphasCumprod { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_AlphasCumprodF_" data-uid="Doji.AI.Diffusers.Scheduler.AlphasCumprodF*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_AlphasCumprodF" data-uid="Doji.AI.Diffusers.Scheduler.AlphasCumprodF">
+  AlphasCumprodF
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float[] AlphasCumprodF { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_BetaEnd_" data-uid="Doji.AI.Diffusers.Scheduler.BetaEnd*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_BetaEnd" data-uid="Doji.AI.Diffusers.Scheduler.BetaEnd">
+  BetaEnd
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float BetaEnd { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_BetaSchedule_" data-uid="Doji.AI.Diffusers.Scheduler.BetaSchedule*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_BetaSchedule" data-uid="Doji.AI.Diffusers.Scheduler.BetaSchedule">
+  BetaSchedule
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Schedule BetaSchedule { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Schedule.html">Schedule</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_BetaStart_" data-uid="Doji.AI.Diffusers.Scheduler.BetaStart*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_BetaStart" data-uid="Doji.AI.Diffusers.Scheduler.BetaStart">
+  BetaStart
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float BetaStart { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_ClipSample_" data-uid="Doji.AI.Diffusers.Scheduler.ClipSample*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_ClipSample" data-uid="Doji.AI.Diffusers.Scheduler.ClipSample">
+  ClipSample
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool ClipSample { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_ClipSampleRange_" data-uid="Doji.AI.Diffusers.Scheduler.ClipSampleRange*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_ClipSampleRange" data-uid="Doji.AI.Diffusers.Scheduler.ClipSampleRange">
+  ClipSampleRange
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float ClipSampleRange { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Config_" data-uid="Doji.AI.Diffusers.Scheduler.Config*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Config" data-uid="Doji.AI.Diffusers.Scheduler.Config">
+  Config
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L10"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SchedulerConfig Config { get; protected set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_DynamicThresholdingRatio_" data-uid="Doji.AI.Diffusers.Scheduler.DynamicThresholdingRatio*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_DynamicThresholdingRatio" data-uid="Doji.AI.Diffusers.Scheduler.DynamicThresholdingRatio">
+  DynamicThresholdingRatio
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float DynamicThresholdingRatio { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_InitNoiseSigma_" data-uid="Doji.AI.Diffusers.Scheduler.InitNoiseSigma*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_InitNoiseSigma" data-uid="Doji.AI.Diffusers.Scheduler.InitNoiseSigma">
+  InitNoiseSigma
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>standard deviation of the initial noise distribution</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual float InitNoiseSigma { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_InterpolationType_" data-uid="Doji.AI.Diffusers.Scheduler.InterpolationType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_InterpolationType" data-uid="Doji.AI.Diffusers.Scheduler.InterpolationType">
+  InterpolationType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Interpolation InterpolationType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Interpolation.html">Interpolation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_NumInferenceSteps_" data-uid="Doji.AI.Diffusers.Scheduler.NumInferenceSteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_NumInferenceSteps" data-uid="Doji.AI.Diffusers.Scheduler.NumInferenceSteps">
+  NumInferenceSteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int NumInferenceSteps { get; protected set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_NumTrainTimesteps_" data-uid="Doji.AI.Diffusers.Scheduler.NumTrainTimesteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_NumTrainTimesteps" data-uid="Doji.AI.Diffusers.Scheduler.NumTrainTimesteps">
+  NumTrainTimesteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int NumTrainTimesteps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Ops_" data-uid="Doji.AI.Diffusers.Scheduler.Ops*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Ops" data-uid="Doji.AI.Diffusers.Scheduler.Ops">
+  Ops
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Ops Ops { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Ops</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Order_" data-uid="Doji.AI.Diffusers.Scheduler.Order*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Order" data-uid="Doji.AI.Diffusers.Scheduler.Order">
+  Order
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual int Order { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_OriginalInferenceSteps_" data-uid="Doji.AI.Diffusers.Scheduler.OriginalInferenceSteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_OriginalInferenceSteps" data-uid="Doji.AI.Diffusers.Scheduler.OriginalInferenceSteps">
+  OriginalInferenceSteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int OriginalInferenceSteps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_PredictionType_" data-uid="Doji.AI.Diffusers.Scheduler.PredictionType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_PredictionType" data-uid="Doji.AI.Diffusers.Scheduler.PredictionType">
+  PredictionType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Prediction PredictionType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Prediction.html">Prediction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_RescaleBetasZeroSnr_" data-uid="Doji.AI.Diffusers.Scheduler.RescaleBetasZeroSnr*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_RescaleBetasZeroSnr" data-uid="Doji.AI.Diffusers.Scheduler.RescaleBetasZeroSnr">
+  RescaleBetasZeroSnr
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool RescaleBetasZeroSnr { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SampleMaxValue_" data-uid="Doji.AI.Diffusers.Scheduler.SampleMaxValue*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SampleMaxValue" data-uid="Doji.AI.Diffusers.Scheduler.SampleMaxValue">
+  SampleMaxValue
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float SampleMaxValue { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SetAlphaToOne_" data-uid="Doji.AI.Diffusers.Scheduler.SetAlphaToOne*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SetAlphaToOne" data-uid="Doji.AI.Diffusers.Scheduler.SetAlphaToOne">
+  SetAlphaToOne
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool SetAlphaToOne { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SigmaMax_" data-uid="Doji.AI.Diffusers.Scheduler.SigmaMax*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SigmaMax" data-uid="Doji.AI.Diffusers.Scheduler.SigmaMax">
+  SigmaMax
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float? SigmaMax { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SigmaMin_" data-uid="Doji.AI.Diffusers.Scheduler.SigmaMin*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SigmaMin" data-uid="Doji.AI.Diffusers.Scheduler.SigmaMin">
+  SigmaMin
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float? SigmaMin { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SkipPrkSteps_" data-uid="Doji.AI.Diffusers.Scheduler.SkipPrkSteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SkipPrkSteps" data-uid="Doji.AI.Diffusers.Scheduler.SkipPrkSteps">
+  SkipPrkSteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool SkipPrkSteps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_StepsOffset_" data-uid="Doji.AI.Diffusers.Scheduler.StepsOffset*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_StepsOffset" data-uid="Doji.AI.Diffusers.Scheduler.StepsOffset">
+  StepsOffset
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int StepsOffset { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Thresholding_" data-uid="Doji.AI.Diffusers.Scheduler.Thresholding*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Thresholding" data-uid="Doji.AI.Diffusers.Scheduler.Thresholding">
+  Thresholding
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool Thresholding { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_TimestepScaling_" data-uid="Doji.AI.Diffusers.Scheduler.TimestepScaling*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_TimestepScaling" data-uid="Doji.AI.Diffusers.Scheduler.TimestepScaling">
+  TimestepScaling
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float TimestepScaling { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_TimestepSpacing_" data-uid="Doji.AI.Diffusers.Scheduler.TimestepSpacing*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_TimestepSpacing" data-uid="Doji.AI.Diffusers.Scheduler.TimestepSpacing">
+  TimestepSpacing
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Spacing TimestepSpacing { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Spacing.html">Spacing</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_TimestepType_" data-uid="Doji.AI.Diffusers.Scheduler.TimestepType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_TimestepType" data-uid="Doji.AI.Diffusers.Scheduler.TimestepType">
+  TimestepType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Timestep TimestepType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Timestep.html">Timestep</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Timesteps_" data-uid="Doji.AI.Diffusers.Scheduler.Timesteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Timesteps" data-uid="Doji.AI.Diffusers.Scheduler.Timesteps">
+  Timesteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The timesteps of the schedule that <a class="xref" href="Doji.AI.Diffusers.Scheduler.html#Doji_AI_Diffusers_Scheduler_SetTimesteps_System_Int32_">SetTimesteps(int)</a> made, in the order the pipeline runs them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float[] Timesteps { get; protected set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_TrainedBetas_" data-uid="Doji.AI.Diffusers.Scheduler.TrainedBetas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_TrainedBetas" data-uid="Doji.AI.Diffusers.Scheduler.TrainedBetas">
+  TrainedBetas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float[] TrainedBetas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_UseKarrasSigmas_" data-uid="Doji.AI.Diffusers.Scheduler.UseKarrasSigmas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_UseKarrasSigmas" data-uid="Doji.AI.Diffusers.Scheduler.UseKarrasSigmas">
+  UseKarrasSigmas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool UseKarrasSigmas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_eta_" data-uid="Doji.AI.Diffusers.Scheduler.eta*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_eta" data-uid="Doji.AI.Diffusers.Scheduler.eta">
+  eta
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float eta { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_generator_" data-uid="Doji.AI.Diffusers.Scheduler.generator*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_generator" data-uid="Doji.AI.Diffusers.Scheduler.generator">
+  generator
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Random generator { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.random">Random</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_modelOutput_" data-uid="Doji.AI.Diffusers.Scheduler.modelOutput*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_modelOutput" data-uid="Doji.AI.Diffusers.Scheduler.modelOutput">
+  modelOutput
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Tensor&lt;float&gt; modelOutput { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_s_churn_" data-uid="Doji.AI.Diffusers.Scheduler.s_churn*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_s_churn" data-uid="Doji.AI.Diffusers.Scheduler.s_churn">
+  s_churn
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float s_churn { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_s_noise_" data-uid="Doji.AI.Diffusers.Scheduler.s_noise*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_s_noise" data-uid="Doji.AI.Diffusers.Scheduler.s_noise">
+  s_noise
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float s_noise { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_s_tmax_" data-uid="Doji.AI.Diffusers.Scheduler.s_tmax*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_s_tmax" data-uid="Doji.AI.Diffusers.Scheduler.s_tmax">
+  s_tmax
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float s_tmax { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_s_tmin_" data-uid="Doji.AI.Diffusers.Scheduler.s_tmin*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_s_tmin" data-uid="Doji.AI.Diffusers.Scheduler.s_tmin">
+  s_tmin
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float s_tmin { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_sample_" data-uid="Doji.AI.Diffusers.Scheduler.sample*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_sample" data-uid="Doji.AI.Diffusers.Scheduler.sample">
+  sample
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Tensor&lt;float&gt; sample { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_timestep_" data-uid="Doji.AI.Diffusers.Scheduler.timestep*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_timestep" data-uid="Doji.AI.Diffusers.Scheduler.timestep">
+  timestep
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float timestep { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_useClippedModelOutput_" data-uid="Doji.AI.Diffusers.Scheduler.useClippedModelOutput*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_useClippedModelOutput" data-uid="Doji.AI.Diffusers.Scheduler.useClippedModelOutput">
+  useClippedModelOutput
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool useClippedModelOutput { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_varianceNoise_" data-uid="Doji.AI.Diffusers.Scheduler.varianceNoise*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_varianceNoise" data-uid="Doji.AI.Diffusers.Scheduler.varianceNoise">
+  varianceNoise
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Tensor&lt;float&gt; varianceNoise { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_AddNoise_" data-uid="Doji.AI.Diffusers.Scheduler.AddNoise*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_AddNoise_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__" data-uid="Doji.AI.Diffusers.Scheduler.AddNoise(Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single})">
+  AddNoise(Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L150"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual Tensor&lt;float&gt; AddNoise(Tensor&lt;float&gt; originalSamples, Tensor&lt;float&gt; noise, Tensor&lt;float&gt; timesteps)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>originalSamples</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>noise</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>timesteps</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Copy_" data-uid="Doji.AI.Diffusers.Scheduler.Copy*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Copy" data-uid="Doji.AI.Diffusers.Scheduler.Copy">
+  Copy()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Scheduler Copy()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Dispose_" data-uid="Doji.AI.Diffusers.Scheduler.Dispose*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Dispose" data-uid="Doji.AI.Diffusers.Scheduler.Dispose">
+  Dispose()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L299"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_FromConfig_" data-uid="Doji.AI.Diffusers.Scheduler.FromConfig*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_FromConfig__1_Doji_AI_Diffusers_SchedulerConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.Scheduler.FromConfig``1(Doji.AI.Diffusers.SchedulerConfig,Unity.InferenceEngine.BackendType)">
+  FromConfig&lt;T&gt;(SchedulerConfig, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L314"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a scheduler of type <code class="typeparamref">T</code> with the given <code class="paramref">config</code>.
+This can be used to get a scheduler with the configuration of another one
+(in a way casting a certain type of scheduler to another one).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected static T FromConfig&lt;T&gt;(SchedulerConfig config, BackendType backend) where T : Scheduler</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Diffusers.SchedulerConfig.html">SchedulerConfig</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_GetBetas_" data-uid="Doji.AI.Diffusers.Scheduler.GetBetas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_GetBetas" data-uid="Doji.AI.Diffusers.Scheduler.GetBetas">
+  GetBetas()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L169"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float[] GetBetas()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_GetTimeStepsLeading_" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsLeading*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_GetTimeStepsLeading" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsLeading">
+  GetTimeStepsLeading()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L255"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>timesteps = np.arange(0, num_inference_steps) * step_ratio).round()
+timesteps += steps_offset</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int[] GetTimeStepsLeading()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_GetTimeStepsLinspace_" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsLinspace*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_GetTimeStepsLinspace" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsLinspace">
+  GetTimeStepsLinspace()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L222"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>timesteps = np.linspace(0, num_train_timesteps - 1, num_inference_steps).round()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int[] GetTimeStepsLinspace()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_GetTimeStepsLinspaceF_" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsLinspaceF*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_GetTimeStepsLinspaceF" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsLinspaceF">
+  GetTimeStepsLinspaceF()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L240"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>timesteps = np.linspace(0, num_train_timesteps - 1, num_inference_steps)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float[] GetTimeStepsLinspaceF()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_GetTimeStepsTrailing_" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsTrailing*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_GetTimeStepsTrailing" data-uid="Doji.AI.Diffusers.Scheduler.GetTimeStepsTrailing">
+  GetTimeStepsTrailing()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L275"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>timesteps = np.round(np.arange(num_train_timesteps, 0, -step_ratio))[::-1]
+timesteps -= 1</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected int[] GetTimeStepsTrailing()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_ScaleModelInput_" data-uid="Doji.AI.Diffusers.Scheduler.ScaleModelInput*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_ScaleModelInput_Unity_InferenceEngine_Tensor_System_Single__System_Single_" data-uid="Doji.AI.Diffusers.Scheduler.ScaleModelInput(Unity.InferenceEngine.Tensor{System.Single},System.Single)">
+  ScaleModelInput(Tensor&lt;float&gt;, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L295"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ensures interchangeability with schedulers that need to scale
+the denoising model input depending on the current timestep.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual Tensor&lt;float&gt; ScaleModelInput(Tensor&lt;float&gt; sample, float t)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sample</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>t</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SetBeginIndex_" data-uid="Doji.AI.Diffusers.Scheduler.SetBeginIndex*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SetBeginIndex_System_Int32_" data-uid="Doji.AI.Diffusers.Scheduler.SetBeginIndex(System.Int32)">
+  SetBeginIndex(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the index of the first timestep, for pipelines that start inside the schedule (img2img).
+Schedulers without a begin index ignore it, as diffusers checks for <code>set_begin_index</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual void SetBeginIndex(int beginIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>beginIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SetStepArgs_" data-uid="Doji.AI.Diffusers.Scheduler.SetStepArgs*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SetStepArgs_Doji_AI_Diffusers_Scheduler_StepArgs_" data-uid="Doji.AI.Diffusers.Scheduler.SetStepArgs(Doji.AI.Diffusers.Scheduler.StepArgs)">
+  SetStepArgs(StepArgs)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Store args to allow for accessing them using properties for convenience.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void SetStepArgs(Scheduler.StepArgs args)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>args</code> <a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a>.<a class="xref" href="Doji.AI.Diffusers.Scheduler.StepArgs.html">StepArgs</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_SetTimesteps_" data-uid="Doji.AI.Diffusers.Scheduler.SetTimesteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_SetTimesteps_System_Int32_" data-uid="Doji.AI.Diffusers.Scheduler.SetTimesteps(System.Int32)">
+  SetTimesteps(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L128"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the discrete timesteps used for the diffusion chain (to be run before inference).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void SetTimesteps(int numInferenceSteps)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>numInferenceSteps</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_Step_" data-uid="Doji.AI.Diffusers.Scheduler.Step*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_Step_Doji_AI_Diffusers_Scheduler_StepArgs_" data-uid="Doji.AI.Diffusers.Scheduler.Step(Doji.AI.Diffusers.Scheduler.StepArgs)">
+  Step(StepArgs)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L141"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Predict the sample from the previous timestep by reversing the SDE.
+This function propagates the diffusion process from the learned model
+outputs (most often the predicted noise).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract SchedulerOutput Step(Scheduler.StepArgs args)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>args</code> <a class="xref" href="Doji.AI.Diffusers.Scheduler.html">Scheduler</a>.<a class="xref" href="Doji.AI.Diffusers.Scheduler.StepArgs.html">StepArgs</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.SchedulerOutput.html">SchedulerOutput</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_Scheduler_ToFloat_" data-uid="Doji.AI.Diffusers.Scheduler.ToFloat*"></a>
+
+  <h3 id="Doji_AI_Diffusers_Scheduler_ToFloat_System_Int32___" data-uid="Doji.AI.Diffusers.Scheduler.ToFloat(System.Int32[])">
+  ToFloat(int[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/Scheduler.cs/#L247"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected static float[] ToFloat(int[] timesteps)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timesteps</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BlockQuant </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BlockQuant ">
+      
+      <meta name="description" content="Linear and embedding weights that stay in quantized blocks on the device. A BlockQuantMatMul or BlockQuantGather layer reads the blocks directly, so the weight takes the memory of its blocks only.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.sentis-utils/new/master/apiSpec/new?filename=Doji_AI_BlockQuant.md&amp;value=---%0Auid%3A%20Doji.AI.BlockQuant%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.BlockQuant">
+
+
+
+  <h1 id="Doji_AI_BlockQuant" data-uid="Doji.AI.BlockQuant" class="text-break">
+Class BlockQuant  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L322"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Linear and embedding weights that stay in quantized blocks on the device. A <code>BlockQuantMatMul</code> or
+<code>BlockQuantGather</code> layer reads the blocks directly, so the weight takes the memory of its blocks only.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class BlockQuant</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">BlockQuant</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_AI_BlockQuant_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>A weight has n rows of k values, as a linear layer of n outputs and k inputs (the layout of GGUF files and of
+<code>torch.nn.Linear</code>). <a class="xref" href="Doji.AI.BlockQuant.html#Doji_AI_BlockQuant_Pack_Doji_AI_BlockQuantFormat_System_Byte__System_Int32_System_Int32_System_Byte__Unity_Jobs_JobHandle_">Pack(BlockQuantFormat, byte*, int, int, byte*, JobHandle)</a> turns ggml blocks into the int tensor of the layers:</p>
+<ul><li>Q8_0: the int8 values of all rows (n * k bytes), then the float16 scales of all blocks.</li><li>Q4_0 and IQ4_NL: the 4-bit values of all blocks (16 bytes each), then the float16 scales of all blocks.</li><li>MXFP4: the 4-bit values of all blocks (16 bytes each), then the E8M0 scales of all blocks (1 byte each).</li><li>Q5_0: the 4-bit values of all blocks (16 bytes each), then the fifth bits of all blocks (4 bytes
+each), then the float16 scales of all blocks.</li><li>Q4_1, Q5_1, Q2_K, Q4_K, Q5_K and IQ4_XS: the ggml blocks (20, 24, 84, 144, 176 and 136 bytes) as they are.</li><li>Q3_K, Q6_K, TQ1_0 and TQ2_0: the ggml blocks (110, 210, 54 and 66 bytes), each followed by 2 zero bytes.</li><li>IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S and IQ1_S: each ggml block (66, 74, 82, 98, 110 and 50 bytes) with its
+float16 scale d moved from the start to the end, followed by 2 zero bytes, so the other bytes start on a whole int.</li><li>IQ1_M: the ggml blocks (56 bytes) as they are.</li><li>F16: the float16 values of all rows, as they are. A block is a pair of values, so k is even.</li></ul>
+<p>The kernels compute in float32.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_BlockQuant_BlockSize_" data-uid="Doji.AI.BlockQuant.BlockSize*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_BlockSize_Doji_AI_BlockQuantFormat_" data-uid="Doji.AI.BlockQuant.BlockSize(Doji.AI.BlockQuantFormat)">
+  BlockSize(BlockQuantFormat)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L325"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of values in one block.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int BlockSize(BlockQuantFormat format)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_DequantizeRow_" data-uid="Doji.AI.BlockQuant.DequantizeRow*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_DequantizeRow_Doji_AI_BlockQuantFormat_System_Byte__System_Int32_System_Int32_System_Int32_System_Single__" data-uid="Doji.AI.BlockQuant.DequantizeRow(Doji.AI.BlockQuantFormat,System.Byte*,System.Int32,System.Int32,System.Int32,System.Single*)">
+  DequantizeRow(BlockQuantFormat, byte*, int, int, int, float*)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L435"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the <code class="paramref">k</code> values of row <code class="paramref">row</code> of a packed weight as float32.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DequantizeRow(BlockQuantFormat format, byte* packed, int k, int n, int row, float* destination)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>packed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>row</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_Fits_" data-uid="Doji.AI.BlockQuant.Fits*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_Fits_Doji_AI_BlockQuantFormat_System_Int32_" data-uid="Doji.AI.BlockQuant.Fits(Doji.AI.BlockQuantFormat,System.Int32)">
+  Fits(BlockQuantFormat, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L370"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a weight with rows of <code class="paramref">k</code> values can be kept in <code class="paramref">format</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Fits(BlockQuantFormat format, int k)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_Gather_" data-uid="Doji.AI.BlockQuant.Gather*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_Gather_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_" data-uid="Doji.AI.BlockQuant.Gather(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Doji.AI.BlockQuantFormat,System.Int32,System.Int32)">
+  Gather(FunctionalTensor, FunctionalTensor, BlockQuantFormat, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L785"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The rows <code class="paramref">indices</code> of a packed weight of <code class="paramref">n</code> rows of
+<code class="paramref">k</code> values, as float32 (indices..., k).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor Gather(FunctionalTensor weight, FunctionalTensor indices, BlockQuantFormat format, int k, int n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>weight</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>indices</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_GgmlBlockBytes_" data-uid="Doji.AI.BlockQuant.GgmlBlockBytes*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_GgmlBlockBytes_Doji_AI_BlockQuantFormat_" data-uid="Doji.AI.BlockQuant.GgmlBlockBytes(Doji.AI.BlockQuantFormat)">
+  GgmlBlockBytes(BlockQuantFormat)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L332"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The bytes of one block in a ggml tensor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int GgmlBlockBytes(BlockQuantFormat format)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_MatMul_" data-uid="Doji.AI.BlockQuant.MatMul*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_MatMul_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_" data-uid="Doji.AI.BlockQuant.MatMul(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Doji.AI.BlockQuantFormat,System.Int32,System.Int32)">
+  MatMul(FunctionalTensor, FunctionalTensor, BlockQuantFormat, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L777"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p><code>input @ Wᵀ</code> for a packed weight W of <code class="paramref">n</code> rows of <code class="paramref">k</code> values. The
+input is (..., k) float32.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor MatMul(FunctionalTensor input, FunctionalTensor weight, BlockQuantFormat format, int k, int n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>input</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>weight</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_Pack_" data-uid="Doji.AI.BlockQuant.Pack*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_Pack_Doji_AI_BlockQuantFormat_System_Byte__System_Int32_System_Int32_System_Byte__Unity_Jobs_JobHandle_" data-uid="Doji.AI.BlockQuant.Pack(Doji.AI.BlockQuantFormat,System.Byte*,System.Int32,System.Int32,System.Byte*,Unity.Jobs.JobHandle)">
+  Pack(BlockQuantFormat, byte*, int, int, byte*, JobHandle)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L392"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the packed weight of <code class="paramref">ggml</code>, a ggml tensor of <code class="paramref">format</code> with
+<code class="paramref">n</code> rows of <code class="paramref">k</code> values, to <code class="paramref">destination</code>
+(<a class="xref" href="Doji.AI.BlockQuant.html#Doji_AI_BlockQuant_PackedByteCount_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_">PackedByteCount(BlockQuantFormat, int, int)</a> bytes).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobHandle Pack(BlockQuantFormat format, byte* ggml, int k, int n, byte* destination, JobHandle dependsOn = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>ggml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <a class="xref" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Jobs.JobHandle.html">JobHandle</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Jobs.JobHandle.html">JobHandle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_Pack_" data-uid="Doji.AI.BlockQuant.Pack*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_Pack_Doji_AI_BlockQuantFormat_System_Byte___System_Int32_System_Int32_" data-uid="Doji.AI.BlockQuant.Pack(Doji.AI.BlockQuantFormat,System.Byte[],System.Int32,System.Int32)">
+  Pack(BlockQuantFormat, byte[], int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L403"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The packed weight of <code class="paramref">ggml</code>, a ggml tensor of <code class="paramref">format</code> with
+<code class="paramref">n</code> rows of <code class="paramref">k</code> values, as the ints of the weight tensor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int[] Pack(BlockQuantFormat format, byte[] ggml, int k, int n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>ggml</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_Pack_" data-uid="Doji.AI.BlockQuant.Pack*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_Pack_Doji_AI_BlockQuantFormat_Unity_Collections_NativeArray_System_Byte__System_Int32_System_Int32_Unity_Collections_NativeArray_System_Byte__" data-uid="Doji.AI.BlockQuant.Pack(Doji.AI.BlockQuantFormat,Unity.Collections.NativeArray{System.Byte},System.Int32,System.Int32,Unity.Collections.NativeArray{System.Byte})">
+  Pack(BlockQuantFormat, NativeArray&lt;byte&gt;, int, int, NativeArray&lt;byte&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L425"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the packed weight of <code class="paramref">ggml</code>, a ggml tensor of <code class="paramref">format</code> with
+<code class="paramref">n</code> rows of <code class="paramref">k</code> values, to <code class="paramref">destination</code>
+(<a class="xref" href="Doji.AI.BlockQuant.html#Doji_AI_BlockQuant_PackedByteCount_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_">PackedByteCount(BlockQuantFormat, int, int)</a> bytes).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Pack(BlockQuantFormat format, NativeArray&lt;byte&gt; ggml, int k, int n, NativeArray&lt;byte&gt; destination)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>ggml</code> <a class="xref" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Collections.NativeArray_1.html">NativeArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Unity.Collections.NativeArray_1.html">NativeArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_PackedByteCount_" data-uid="Doji.AI.BlockQuant.PackedByteCount*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_PackedByteCount_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_" data-uid="Doji.AI.BlockQuant.PackedByteCount(Doji.AI.BlockQuantFormat,System.Int32,System.Int32)">
+  PackedByteCount(BlockQuantFormat, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L373"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The bytes of the packed weight of <code class="paramref">n</code> rows of <code class="paramref">k</code> values, a multiple of 4.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static long PackedByteCount(BlockQuantFormat format, int k, int n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_BlockQuant_PackedShape_" data-uid="Doji.AI.BlockQuant.PackedShape*"></a>
+
+  <h3 id="Doji_AI_BlockQuant_PackedShape_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_" data-uid="Doji.AI.BlockQuant.PackedShape(Doji.AI.BlockQuantFormat,System.Int32,System.Int32)">
+  PackedShape(BlockQuantFormat, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/BlockQuant.cs/#L379"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The shape of the int tensor that holds the packed weight.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static TensorShape PackedShape(BlockQuantFormat format, int k, int n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>k</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.TensorShape.html">TensorShape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Creating Your First Installer </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Creating Your First Installer ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Doji-Technologies/com.doji.wix/blob/master/docs/manual/first-installer.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.doji-tech.com/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="creating-your-first-installer">Creating Your First Installer</h1>
+
+<p>Once WiX is set up, creating our first installer is only a few clicks away. We have a few options for this.</p>
+<h4 id="1-enabling-automatic-creation-of-installation-packages"><strong>1. Enabling automatic creation of installation packages</strong></h4>
+<p>If you head over to the WiX Settings in the Project settings window. You'll see the option to <strong>'Automatically Create Installer on Build'</strong>. Enabling this, will generate an installer every time you do a build in Unity.</p>
+<h4 id="2-integration-into-your-own-build-pipeline"><strong>2. Integration into your own build pipeline</strong></h4>
+<p>The option above creates an installer using the Postbuild script <code>Editor/Build/Scripts/WiXPostBuild.cs</code> which automates the installer creation by integrating into the Unity build pipeline. You might not want to create an installer every time you do a build though and might even have your own code for release builds set up. In that case, feel free to use the default script as a reference. Creating an installer from code is as simple as calling <code>WiX.CreateInstaller(report);</code> where <em>'report'</em> is a <a href="https://docs.unity3d.com/ScriptReference/Build.Reporting.BuildReport.html">BuildReport</a> object that Unity passes to scripts implementing the <a href="https://docs.unity3d.com/ScriptReference/Build.IPostprocessBuildWithReport.OnPostprocessBuild.html">IPostprocessBuildWithReport</a> interface. A complete sample might look like this:</p>
+<pre><code class="lang-cs">using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+
+public class MyCustomBuildProcessor : IPostprocessBuildWithReport {
+
+   public int callbackOrder { get { return 0; } }
+
+   public void OnPostprocessBuild(BuildReport report) {
+      if (!WiX.IsPlatformSupported) {
+         return;
+      }
+
+      if (report.summary.platform != BuildTarget.StandaloneWindows &amp;&amp;
+         report.summary.platform != BuildTarget.StandaloneWindows64) {
+         return;
+      }
+
+      WiX.CreateInstaller(report);
+   }
+}
+</code></pre>
+<h4 id="3-manually-creating-the-installer-from-an-existing-build"><strong>3. Manually creating the installer from an existing build</strong></h4>
+<p>(Not recommended)</p>
+<p>Creating an installation package for an existing build can be done in the <code>Advanced</code> section in the WiX for Unity Wizard and click on <code>Create installer for existing build</code>. It will prompt you to select the folder of your Unity build. Next, it will prompt you to choose a name for your installation package (.msi file). After you hit <code>Save</code>, the installer will be generated.</p>
+<p>The reason creating installers from existing builds is not optimal, is that the installer creation uses info from your Unity project settings (most notably the installers <em>UpgradeCode</em>, but also the <code>Application.version</code>), to create the installer. It would be easy to make a mistake like creating an installer with the wrong version for a past build.
+So it is recommended to create installers using Unitys BuildPipeline instead.</p>
+<h3 id="check-the-installer-result">Check the installer result</h3>
+<p><code>CreateInstaller</code> returns a <code>BuildInfo</code>.
+Check <code>InstallerResult.Success</code> before you publish the installer:</p>
+<pre><code class="lang-cs">WiX.BuildInfo info = WiX.WiX.CreateInstaller(report);
+if (!info.InstallerResult.Success) {
+    // Stop publishing this build.
+    return;
+}
+</code></pre>
+<p>After each build, the <strong>WiX Build Results</strong> window shows the result, the MSI path, and the WiX messages.
+Warnings do not stop the build. Read them to decide if they affect your installer.
+Use <strong>Copy build results</strong> to copy the full report, for example for a support request.</p>
+<p>To log the result in the Unity Console instead, disable <strong>Show Build Summary</strong> in <strong>Project Settings &gt; WiX for Unity</strong>.
+Batch-mode builds always log the result in the Console.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

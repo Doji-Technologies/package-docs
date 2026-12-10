@@ -1,0 +1,1009 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.model-hub/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ConvertedModelInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ConvertedModelInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ConvertedModelInfo",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ConvertedModelInfo.yml\" sourcestartlinenumber=\"1\">One converted Sentis model in the converted folder of this machine or device.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ConvertedModelRecord.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ConvertedModelRecord.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ConvertedModelRecord",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ConvertedModelRecord.yml\" sourcestartlinenumber=\"1\">Describes one converted model next to its <code>.sentis</code> file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ConvertedModelStore.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ConvertedModelStore.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ConvertedModelStore",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ConvertedModelStore.yml\" sourcestartlinenumber=\"1\">Converted Sentis models, shared by every project on this machine (or by the application on a device).\nA model is found by what produced it: the source file's etag, the converter and its version, and the\nconversion settings. It never goes into the Hugging Face cache, so Python tools never see it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.Hub.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.Hub.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.Hub",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.Hub.yml\" sourcestartlinenumber=\"1\">Loads the models that packages declare in their AI Model Hub manifests. The same calls work in the Editor and in\nplayers, whether the project bundles a model or downloads it at runtime.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubModelAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubModelAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubModelAttribute",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubModelAttribute.yml\" sourcestartlinenumber=\"1\">Shows a picker of one package's model files for a <xref href=\"Doji.AI.ModelHub.HubModelReference\" data-throw-if-not-resolved=\"false\"></xref> field, plus a choice for a\nmodel asset of your own. Without a package id, the picker lists the model files of every package.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubModelFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubModelFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubModelFile",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubModelFile.yml\" sourcestartlinenumber=\"1\">One model file that a package declares and the project includes, for example a variant in a model picker.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubModelLoader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubModelLoader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubModelLoader",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubModelLoader.yml\" sourcestartlinenumber=\"1\">Loads the models of one package from the ways a user can name them: a file of the package's manifest, a file\npath of their own, a <xref href=\"Doji.AI.ModelHub.HubModelReference\" data-throw-if-not-resolved=\"false\"></xref>, or nothing for the package's default model. Packages\nkeep one instance and call it from their factory methods. <xref href=\"Doji.AI.ModelHub.PretrainedModel%601\" data-throw-if-not-resolved=\"false\"></xref> uses it for you.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubModelReference.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubModelReference.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubModelReference",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubModelReference.yml\" sourcestartlinenumber=\"1\">A serializable choice of model: a file that a package declares in its AI Model Hub manifest, or a\n<xref href=\"Doji.AI.ModelHub.HubModelReference.ModelAsset\" data-throw-if-not-resolved=\"false\"></xref> of your own. Add <xref href=\"Doji.AI.ModelHub.HubModelAttribute\" data-throw-if-not-resolved=\"false\"></xref> to a field to show a picker of the\npackage's model files in the Inspector.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubRepositoryPreview.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubRepositoryPreview.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubRepositoryPreview",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubRepositoryPreview.yml\" sourcestartlinenumber=\"1\">A look at a repository on Hugging Face before the project uses it. <xref href=\"Doji.AI.ModelHub.HubRequest.Select(System.String%2cSystem.Func%7bDoji.AI.ModelHub.HubRepositoryPreview%2cSystem.Threading.Tasks.Task%7bSystem.Collections.Generic.IReadOnlyList%7bSystem.String%7d%7d%7d)\" data-throw-if-not-resolved=\"false\"></xref> receives it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubRequest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubRequest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubRequest",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubRequest.yml\" sourcestartlinenumber=\"1\">One repository and the files a loader needs from it, for <xref href=\"Doji.AI.ModelHub.Hub.EnsureAvailableAsync(Doji.AI.ModelHub.HubRequest%5b%5d)\" data-throw-if-not-resolved=\"false\"></xref>.\nA loader that reads several files, or files of several repositories, names them all in one call, so the Editor\nasks once for everything that is missing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.HubStorage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.HubStorage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.HubStorage",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.HubStorage.yml\" sourcestartlinenumber=\"1\">Disk space AI Model Hub uses outside the Hugging Face cache. AI Model Hub never deletes these files on its own: the\napplication or project decides when, for example after an Inference Engine update or an app update.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.IOnnxModelConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.IOnnxModelConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.IOnnxModelConverter",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.IOnnxModelConverter.yml\" sourcestartlinenumber=\"1\">Converts ONNX files to .sentis files. AI Model Hub uses <code>tools.doji.onnx-model-loader</code>, and\n<xref href=\"Doji.AI.ModelHub.Hub.RegisterOnnxConverter(Doji.AI.ModelHub.IOnnxModelConverter%2cSystem.String)\" data-throw-if-not-resolved=\"false\"></xref> can set another converter.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.LoadedModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.LoadedModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.LoadedModel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.LoadedModel.yml\" sourcestartlinenumber=\"1\">A model that <xref href=\"Doji.AI.ModelHub.HubModelLoader\" data-throw-if-not-resolved=\"false\"></xref> loaded, with where it came from.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ModelDelivery.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ModelDelivery.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ModelDelivery",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ModelDelivery.yml\" sourcestartlinenumber=\"1\">How a model reaches the device.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ModelDependencyDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ModelDependencyDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ModelDependencyDefinition",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ModelDependencyDefinition.yml\" sourcestartlinenumber=\"1\">Describes one exact file selected by a model dependency manifest entry.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ModelDependencyFileDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ModelDependencyFileDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ModelDependencyFileDefinition",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ModelDependencyFileDefinition.yml\" sourcestartlinenumber=\"1\">Describes one canonical HuggingFace model id that a Unity package requires from the Hub.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ModelFileFormat.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ModelFileFormat.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ModelFileFormat",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ModelFileFormat.yml\" sourcestartlinenumber=\"1\">What AI Model Hub does with one repository file. The extension decides it; repositories have no format of their own.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ModelFiles.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ModelFiles.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ModelFiles",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ModelFiles.yml\" sourcestartlinenumber=\"1\">Rules for model files: format by extension, ONNX companion files, and repository labels.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxConversionDiagnostic.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxConversionDiagnostic.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxConversionDiagnostic",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxConversionDiagnostic.yml\" sourcestartlinenumber=\"1\">Stores one conversion warning or error in runtime-safe form.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxConversionRecipe.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxConversionRecipe.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxConversionRecipe",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxConversionRecipe.yml\" sourcestartlinenumber=\"1\">Stores conversion settings that materially affect generated Sentis output.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxConversionRequest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxConversionRequest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxConversionRequest",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxConversionRequest.yml\" sourcestartlinenumber=\"1\">Describes one ONNX conversion request so editor and future runtime paths can share one contract.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxConversionResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxConversionResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxConversionResult",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxConversionResult.yml\" sourcestartlinenumber=\"1\">Describes one finished ONNX conversion.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxConversionSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxConversionSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxConversionSettings",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxConversionSettings.yml\" sourcestartlinenumber=\"1\">Helpers for the conversion settings of ONNX files.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxModelInputSignature.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxModelInputSignature.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxModelInputSignature",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxModelInputSignature.yml\" sourcestartlinenumber=\"1\">Describes one model input in lightweight string form for UI and stale hashing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxModelSignature.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxModelSignature.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxModelSignature",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxModelSignature.yml\" sourcestartlinenumber=\"1\">Describes lightweight signature data discovered for one ONNX model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.OnnxStaticInputShapeOverride.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.OnnxStaticInputShapeOverride.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.OnnxStaticInputShapeOverride",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.OnnxStaticInputShapeOverride.yml\" sourcestartlinenumber=\"1\">Overrides one input shape when dynamic ONNX dimensions need project-specific concrete values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.PackageManifest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.PackageManifest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.PackageManifest",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.PackageManifest.yml\" sourcestartlinenumber=\"1\">Declares the HuggingFace model dependencies required by one Unity package.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.PretrainedModel-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.PretrainedModel-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.PretrainedModel<T>",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.PretrainedModel-1.yml\" sourcestartlinenumber=\"1\">A base class for a package's model class. It adds the <code>FromPretrained</code> factory methods, the default model,\nand the <xref href=\"Doji.AI.ModelHub.PretrainedModel%601.Backend\" data-throw-if-not-resolved=\"false\"></xref> property, so the class only sets up and releases its own resources.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.PretrainedModelAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.PretrainedModelAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.PretrainedModelAttribute",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.PretrainedModelAttribute.yml\" sourcestartlinenumber=\"1\">Names the package and default model of a <xref href=\"Doji.AI.ModelHub.PretrainedModel%601\" data-throw-if-not-resolved=\"false\"></xref> class.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.PretrainedRepository.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.PretrainedRepository.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.PretrainedRepository",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.PretrainedRepository.yml\" sourcestartlinenumber=\"1\">One model of one package in a <code>from_pretrained(...)</code> style API.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ProjectManifestAsset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ProjectManifestAsset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ProjectManifestAsset",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ProjectManifestAsset.yml\" sourcestartlinenumber=\"1\">Stores project-owned AI Model Hub dependencies as a Unity asset so non-package projects can declare models in-editor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ProjectManifestFileAssetEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ProjectManifestFileAssetEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ProjectManifestFileAssetEntry",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ProjectManifestFileAssetEntry.yml\" sourcestartlinenumber=\"1\">Stores one selected repository file and whether project owners may opt into it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ProjectManifestInputShapeAssetEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ProjectManifestInputShapeAssetEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ProjectManifestInputShapeAssetEntry",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ProjectManifestInputShapeAssetEntry.yml\" sourcestartlinenumber=\"1\">Stores one recommended fixed input shape for an ONNX file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.ProjectManifestModelAssetEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.ProjectManifestModelAssetEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.ProjectManifestModelAssetEntry",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.ProjectManifestModelAssetEntry.yml\" sourcestartlinenumber=\"1\">Stores one project-manifest model entry in Unity-serializable form.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RepositoryModelFormat.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RepositoryModelFormat.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RepositoryModelFormat",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RepositoryModelFormat.yml\" sourcestartlinenumber=\"1\">Which model formats a repository contains, for labels before anything is downloaded.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeDataFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeDataFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeDataFile",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeDataFile.yml\" sourcestartlinenumber=\"1\">One file of a model that is not a model itself, such as <code>config.json</code> or a tokenizer file, addressed by its\nrepository path. It reaches the device like the model's runtime models: bundled in StreamingAssets, or downloaded.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeInputShape.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeInputShape.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeInputShape",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeInputShape.yml\" sourcestartlinenumber=\"1\">One input shape setting of an ONNX conversion.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeModelEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeModelEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeModelEntry",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeModelEntry.yml\" sourcestartlinenumber=\"1\">One model of one package: its repository, pinned commit, delivery, and files.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeModelFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeModelFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeModelFile",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeModelFile.yml\" sourcestartlinenumber=\"1\">One loadable model file in the registry, addressed by the repository path the package declared.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeNotEnabledModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeNotEnabledModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeNotEnabledModel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeNotEnabledModel.yml\" sourcestartlinenumber=\"1\">An optional model that a package declares and the project did not enable. It is neither bundled nor\ndownloadable; the registry lists it only so that loading it fails with a message that says how to enable it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimePackageEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimePackageEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimePackageEntry",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimePackageEntry.yml\" sourcestartlinenumber=\"1\">The models of one package.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeRegistry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeRegistry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeRegistry",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeRegistry.yml\" sourcestartlinenumber=\"1\">The runtime registry the build writes to <code>StreamingAssets/model-hub/model-hub-runtime.json</code>: every model of\nevery package, and where its runtime models come from.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.RuntimeSourceFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.RuntimeSourceFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.RuntimeSourceFile",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.RuntimeSourceFile.yml\" sourcestartlinenumber=\"1\">One file that a downloaded model needs: the model itself or an ONNX companion file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.SentisCompatibility.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.SentisCompatibility.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub.SentisCompatibility",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelHub.SentisCompatibility.yml\" sourcestartlinenumber=\"1\">Decides which Inference Engine versions can reuse each other's converted models. Most updates do not change\nthe serialized format: an older <code>.sentis</code> file is upgraded on load, and a newer one loads with a warning. So\nAI Model Hub converts again only when the installed version crosses a <b>format generation</b> listed here, not on\nevery update.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelHub.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelHub.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelHub",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/add-model-popup.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/add-model-popup.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/file-picker.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/file-picker.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/load-prompt-add.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/load-prompt-add.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/load-prompt-choose-files.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/load-prompt-choose-files.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/load-prompt-optional.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/load-prompt-optional.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/load-prompt-package.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/load-prompt-package.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/load-prompt-several.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/load-prompt-several.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/manifest-inspector.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/manifest-inspector.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-add-cached-model.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-add-cached-model.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-disk-usage.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-disk-usage.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-files.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-files.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-model-cache.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-model-cache.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-model-picker-status.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-model-picker-status.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-model-picker.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-model-picker.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-overview.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-overview.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/model-hub-storage.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/model-hub-storage.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/preferences.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/preferences.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/project-settings.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/project-settings.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manual/setup-prompt.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/manual/setup-prompt.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/command-line.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/command-line.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/editor-surfaces.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/editor-surfaces.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/getting-started-package-maintainers.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/getting-started-package-maintainers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/getting-started-project-users.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/getting-started-project-users.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/import-cache-runtime.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/import-cache-runtime.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/manifest-reference.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/manifest-reference.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/package-manifests-and-cache.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/package-manifests-and-cache.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/package-model-api.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/package-model-api.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

@@ -1,0 +1,977 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.transformers/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.AutoModelForCausalLM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.AutoModelForCausalLM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.AutoModelForCausalLM",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.AutoModelForCausalLM.yml\" sourcestartlinenumber=\"1\">Loads a pretrained model with a causal language modeling head, choosing the class from the\n<code>architectures</code> of its <code>config.json</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.AutoTokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.AutoTokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.AutoTokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.AutoTokenizer.yml\" sourcestartlinenumber=\"1\">Loads the tokenizer of a pretrained model, choosing the class as transformers v5 does: from the model type of\n<code>config.json</code> and the <code>tokenizer_class</code> of <code>tokenizer_config.json</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.BaseStreamer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.BaseStreamer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.BaseStreamer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.BaseStreamer.yml\" sourcestartlinenumber=\"1\">Gets the tokens of <xref href=\"Doji.AI.Transformers.PreTrainedModel.Generate(System.Collections.Generic.IReadOnlyList%7bSystem.Int32%7d%2cDoji.AI.Transformers.GenerationConfig%2cDoji.AI.Transformers.BaseStreamer%2cSystem.Random)\" data-throw-if-not-resolved=\"false\"></xref> as they come: first the prompt, then each new token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.BatchEncoding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.BatchEncoding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.BatchEncoding",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.BatchEncoding.yml\" sourcestartlinenumber=\"1\">Represents the encoded output for a batch of text inputs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.BatchInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.BatchInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.BatchInput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.BatchInput.yml\" sourcestartlinenumber=\"1\">Represents a sequence/batch of inputs for the tokenizer.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.CLIPTokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.CLIPTokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.CLIPTokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.CLIPTokenizer.yml\" sourcestartlinenumber=\"1\">The tokenizer of CLIP, as transformers' <code>CLIPTokenizer</code> builds it: lowercase byte-level BPE with an\nend-of-word suffix, between a start and an end token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Cache.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Cache.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Cache",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Cache.yml\" sourcestartlinenumber=\"1\">The keys and values of the attention layers for the tokens seen so far, so that each step of generation only\nruns the new tokens.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.ChatMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.ChatMessage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.ChatMessage",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.ChatMessage.yml\" sourcestartlinenumber=\"1\">One message of a chat, for <xref href=\"Doji.AI.Transformers.PreTrainedTokenizerBase.ApplyChatTemplate(System.Collections.Generic.IEnumerable%7bDoji.AI.Transformers.ChatMessage%7d%2cSystem.Collections.Generic.IEnumerable%7bSystem.Object%7d%2cSystem.Collections.Generic.IEnumerable%7bSystem.Object%7d%2cSystem.String%2cSystem.Boolean%2cSystem.Boolean%2cSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)\" data-throw-if-not-resolved=\"false\"></xref>.\nFor other fields of a message, such as <code>reasoning_content</code> or <code>tool_calls</code>, pass dictionaries instead.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.DynamicCache.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.DynamicCache.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.DynamicCache",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.DynamicCache.yml\" sourcestartlinenumber=\"1\">A cache that grows with each token, as transformers' <code>DynamicCache</code>: each run gives the keys and values of\nall tokens so far. It owns its tensors, which stay on the model's device.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Encoding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Encoding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Encoding",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Encoding.yml\" sourcestartlinenumber=\"1\">A dictionary that holds the output of <xref href=\"Doji.AI.Transformers.PreTrainedTokenizerBase.Encode(Doji.AI.Transformers.Input%2cDoji.AI.Transformers.Input%2cSystem.Boolean%2cDoji.AI.Transformers.Padding%2cDoji.AI.Transformers.Truncation%2cSystem.Nullable%7bSystem.Int32%7d%2cSystem.Nullable%7bSystem.Int32%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Nullable%7bSystem.Boolean%7d%2cSystem.Boolean%2cSystem.Boolean)\" data-throw-if-not-resolved=\"false\"></xref>\nand PreTrainedTokenizerBase.EncodePlus methods\n(tokens, attention_masks, etc).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.EosTokenCriteria.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.EosTokenCriteria.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.EosTokenCriteria",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.EosTokenCriteria.yml\" sourcestartlinenumber=\"1\">Ends generation when the last token is an end-of-sequence token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.GPT2Tokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.GPT2Tokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.GPT2Tokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.GPT2Tokenizer.yml\" sourcestartlinenumber=\"1\">The byte-level BPE tokenizer of GPT-2, as transformers' <code>GPT2Tokenizer</code> builds it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.GenerationConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.GenerationConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.GenerationConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.GenerationConfig.yml\" sourcestartlinenumber=\"1\">The settings of <xref href=\"Doji.AI.Transformers.PreTrainedModel.Generate(System.Collections.Generic.IReadOnlyList%7bSystem.Int32%7d%2cDoji.AI.Transformers.GenerationConfig%2cDoji.AI.Transformers.BaseStreamer%2cSystem.Random)\" data-throw-if-not-resolved=\"false\"></xref>, read from a model's <code>generation_config.json</code>.\nHas the fields of transformers' <code>GenerationConfig</code> that this package supports, with the same defaults.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.GenerationPacing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.GenerationPacing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.GenerationPacing",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.GenerationPacing.yml\" sourcestartlinenumber=\"1\">How much work <xref href=\"Doji.AI.Transformers.PreTrainedModel.GenerateAsync(System.Collections.Generic.IReadOnlyList%7bSystem.Int32%7d%2cDoji.AI.Transformers.GenerationConfig%2cDoji.AI.Transformers.BaseStreamer%2cSystem.Random%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>\ndoes per frame on the GPU backend. Lower the limits to leave more of each frame to the rest of the app.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.GgufTokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.GgufTokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.GgufTokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.GgufTokenizer.yml\" sourcestartlinenumber=\"1\">The tokenizer of a GGUF file of llama.cpp, from its <code>tokenizer.ggml.*</code> metadata: a <code>tokenizer.json</code>\nand a <xref href=\"Doji.AI.Transformers.TokenizerConfig\" data-throw-if-not-resolved=\"false\"></xref>, as transformers' <code>convert_gguf_tokenizer</code> builds them.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.GgufWeights.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.GgufWeights.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.GgufWeights",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.GgufWeights.yml\" sourcestartlinenumber=\"1\">The tensors of a GGUF file as weights of a <xref href=\"Unity.InferenceEngine.FunctionalGraph\" data-throw-if-not-resolved=\"false\"></xref>. Each weight stays in the file until\nthe <xref href=\"Doji.AI.ModelFile\" data-throw-if-not-resolved=\"false\"></xref> of <xref href=\"Doji.AI.Transformers.GgufWeights.Compile\" data-throw-if-not-resolved=\"false\"></xref> creates a worker, and is then converted straight into the\nstaging memory of the upload.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.IBatchInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.IBatchInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.IBatchInput",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Input.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Input.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Input",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.InputConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.InputConverter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.InputConverter",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.InputEncoding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.InputEncoding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.InputEncoding",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.InputEncoding.yml\" sourcestartlinenumber=\"1\">Represents the encoded output for a single text input.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.LlamaForCausalLM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.LlamaForCausalLM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.LlamaForCausalLM",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.LlamaForCausalLM.yml\" sourcestartlinenumber=\"1\">A Llama model with a language modeling head, for text generation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.LlamaGguf.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.LlamaGguf.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.LlamaGguf",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.LlamaGguf.yml\" sourcestartlinenumber=\"1\">Decoder-only models with the layers of Llama from a GGUF file of llama.cpp: the architectures <code>llama</code>\n(<xref href=\"Doji.AI.Transformers.LlamaForCausalLM\" data-throw-if-not-resolved=\"false\"></xref>, for example SmolLM2), <code>qwen2</code> (<xref href=\"Doji.AI.Transformers.Qwen2ForCausalLM\" data-throw-if-not-resolved=\"false\"></xref>),\n<code>qwen3</code> (<xref href=\"Doji.AI.Transformers.Qwen3ForCausalLM\" data-throw-if-not-resolved=\"false\"></xref>) and <code>phi3</code> (<xref href=\"Doji.AI.Transformers.Phi3ForCausalLM\" data-throw-if-not-resolved=\"false\"></xref>). Builds their config, and their graph with the inputs and outputs of\nthe ONNX export (<xref href=\"Doji.AI.Transformers.PreTrainedModel\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.LlamaTokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.LlamaTokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.LlamaTokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.LlamaTokenizer.yml\" sourcestartlinenumber=\"1\">The sentencepiece-style BPE tokenizer of Llama, as transformers' <code>LlamaTokenizer</code> builds it: a metaspace\npre-tokenizer and byte fallback.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Log.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Log.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Log",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.LogitsProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.LogitsProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.LogitsProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.LogitsProcessor.yml\" sourcestartlinenumber=\"1\">Changes the scores of the next token during generation, as transformers' logits processors do.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.LogitsProcessorList.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.LogitsProcessorList.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.LogitsProcessorList",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.LogitsProcessorList.yml\" sourcestartlinenumber=\"1\">Applies a list of <xref href=\"Doji.AI.Transformers.LogitsProcessor\" data-throw-if-not-resolved=\"false\"></xref>s in order.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.MaxLengthCriteria.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.MaxLengthCriteria.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.MaxLengthCriteria",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.MaxLengthCriteria.yml\" sourcestartlinenumber=\"1\">Ends generation when the sequence, prompt included, has <xref href=\"Doji.AI.Transformers.MaxLengthCriteria.MaxLength\" data-throw-if-not-resolved=\"false\"></xref> tokens.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.MaxTimeCriteria.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.MaxTimeCriteria.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.MaxTimeCriteria",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.MaxTimeCriteria.yml\" sourcestartlinenumber=\"1\">Ends generation after <xref href=\"Doji.AI.Transformers.MaxTimeCriteria.MaxTime\" data-throw-if-not-resolved=\"false\"></xref> seconds.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor.yml\" sourcestartlinenumber=\"1\">Prevents the end-of-sequence tokens until <xref href=\"Doji.AI.Transformers.MinNewTokensLengthLogitsProcessor.MinNewTokens\" data-throw-if-not-resolved=\"false\"></xref> tokens are generated.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.MinPLogitsWarper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.MinPLogitsWarper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.MinPLogitsWarper",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.MinPLogitsWarper.yml\" sourcestartlinenumber=\"1\">Keeps the tokens whose probability is at least <xref href=\"Doji.AI.Transformers.MinPLogitsWarper.MinP\" data-throw-if-not-resolved=\"false\"></xref> times the probability of the most likely token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Padding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Padding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Padding",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Phi3ForCausalLM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Phi3ForCausalLM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Phi3ForCausalLM",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Phi3ForCausalLM.yml\" sourcestartlinenumber=\"1\">A Phi3 model with a language modeling head, for text generation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.PreTrainedModel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.PreTrainedModel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.PreTrainedModel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.PreTrainedModel.yml\" sourcestartlinenumber=\"1\">The base class of the models: a decoder-only language model in one ONNX file, run with Unity Inference Engine.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.PreTrainedTokenizerBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.PreTrainedTokenizerBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.PreTrainedTokenizerBase",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.PreTrainedTokenizerBase.yml\" sourcestartlinenumber=\"1\">The base of all tokenizers: encoding with special tokens, truncation and padding, decoding, the special tokens\nand the chat template. <xref href=\"Doji.AI.Transformers.TokenizersBackend\" data-throw-if-not-resolved=\"false\"></xref> implements it with the tokenizers library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.PretokenizedBatchInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.PretokenizedBatchInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.PretokenizedBatchInput",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.PretokenizedInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.PretokenizedInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.PretokenizedInput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.PretokenizedInput.yml\" sourcestartlinenumber=\"1\">Base class for inputs that represent pretokenized input for a tokenizer.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.PretokenizedSingleInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.PretokenizedSingleInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.PretokenizedSingleInput",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.PretrainedConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.PretrainedConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.PretrainedConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.PretrainedConfig.yml\" sourcestartlinenumber=\"1\">Base class for all configuration classes. Handles a few parameters common to all models' configurations\nas well as methods for loading configurations.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Qwen2ForCausalLM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Qwen2ForCausalLM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Qwen2ForCausalLM",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Qwen2ForCausalLM.yml\" sourcestartlinenumber=\"1\">A Qwen2 model with a language modeling head, for text generation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Qwen2Tokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Qwen2Tokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Qwen2Tokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Qwen2Tokenizer.yml\" sourcestartlinenumber=\"1\">The byte-level BPE tokenizer of Qwen2, Qwen2.5 and Qwen3, as transformers' <code>Qwen2Tokenizer</code> builds it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Qwen3ForCausalLM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Qwen3ForCausalLM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Qwen3ForCausalLM",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Qwen3ForCausalLM.yml\" sourcestartlinenumber=\"1\">A Qwen3 model with a language modeling head, for text generation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Qwen3_5ForCausalLM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Qwen3_5ForCausalLM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Qwen3_5ForCausalLM",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.Qwen3_5ForCausalLM.yml\" sourcestartlinenumber=\"1\">A Qwen3.5 language model with a language modeling head, for text generation. Its layers mix full attention\nwith the linear attention of Gated DeltaNet, which needs tools.doji.sentis-utils (<code>GatedDeltaRule</code>).\nIt also loads the text model of a Qwen3.5 checkpoint with a vision tower (Qwen3_5ForConditionalGeneration).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.RepetitionPenaltyLogitsProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.RepetitionPenaltyLogitsProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.RepetitionPenaltyLogitsProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.RepetitionPenaltyLogitsProcessor.yml\" sourcestartlinenumber=\"1\">Makes repeated tokens less likely: divides positive scores of tokens in <code>inputIds</code> by the penalty and\nmultiplies negative ones.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.SecurityError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.SecurityError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.SecurityError",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.SecurityError.yml\" sourcestartlinenumber=\"1\">The template called a method that the immutable sandbox of transformers blocks, for example\n<code>list.append</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Side.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Side.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Side",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.SingleInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.SingleInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.SingleInput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.SingleInput.yml\" sourcestartlinenumber=\"1\">Represents a single text input for the tokenizer.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.StaticCache.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.StaticCache.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.StaticCache",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.StaticCache.yml\" sourcestartlinenumber=\"1\">A cache of fixed length, as transformers' <code>StaticCache</code>: the keys and values of each layer have\n<xref href=\"Doji.AI.Transformers.StaticCache.MaxCacheLen\" data-throw-if-not-resolved=\"false\"></xref> positions from the first run on, and each run writes the new tokens at their\npositions in place, so a step does not copy the cache. The attention reads all positions, and the attention\nmask hides the free ones.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.StoppingCriteria.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.StoppingCriteria.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.StoppingCriteria",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.StoppingCriteria.yml\" sourcestartlinenumber=\"1\">Decides when generation ends, as transformers' stopping criteria do.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.StoppingCriteriaList.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.StoppingCriteriaList.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.StoppingCriteriaList",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.StoppingCriteriaList.yml\" sourcestartlinenumber=\"1\">Ends generation when any of its criteria is met.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TemperatureLogitsWarper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TemperatureLogitsWarper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TemperatureLogitsWarper",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TemperatureLogitsWarper.yml\" sourcestartlinenumber=\"1\">Divides the scores by the temperature: below 1 sharpens the distribution, above 1 flattens it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TemplateError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TemplateError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TemplateError",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TemplateError.yml\" sourcestartlinenumber=\"1\">An error of a chat template: a syntax error, an undefined value used in a way that needs a value, a type error,\nor a <code>raise_exception</code> call of the template itself (for example a template that accepts no system message).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TemplateRuntimeError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TemplateRuntimeError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TemplateRuntimeError",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TemplateRuntimeError.yml\" sourcestartlinenumber=\"1\">An error while the template runs, where Python raises a TypeError, ValueError or similar.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TemplateSyntaxError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TemplateSyntaxError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TemplateSyntaxError",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TemplateSyntaxError.yml\" sourcestartlinenumber=\"1\">The template is not valid Jinja.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TextInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TextInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TextInput",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TextInput.yml\" sourcestartlinenumber=\"1\">Base class for tokenizer inputs that represent text or sequences/batches of text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TextStreamer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TextStreamer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TextStreamer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TextStreamer.yml\" sourcestartlinenumber=\"1\">Decodes the tokens as they come and passes on each new piece of text, as transformers' <code>TextStreamer</code> does.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TokenizerConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TokenizerConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TokenizerConfig",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TokenizerConfig.yml\" sourcestartlinenumber=\"1\">The content of <code>tokenizer_config.json</code>: the special tokens and the settings of a tokenizer.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TokenizersBackend.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TokenizersBackend.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TokenizersBackend",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TokenizersBackend.yml\" sourcestartlinenumber=\"1\">A tokenizer on top of a <xref href=\"Doji.AI.Tokenizers.Tokenizer\" data-throw-if-not-resolved=\"false\"></xref> of the tokenizers library, as all tokenizers of transformers v5\nare. Loaded from <code>tokenizer.json</code>, it keeps the whole pipeline of the file. The model classes, such as\n<xref href=\"Doji.AI.Transformers.LlamaTokenizer\" data-throw-if-not-resolved=\"false\"></xref>, build the pipeline of their model instead and only take the vocabulary from the file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TopKLogitsWarper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TopKLogitsWarper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TopKLogitsWarper",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TopKLogitsWarper.yml\" sourcestartlinenumber=\"1\">Keeps the <xref href=\"Doji.AI.Transformers.TopKLogitsWarper.TopK\" data-throw-if-not-resolved=\"false\"></xref> highest scores and sets the others to minus infinity.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.TopPLogitsWarper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.TopPLogitsWarper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.TopPLogitsWarper",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.TopPLogitsWarper.yml\" sourcestartlinenumber=\"1\">Keeps the smallest set of most likely tokens whose probabilities add up to <xref href=\"Doji.AI.Transformers.TopPLogitsWarper.TopP\" data-throw-if-not-resolved=\"false\"></xref> (nucleus sampling).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.Truncation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.Truncation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.Truncation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.UndefinedError.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.UndefinedError.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers.UndefinedError",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Transformers.UndefinedError.yml\" sourcestartlinenumber=\"1\">The template used an undefined value in a way that needs a value, for example an attribute of it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Transformers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Transformers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Transformers",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/performance.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/performance.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

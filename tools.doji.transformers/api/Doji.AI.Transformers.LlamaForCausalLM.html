@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LlamaForCausalLM </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LlamaForCausalLM ">
+      
+      <meta name="description" content="A Llama model with a language modeling head, for text generation.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.transformers/new/master/apiSpec/new?filename=Doji_AI_Transformers_LlamaForCausalLM.md&amp;value=---%0Auid%3A%20Doji.AI.Transformers.LlamaForCausalLM%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Transformers.LlamaForCausalLM">
+
+
+
+  <h1 id="Doji_AI_Transformers_LlamaForCausalLM" data-uid="Doji.AI.Transformers.LlamaForCausalLM" class="text-break">
+Class LlamaForCausalLM  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/Models/Llama/LlamaForCausalLM.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Transformers.html">Transformers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A Llama model with a language modeling head, for text generation.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class LlamaForCausalLM : PreTrainedModel, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html">PreTrainedModel</a></div>
+      <div><span class="xref">LlamaForCausalLM</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_MODEL_NAME">PreTrainedModel.MODEL_NAME</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_SENTIS_MODEL_NAME">PreTrainedModel.SENTIS_MODEL_NAME</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_CONFIG_NAME">PreTrainedModel.CONFIG_NAME</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GENERATION_CONFIG_NAME">PreTrainedModel.GENERATION_CONFIG_NAME</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_ModelId">PreTrainedModel.ModelId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Config">PreTrainedModel.Config</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerationConfig">PreTrainedModel.GenerationConfig</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_SupportsStaticCache">PreTrainedModel.SupportsStaticCache</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_CacheDataType">PreTrainedModel.CacheDataType</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_CreateCache">PreTrainedModel.CreateCache()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_CreateStaticCache_System_Int32_">PreTrainedModel.CreateStaticCache(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_ForwardAsync_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_Cache_System_Nullable_System_Int32__">PreTrainedModel.ForwardAsync(IReadOnlyList&lt;int&gt;, Cache, int?)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Forward_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_Cache_System_Nullable_System_Int32__">PreTrainedModel.Forward(IReadOnlyList&lt;int&gt;, Cache, int?)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Dispose">PreTrainedModel.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GenerateAsync_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_System_Threading_CancellationToken_">PreTrainedModel.GenerateAsync(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Generate_System_Collections_Generic_IReadOnlyList_System_Int32__Doji_AI_Transformers_GenerationConfig_Doji_AI_Transformers_BaseStreamer_System_Random_">PreTrainedModel.Generate(IReadOnlyList&lt;int&gt;, GenerationConfig, BaseStreamer, Random)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_RecomputeCacheAtLength">PreTrainedModel.RecomputeCacheAtLength</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_Pacing">PreTrainedModel.Pacing</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GetLogitsProcessor_Doji_AI_Transformers_GenerationConfig_System_Int32_">PreTrainedModel.GetLogitsProcessor(GenerationConfig, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedModel.html#Doji_AI_Transformers_PreTrainedModel_GetStoppingCriteria_Doji_AI_Transformers_GenerationConfig_System_Int32_">PreTrainedModel.GetStoppingCriteria(GenerationConfig, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_Transformers_LlamaForCausalLM__ctor_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.#ctor*"></a>
+
+  <h3 id="Doji_AI_Transformers_LlamaForCausalLM__ctor_Doji_AI_ModelFile_Doji_AI_Transformers_PretrainedConfig_Doji_AI_Transformers_GenerationConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.#ctor(Doji.AI.ModelFile,Doji.AI.Transformers.PretrainedConfig,Doji.AI.Transformers.GenerationConfig,Unity.InferenceEngine.BackendType)">
+  LlamaForCausalLM(ModelFile, PretrainedConfig, GenerationConfig, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/Models/Llama/LlamaForCausalLM.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the model from an open .sentis file. The weights go from the file to the worker, so they are
+never in managed memory. The file can be disposed afterwards.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LlamaForCausalLM(ModelFile file, PretrainedConfig config, GenerationConfig generationConfig = null, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>file</code> <span class="xref">ModelFile</span></dt>
+    <dd></dd>
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></dt>
+    <dd></dd>
+    <dt><code>generationConfig</code> <a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_LlamaForCausalLM__ctor_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.#ctor*"></a>
+
+  <h3 id="Doji_AI_Transformers_LlamaForCausalLM__ctor_Unity_InferenceEngine_Model_Doji_AI_Transformers_PretrainedConfig_Doji_AI_Transformers_GenerationConfig_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.#ctor(Unity.InferenceEngine.Model,Doji.AI.Transformers.PretrainedConfig,Doji.AI.Transformers.GenerationConfig,Unity.InferenceEngine.BackendType)">
+  LlamaForCausalLM(Model, PretrainedConfig, GenerationConfig, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/Models/Llama/LlamaForCausalLM.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the model from a model in memory. On <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_GPUCompute">GPUCompute</a> its weights move to the
+GPU, so <code class="paramref">model</code> cannot create another worker afterwards.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LlamaForCausalLM(Model model, PretrainedConfig config, GenerationConfig generationConfig = null, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Model.html">Model</a></dt>
+    <dd></dd>
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Transformers.PretrainedConfig.html">PretrainedConfig</a></dt>
+    <dd></dd>
+    <dt><code>generationConfig</code> <a class="xref" href="Doji.AI.Transformers.GenerationConfig.html">GenerationConfig</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_Transformers_LlamaForCausalLM_FromGguf_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.FromGguf*"></a>
+
+  <h3 id="Doji_AI_Transformers_LlamaForCausalLM_FromGguf_System_String_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.FromGguf(System.String,Unity.InferenceEngine.BackendType)">
+  FromGguf(string, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/Models/Llama/LlamaForCausalLM.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model from a GGUF file of llama.cpp (architecture <code>llama</code>). The tensors stay in the file
+until the worker needs them. Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, K-quant (Q2_K to Q6_K), IQ1_S, IQ1_M, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ4_NL, IQ4_XS, MXFP4, TQ1_0 and TQ2_0 weights stay quantized on the device, F32 tensors
+stay float32, and other types become float16.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LlamaForCausalLM FromGguf(string path, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_LlamaForCausalLM_FromPretrained_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.FromPretrained*"></a>
+
+  <h3 id="Doji_AI_Transformers_LlamaForCausalLM_FromPretrained_System_String_Unity_InferenceEngine_BackendType_System_String_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.FromPretrained(System.String,Unity.InferenceEngine.BackendType,System.String)">
+  FromPretrained(string, BackendType, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/Models/Llama/LlamaForCausalLM.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a pretrained model through AI Model Hub without waiting. Works in the Editor and for bundled
+or already downloaded models on Windows, macOS, Linux, and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static LlamaForCausalLM FromPretrained(string modelId, BackendType backend = BackendType.GPUCompute, string ggufFile = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+    <dt><code>ggufFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A GGUF file of llama.cpp in the repository, as transformers' <code>gguf_file</code>. The
+model then loads from that file, as <a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html#Doji_AI_Transformers_LlamaForCausalLM_FromGguf_System_String_Unity_InferenceEngine_BackendType_">FromGguf(string, BackendType)</a> does, and not from <code>config.json</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_LlamaForCausalLM_FromPretrainedAsync_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.FromPretrainedAsync*"></a>
+
+  <h3 id="Doji_AI_Transformers_LlamaForCausalLM_FromPretrainedAsync_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_System_String_" data-uid="Doji.AI.Transformers.LlamaForCausalLM.FromPretrainedAsync(System.String,Unity.InferenceEngine.BackendType,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken,System.String)">
+  FromPretrainedAsync(string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/Models/Llama/LlamaForCausalLM.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a pretrained model through AI Model Hub. Works on every platform.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;LlamaForCausalLM&gt; FromPretrainedAsync(string modelId, BackendType backend = BackendType.GPUCompute, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default, string ggufFile = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+    <dt><code>ggufFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A GGUF file of llama.cpp in the repository, as transformers' <code>gguf_file</code>. The
+model then loads from that file, as <a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html#Doji_AI_Transformers_LlamaForCausalLM_FromGguf_System_String_Unity_InferenceEngine_BackendType_">FromGguf(string, BackendType)</a> does, and not from <code>config.json</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.Transformers.LlamaForCausalLM.html">LlamaForCausalLM</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

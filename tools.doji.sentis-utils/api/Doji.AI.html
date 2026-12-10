@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Doji.AI </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Doji.AI ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI">
+
+  <h1 id="Doji_AI" data-uid="Doji.AI" class="text-break">Namespace Doji.AI</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ArrayUtils.html">ArrayUtils</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.Attention.html">Attention</a></dt>
+      <dd><p>Attention that needs less memory: each attention of a model becomes one layer that never holds the scores of
+all queries. <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_Slice_Unity_InferenceEngine_Model_System_Int64_">Slice(Model, long)</a> computes them for a few queries at a time, like diffusers'
+<code>enable_attention_slicing</code>. <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_UseFlashAttention_Unity_InferenceEngine_Model_">UseFlashAttention(Model)</a> computes them in one GPU kernel that keeps them
+out of memory, like flash attention. The result is the same, apart from rounding.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.BlockQuant.html">BlockQuant</a></dt>
+      <dd><p>Linear and embedding weights that stay in quantized blocks on the device. A <code>BlockQuantMatMul</code> or
+<code>BlockQuantGather</code> layer reads the blocks directly, so the weight takes the memory of its blocks only.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ExternalWeights.html">ExternalWeights</a></dt>
+      <dd><p>Weights of a <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a> whose data comes from an <a class="xref" href="Doji.AI.IWeightSource.html">IWeightSource</a> instead of
+managed arrays. Build the graph with <a class="xref" href="Doji.AI.ExternalWeights.html#Doji_AI_ExternalWeights_Add_System_String_Unity_InferenceEngine_DataType_Unity_InferenceEngine_TensorShape_">Add(string, DataType, TensorShape)</a> for each weight, then <a class="xref" href="Doji.AI.ExternalWeights.html#Doji_AI_ExternalWeights_Compile">Compile()</a> it to a
+<a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a>, which reads each weight from the source when it creates a worker.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.FunctionalReshape.html">FunctionalReshape</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.HalfPrecision.html">HalfPrecision</a></dt>
+      <dd><p>Inputs and outputs of a model in float16 (<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.DataType.html#Unity_InferenceEngine_DataType_Short">Short</a>), which take half the memory of float32.
+For example, the KV cache of a language model, which the model reads as inputs and writes as outputs, can stay
+in float16 between runs, as transformers and llama.cpp keep the cache of a float16 model in float16.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.LinearAttention.html">LinearAttention</a></dt>
+      <dd><p>Linear attention operators for models built with the functional API of Inference Engine.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a></dt>
+      <dd><p>An open .sentis file whose weights stay in the file until a worker needs them, or a model whose weights come
+from an <a class="xref" href="Doji.AI.IWeightSource.html">IWeightSource</a> (see <a class="xref" href="Doji.AI.ExternalWeights.html">ExternalWeights</a>). On
+<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_GPUCompute">GPUCompute</a> and <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.BackendType.html#Unity_InferenceEngine_BackendType_CPU">CPU</a>, <a class="xref" href="Doji.AI.ModelFile.html#Doji_AI_ModelFile_CreateWorker_Unity_InferenceEngine_BackendType_">CreateWorker(BackendType)</a> reads each
+weight into native memory, and uploads it to the GPU, so the weights are never in managed memory. The file stays open until the handle is disposed, so on
+Windows it cannot be deleted or moved meanwhile. A uint8 embedding table dequantizes only the rows it reads, as
+<a class="xref" href="Doji.AI.QuantizedGather.html#Doji_AI_QuantizedGather_Fuse_Unity_InferenceEngine_Model_">Fuse(Model)</a> does.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ModelFile.StreamingWorker.html">ModelFile.StreamingWorker</a></dt>
+      <dd><p>A GPU worker that uploads each weight before the first layer that reads it, and frees it after the last
+one, so the GPU holds the weights of a few layers at a time. Each run reads all weights again, from the
+file, the <a class="xref" href="Doji.AI.IWeightSource.html">IWeightSource</a>, or the copy in memory (<a class="xref" href="Doji.AI.ModelFile.html#Doji_AI_ModelFile_KeepWeightsInMemory">KeepWeightsInMemory</a>).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.QuantizedGather.html">QuantizedGather</a></dt>
+      <dd><p>Gathers the rows of a uint8 weight before it dequantizes them. A quantized embedding table is a
+DequantizeUint8 layer followed by a Gather, which turns the whole table into float32 to read a few rows of it:
+for the embeddings of Qwen3 4B, that is 1.6 GB. The result is the same.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.Readbacks.html">Readbacks</a></dt>
+      <dd><p>Removes the GPU readbacks of small CPU tensors from a model, for example of a sequence length that a model
+computes from the shape of an input.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.SentisUtils.html">SentisUtils</a></dt>
+      <dd><p>Extends Ops class with not-yet implemented operators
+and some overloads for more convenience.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.Tensors.html">Tensors</a></dt>
+      <dd><p>Creates tensors on a device.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.WorkerScheduling.html">WorkerScheduling</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.WorkerUtils.html">WorkerUtils</a></dt>
+      <dd></dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.IWeightSource.html">IWeightSource</a></dt>
+      <dd><p>Gives the data of the weights of a model built with <a class="xref" href="Doji.AI.ExternalWeights.html">ExternalWeights</a>, for example from a file
+format that Inference Engine does not read. A <a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a> asks for each weight when it needs it,
+and disposes the source with itself when the source is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.IWeights.html">IWeights</a></dt>
+      <dd><p>The tensors of a weights file as weights of a <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a>, whatever the file format
+(for example GGUF or safetensors). A model builder written against this interface loads from every format that
+implements it. Tensor names are those of the file: a builder maps them itself.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+      <dd><p>The block formats of <a class="xref" href="Doji.AI.BlockQuant.html">BlockQuant</a>. They hold the values of the ggml types of the same name (the
+types of GGUF files).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.CoordTransformMode.html">CoordTransformMode</a></dt>
+      <dd><p>Options for how to transform between the coordinate in the output tensor and the coordinate in the input tensor in <code>Resize</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.DepthToSpaceMode.html">DepthToSpaceMode</a></dt>
+      <dd><p>Options for the ordering of the elements in <code>DepthToSpace</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.InterpolationMode.html">InterpolationMode</a></dt>
+      <dd><p>Options for the interpolation mode to use for <code>Resize</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.NearestMode.html">NearestMode</a></dt>
+      <dd><p>Options for how to sample the nearest element in <code>Resize</code> when using <code>InterpolationMode.NearestMode</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.PadMode.html">PadMode</a></dt>
+      <dd><p>Options for the padding values for <code>Pad</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.PaddingMode.html">PaddingMode</a></dt>
+      <dd><p>Padding mode for outside grid values.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.ScaleMode.html">ScaleMode</a></dt>
+      <dd><p>Options for the scaling mode to use for <code>Resize</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.AI.TriluMode.html">TriluMode</a></dt>
+      <dd><p>Options for which part of the input matrix to retain in <code>Trilu</code>.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

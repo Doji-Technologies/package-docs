@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Doji.ONNX </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Doji.ONNX ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.doji-tech.com/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.ONNX">
+
+  <h1 id="Doji_ONNX" data-uid="Doji.ONNX" class="text-break">Namespace Doji.ONNX</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.AttributeProto.html">AttributeProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.AttributeProto.Types.html">AttributeProto.Types</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.DeviceConfigurationProto.html">DeviceConfigurationProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.FunctionProto.html">FunctionProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.GraphProto.html">GraphProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.IntIntListEntryProto.html">IntIntListEntryProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ModelProto.html">ModelProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.NodeDeviceConfigurationProto.html">NodeDeviceConfigurationProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.NodeProto.html">NodeProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxExternalDataReader.html">OnnxExternalDataReader</a></dt>
+      <dd><p>Reads external tensor data for one model. Each external file is validated
+and opened once, then reused for every tensor stored in it. Dispose the
+reader to close the files. Not thread-safe: use one reader per thread.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxModelData.html">OnnxModelData</a></dt>
+      <dd><p>Managed model metadata with deferred, borrowed tensor data. Use it when tensor
+bytes should go straight to their final storage instead of into TensorProto lists.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxModelDimension.html">OnnxModelDimension</a></dt>
+      <dd><p>One dimension of an ONNX input shape.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxModelInputSignature.html">OnnxModelInputSignature</a></dt>
+      <dd><p>One tensor input of an ONNX graph.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxModelSignature.html">OnnxModelSignature</a></dt>
+      <dd><p>The runtime inputs of an ONNX graph, as read by <a class="xref" href="Doji.ONNX.OnnxModelSignatureReader.html">OnnxModelSignatureReader</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxModelSignatureReader.html">OnnxModelSignatureReader</a></dt>
+      <dd><p>Reads the graph inputs, weight sizes, and operator types of an ONNX model without loading
+weights or node payloads.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxTensorData.html">OnnxTensorData</a></dt>
+      <dd><p>The deferred data of one TensorProto. Decoded data uses the raw_data layout:
+row-major elements, little-endian, 4-bit types packed two per byte.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OnnxWeightBytes.html">OnnxWeightBytes</a></dt>
+      <dd><p>The total initializer size of one data type.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OperatorSetIdProto.html">OperatorSetIdProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ProtoBytesExtensions.html">ProtoBytesExtensions</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ProtoReader.html">ProtoReader</a></dt>
+      <dd><p>Reads protobuf wire-format primitives from a stream.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ShardedDimProto.html">ShardedDimProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ShardingSpecProto.html">ShardingSpecProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.SimpleShardedDimProto.html">SimpleShardedDimProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.SparseTensorProto.html">SparseTensorProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.StringStringEntryProto.html">StringStringEntryProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorAnnotation.html">TensorAnnotation</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorProto.html">TensorProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorProto.Types.html">TensorProto.Types</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorProto.Types.Segment.html">TensorProto.Types.Segment</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorShapeProto.html">TensorShapeProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorShapeProto.Types.html">TensorShapeProto.Types</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorShapeProto.Types.Dimension.html">TensorShapeProto.Types.Dimension</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TrainingInfoProto.html">TrainingInfoProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.html">TypeProto</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.Types.html">TypeProto.Types</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.Types.Map.html">TypeProto.Types.Map</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.Types.Optional.html">TypeProto.Types.Optional</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.Types.Sequence.html">TypeProto.Types.Sequence</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.Types.SparseTensor.html">TypeProto.Types.SparseTensor</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.Types.Tensor.html">TypeProto.Types.Tensor</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ValueInfoProto.html">ValueInfoProto</a></dt>
+      <dd></dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.ExternalTensorRange.html">ExternalTensorRange</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorPayloadRange.html">TensorPayloadRange</a></dt>
+      <dd><p>A length-delimited payload excludes its prefix; scalar payloads exclude the field tag.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.AttributeProto.Types.AttributeType.html">AttributeProto.Types.AttributeType</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.OperatorStatus.html">OperatorStatus</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.SimpleShardedDimProto.DimOneofCase.html">SimpleShardedDimProto.DimOneofCase</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorProto.Types.DataLocation.html">TensorProto.Types.DataLocation</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorProto.Types.DataType.html">TensorProto.Types.DataType</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TensorShapeProto.Types.Dimension.ValueOneofCase.html">TensorShapeProto.Types.Dimension.ValueOneofCase</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.TypeProto.ValueOneofCase.html">TypeProto.ValueOneofCase</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Doji.ONNX.Version.html">Version</a></dt>
+      <dd></dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Getting started </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting started ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.downloads/blob/master/docs/manual/getting-started.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.downloads">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<h2 id="installation">Installation</h2>
+<p>Download Utils is published on OpenUPM. Add a scoped registry for <code>tools.doji</code>
+to <code>Packages/manifest.json</code>, then add the package:</p>
+<pre><code class="lang-json">{
+  &quot;scopedRegistries&quot;: [
+    {
+      &quot;name&quot;: &quot;OpenUPM&quot;,
+      &quot;url&quot;: &quot;https://package.openupm.com&quot;,
+      &quot;scopes&quot;: [ &quot;tools.doji&quot; ]
+    }
+  ],
+  &quot;dependencies&quot;: {
+    &quot;tools.doji.downloads&quot;: &quot;1.0.0&quot;
+  }
+}
+</code></pre>
+<p>Download Utils requires Unity 6000.3 LTS or later. Its only dependency,
+Newtonsoft JSON (<code>com.unity.nuget.newtonsoft-json</code>), is installed by Package
+Manager.</p>
+<p>If you build a package on top of Download Utils, add <code>tools.doji.downloads</code> to
+the <code>dependencies</code> of your own <code>package.json</code> instead.</p>
+<h2 id="your-first-download">Your first download</h2>
+<p><code>ResumableDownloader</code> downloads one URL to one file. Call it from the Unity main
+thread, for example from an Editor menu item:</p>
+<pre><code class="lang-csharp">using System;
+using System.Threading;
+using Doji.Downloads;
+using UnityEditor;
+using UnityEngine;
+
+static class DownloadExample
+{
+    [MenuItem(&quot;Tools/Download Example&quot;)]
+    static async void Download()
+    {
+        var progress = new Progress&lt;DownloadProgress&gt;(value =&gt;
+            Debug.Log($&quot;{value.DownloadedBytes} of {value.TotalBytes} bytes&quot;));
+
+        try
+        {
+            await new ResumableDownloader().DownloadFileAsync(
+                &quot;https://example.com/model.onnx&quot;,
+                &quot;Library/DownloadExample/model.onnx&quot;,
+                expectedSizeInBytes: null,
+                progress,
+                CancellationToken.None);
+            Debug.Log(&quot;Done&quot;);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError(exception.Message);
+        }
+    }
+}
+</code></pre>
+<p>While the file downloads, two extra files sit next to the target:</p>
+<ul>
+<li><code>model.onnx.downloading</code>: the bytes received so far</li>
+<li><code>model.onnx.downloading.json</code>: what the server said about the file, used to
+resume safely</li>
+</ul>
+<p>Stop the download, or disconnect the network, and run the menu item again: the
+download continues where it stopped. When it is complete, both files are
+replaced by <code>model.onnx</code>.</p>
+<div class="TIP">
+<h5>Tip</h5>
+<p>Download into <code>Library/</code> or a folder outside <code>Assets/</code>. Inside <code>Assets/</code>,
+Unity imports the partial files while they grow.</p>
+</div>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="downloading-files.html">Downloading files</a>: sizes, errors, cancellation and
+locks.</li>
+<li><a href="editor-operations.html">Persistent Editor operations</a>: download a list of
+files in the background and continue after a domain reload.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

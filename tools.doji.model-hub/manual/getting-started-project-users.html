@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>For Unity Project Users </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="For Unity Project Users ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/blob/master/docs/manual/getting-started-project-users.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="for-unity-project-users">For Unity Project Users</h1>
+
+<p>You never download AI models by hand. Packages and code say which models they need. AI Model Hub asks you once, downloads the models from Hugging Face, and converts them for Unity Inference Engine (Sentis). Then your code loads them by name.</p>
+<p>This page shows the windows you will see, when they open, and what to click.</p>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>When</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#when-you-open-a-project-that-needs-models">Setup prompt</a></td>
+<td>You open a project whose packages need models</td>
+<td>Click <strong>Download &amp; Convert All</strong></td>
+</tr>
+<tr>
+<td><a href="#when-code-loads-a-model-the-project-does-not-have">Load prompt</a></td>
+<td>Code loads a model the project does not have yet</td>
+<td>Click <strong>Add to Project and Download</strong></td>
+</tr>
+<tr>
+<td><a href="#model-hub-all-models-in-one-place">Model Hub</a></td>
+<td>You open <code>Window &gt; AI Model Hub</code></td>
+<td>Check status, add optional models, choose how builds get models</td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-you-open-a-project-that-needs-models">When you open a project that needs models</h2>
+<p><img src="../images/manual/setup-prompt.webp" alt="Setup prompt titled &quot;This project needs 4 AI models&quot;. Each row shows a model, the package that needs it, a Model card link, a license link, and the download size. The buttons are Later, Open Model Hub, and Download &amp; Convert All · 149.9 MB."></p>
+<p>You installed a package that uses AI models, or you opened a project that a teammate set up. AI Model Hub lists the models that are not on this machine yet.</p>
+<ol>
+<li>Check the <strong>License</strong> of each model.</li>
+<li>Click <strong>Download &amp; Convert All</strong>. Model Hub opens and shows the progress.</li>
+</ol>
+<p>The size on the button is the total download. Converting large models takes CPU, memory, and some minutes.</p>
+<p><strong>Later</strong> closes the prompt. It opens again in the next Editor session. Models that another project on this machine already downloaded and converted need no click: AI Model Hub sets them up by itself.</p>
+<h2 id="when-code-loads-a-model-the-project-does-not-have">When code loads a model the project does not have</h2>
+<p><img src="../images/manual/load-prompt-add.webp" alt="Load prompt titled &quot;Add AI models to this project?&quot;. One card shows onnx-community/depth-anything-v2-small with 1 file · 94.5 MB · onnx/model.onnx. The buttons are Cancel, Open in AI Model Hub, and Add to Project and Download · 94.5 MB."></p>
+<p>You pasted a code snippet, or you use a sample, that loads a model by its Hugging Face id:</p>
+<pre><code class="lang-csharp">Model model = await Hub.LoadModelAsync(&quot;onnx-community/depth-anything-v2-small&quot;, &quot;onnx/model.onnx&quot;);
+</code></pre>
+<p>The first time this runs in the Editor, AI Model Hub asks before it downloads anything. The card shows the model, the files the code asked for, and the download size.</p>
+<ul>
+<li>Click <strong>Add to Project and Download</strong>. The code continues when the download is done.</li>
+<li>Commit <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>. It now lists the model, so your teammates and your builds get the same files.</li>
+<li><strong>Cancel</strong> stops the load with an error. The prompt does not ask again for that model until you restart the Editor.</li>
+</ul>
+<p><code>Hub.LoadModelAsync</code> waits for the download. <code>Hub.LoadModel</code> cannot wait: it opens the prompt and fails at once. Run it again when the download is done.</p>
+<h3 id="several-models-at-once">Several models at once</h3>
+<p><img src="../images/manual/load-prompt-several.webp" alt="Load prompt with two cards: onnx-community/whisper-tiny with 3 files, 146.7 MB, and onnx-community/Kokoro-82M-v1.0-ONNX with 1 file, 310.5 MB. The primary button says Add to Project and Download · 457.1 MB."></p>
+<p>Some code needs more than one file or model, for example speech recognition and speech output together. It asks once for all of them, with one card per model and the total size on the button.</p>
+<h3 id="when-the-code-names-no-files">When the code names no files</h3>
+<p><img src="../images/manual/load-prompt-choose-files.webp" alt="Load prompt card for onnx-community/depth-anything-v2-small that says &quot;Choose the files to use&quot;, with a Choose Files… button. The primary button is disabled."></p>
+<p>Code such as <code>Hub.FromPretrained(&quot;onnx-community/depth-anything-v2-small&quot;)</code> names a model, but no files. A model on Hugging Face often has many variants. Click <strong>Choose Files…</strong> and check the files to use. Then click <strong>Add to Project and Download</strong>.</p>
+<h3 id="when-a-package-offers-an-optional-model">When a package offers an optional model</h3>
+<p><img src="../images/manual/load-prompt-optional.webp" alt="Load prompt card for julienkay/sentis-MiDaS with 1 file · onnx/midas_v21_small_256.onnx. The primary button says Add to Project."></p>
+<p>A package can offer extra models that it does not download for every project, for example larger, more accurate variants. They show in Model Hub as <strong>Available</strong>, with their size. When your code uses one, the prompt asks to add it. The package already says which files it needs, so there is nothing to choose.</p>
+<p>The button says <strong>Add to Project</strong> without a size when the files are already on this machine.</p>
+<h3 id="when-you-develop-a-package">When you develop a package</h3>
+<p><img src="../images/manual/load-prompt-package.webp" alt="Load prompt card with an Add to field set to Depth Estimation (com.example.depth). The primary button says Add to Package and Download · 47.3 MB."></p>
+<p>When the code of a package in your project's <code>Packages</code> folder loads a file that its manifest does not list, the prompt shows <strong>Add to</strong>. Choose the package to ship the model with it, or <strong>This project</strong>. See <a href="getting-started-package-maintainers.html">For Package Maintainers</a>.</p>
+<h2 id="model-hub-all-models-in-one-place">Model Hub: all models in one place</h2>
+<p><img src="../images/manual/model-hub-overview.webp" alt="Model Hub window. The sidebar shows In Project with 4 models and Model Cache. The list shows four Ready models. The details of sentis-midas show the model ID, files, download size, format, In this project, the In builds setting, and the two manifests that use the model."></p>
+<p>Open <code>Window &gt; AI Model Hub</code> to see every model this project uses:</p>
+<ul>
+<li><strong>Needs action</strong> lists models to download or convert, each with its button and size.</li>
+<li><strong>Ready</strong> lists models your code can load now.</li>
+<li><strong>Available</strong> lists optional models of your packages. Click <strong>Add</strong> to use one, and <strong>Remove</strong> to stop using it.</li>
+<li><strong>In builds</strong> chooses how players get the model. See <a href="#builds">Builds</a>.</li>
+</ul>
+<p>Downloads and converted models are shared by every Unity project on your machine, and by Python tools that use the Hugging Face cache. A model downloads once. Nothing is written into <code>Assets</code>. To move the folders, open <code>Preferences &gt; Doji &gt; AI &gt; AI Model Hub</code>.</p>
+<p>See <a href="editor-surfaces.html">Editor Surfaces</a> for every button.</p>
+<h2 id="builds">Builds</h2>
+<p>A build includes every model the project uses, in one of two ways:</p>
+<ul>
+<li><strong>Bundle in the build</strong> (default): the player contains the model.</li>
+<li><strong>Download at runtime</strong>: the player downloads the model from Hugging Face the first time it loads it, at the version you tested.</li>
+</ul>
+<p>Set the default in <code>Project Settings &gt; Doji &gt; AI &gt; AI Model Hub &gt; In builds</code>, and change it per model in Model Hub. A build never downloads: when a model is not downloaded yet, the build stops and lists it. Click <strong>Download</strong> in Model Hub, then build again.</p>
+<h2 id="when-a-load-fails-without-a-prompt">When a load fails without a prompt</h2>
+<p>Players and batch mode, for example CI, never show a prompt. A load of a model that no manifest lists fails with an error that names the entry to add:</p>
+<pre><code class="lang-text">AI Model Hub has no model 'onnx-community/depth-anything-v2-small'. Add it to a manifest, for example the
+project manifest in Project Settings &gt; AI Model Hub: { &quot;id&quot;: &quot;onnx-community/depth-anything-v2-small&quot;,
+&quot;files&quot;: [ { &quot;path&quot;: &quot;onnx/model.onnx&quot; } ] }. Then download it in Window &gt; AI Model Hub, or with
+`unity command model_hub_sync`, and build the player again.
+</code></pre>
+<p>Load the model once in the Editor, and the prompt adds it for you. Or click <strong>+ Add Model</strong> in Model Hub.</p>
+<h2 id="commit-these-files">Commit these files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code></td>
+<td>The models and optional files this project uses</td>
+</tr>
+<tr>
+<td><code>ProjectSettings/Doji.AI.ModelHubSettings.asset</code></td>
+<td>How builds get each model, and changed conversion settings</td>
+</tr>
+</tbody>
+</table>
+<p>Do not commit downloaded or converted models. They live outside the project.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="editor-surfaces.html">Editor Surfaces</a>: every window and button.</li>
+<li><a href="import-cache-runtime.html">Setup, Cache, and Runtime Loading</a>: the runtime API, folders, and builds.</li>
+<li><a href="command-line.html">Command Line and CI</a>: set up models in CI.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

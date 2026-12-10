@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Getting started </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting started ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.midas/blob/master/docs/manual/getting-started.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.doji-tech.com/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<p>This page will cover the basics of using the Midas package.</p>
+<h2 id="get-the-models">Get The Models</h2>
+<p>The package does not contain model files. It loads them from the Hugging Face repository
+<a href="https://huggingface.co/julienkay/sentis-MiDaS">julienkay/sentis-MiDaS</a> through AI Model Hub
+(<code>tools.doji.model-hub</code>), which Package Manager installs with the package.</p>
+<ol>
+<li>Open <code>Window &gt; AI Model Hub</code>.</li>
+<li>Select <code>julienkay/sentis-MiDaS</code>. <code>midas_v21_small_256</code> is always included. Turn on the other models you
+want to use under <strong>Optional files</strong>.</li>
+<li>Click <strong>Download &amp; Import</strong>.</li>
+</ol>
+<p>Builds bundle the imported models by default. To download them in the player instead, see the
+<a href="https://docs.doji-tech.com/tools.doji.model-hub/manual/getting-started-project-users.html">AI Model Hub manual</a>. A player that downloads ONNX models also needs the ONNX Model Loader
+package (<code>tools.doji.onnx-model-loader</code>) to convert them.</p>
+<h2 id="basic-usage">Basic Usage</h2>
+<p>To start, create a 'Midas' instance. <code>FromPretrainedAsync</code> works on every platform, also when the model is
+downloaded at runtime:</p>
+<pre><code class="lang-CSharp">Midas midas = await Midas.FromPretrainedAsync();
+</code></pre>
+<p><code>FromPretrained</code> loads the model without waiting. It works in the Editor and for bundled models on Windows,
+macOS, Linux and iOS:</p>
+<pre><code class="lang-CSharp">var midas = Midas.FromPretrained();
+</code></pre>
+<p>Then you can pass in a Texture2D to @Doji.AI.Depth.Midas.EstimateDepth(Texture,System.Boolean)</p>
+<pre><code class="lang-CSharp">// Estimate depth from an input texture
+midas.EstimateDepth(inputImage);
+RenderTexture predictedDepth = midas.Result;
+
+// ... use predictedDepth as needed
+</code></pre>
+<p>Finally, when you're done you should call 'Dispose()' to properly free up native memory resources.</p>
+<pre><code class="lang-CSharp">midas.Dispose();
+</code></pre>
+<p>You can reuse the same 'Midas' instance for multiple inferences. But if you only need it once, you might want to use the 'using' statement, so you don't need to worry about disposing it:</p>
+<pre><code class="lang-CSharp">using (Midas midas = Midas.FromPretrained()) {
+    // your code
+}
+</code></pre>
+<p>A simple example on how to use the library can also be found in the 'Basic Sample' that can be imported via the Package Manager.</p>
+<h2 id="choosing-a-model">Choosing a Model</h2>
+<p>The default model, <code>Midas.DefaultModel</code>, is MiDaS v2.1 Small. Pass the path of another model in
+the <a href="https://huggingface.co/julienkay/sentis-MiDaS">julienkay/sentis-MiDaS</a> repository to load it. The project
+must include it in <code>Window &gt; AI Model Hub</code>:</p>
+<pre><code class="lang-CSharp">var midas = await Midas.FromPretrainedAsync(&quot;onnx/dpt_beit_large_384.onnx&quot;);
+</code></pre>
+<p>To let users pick a model in the Inspector, add a <code>HubModelReference</code> field with the <code>HubModel</code> attribute. The
+dropdown lists the MiDaS models, and marks the ones the project does not include yet:</p>
+<pre><code class="lang-CSharp">[HubModel(typeof(Midas))]
+public HubModelReference Model = Midas.DefaultModel;
+
+private async void Start() {
+    _midas = await Midas.FromPretrainedAsync(Model);
+}
+</code></pre>
+<p>The samples use this field. <code>Hub.GetModelFilesAsync(Midas.PackageId)</code> lists the same models at runtime, for
+example for a settings menu.</p>
+<h3 id="using-your-own-model">Using your own model</h3>
+<p>MiDaS also loads models that do not come through AI Model Hub:</p>
+<pre><code class="lang-CSharp">var fromFile  = await Midas.FromPretrainedAsync(Path.Combine(Application.persistentDataPath, &quot;depth.onnx&quot;));
+var fromAsset = new Midas(myModelAsset);
+var fromModel = new Midas(ModelLoader.Load(path));
+</code></pre>
+<p>A path to a file loads that file: <code>.sentis</code> files directly, <code>.onnx</code> files after conversion. Converting ONNX files
+in a player needs the ONNX Model Loader package (<code>tools.doji.onnx-model-loader</code>). The input size comes from the
+model, so a MiDaS model you converted yourself works too.</p>
+<p>Note, that different models can have different output sizes, so the size of the predicted depth map depends on
+the model.</p>
+<p>For more information on available models and when to use which, see the <a href="models.html">Models</a> page.</p>
+<h2 id="choosing-a-backend">Choosing a Backend</h2>
+<p>Use the Backend property to set the desired backend for model execution (GPUCompute by default).
+Changing the backend creates a new worker for the loaded model.</p>
+<pre><code class="lang-CSharp">midas.Backend = BackendType.CPU;
+</code></pre>
+<h2 id="normalizing-depth">Normalizing Depth</h2>
+<p>Set the NormalizeDepth property to true if you want to normalize the estimated depth values between 0 and 1. This is mainly useful for visualization.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

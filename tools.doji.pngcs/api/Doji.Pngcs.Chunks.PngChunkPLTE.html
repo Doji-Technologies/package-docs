@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PngChunkPLTE </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PngChunkPLTE ">
+      
+      <meta name="description" content="PLTE Palette chunk: this is the only optional critical chunk http://www.w3.org/TR/PNG/#11PLTE">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.pngcs/new/master/apiSpec/new?filename=Doji_Pngcs_Chunks_PngChunkPLTE.md&amp;value=---%0Auid%3A%20Doji.Pngcs.Chunks.PngChunkPLTE%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.Pngcs.Chunks.PngChunkPLTE">
+
+
+
+  <h1 id="Doji_Pngcs_Chunks_PngChunkPLTE" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE" class="text-break">
+Class PngChunkPLTE  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L10"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a>.<a class="xref" href="Doji.Pngcs.Chunks.html">Chunks</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>PLTE Palette chunk: this is the only optional critical chunk</p>
+<p><a href="http://www.w3.org/TR/PNG/#11PLTE">http://www.w3.org/TR/PNG/#11PLTE</a></p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PngChunkPLTE : PngChunkSingle</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></div>
+      <div><a class="xref" href="Doji.Pngcs.Chunks.PngChunkSingle.html">PngChunkSingle</a></div>
+      <div><span class="xref">PngChunkPLTE</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunkSingle.html#Doji_Pngcs_Chunks_PngChunkSingle_AllowsMultiple">PngChunkSingle.AllowsMultiple()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunkSingle.html#Doji_Pngcs_Chunks_PngChunkSingle_GetHashCode">PngChunkSingle.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunkSingle.html#Doji_Pngcs_Chunks_PngChunkSingle_Equals_System_Object_">PngChunkSingle.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Id">PngChunk.Id</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Crit">PngChunk.Crit</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Pub">PngChunk.Pub</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Safe">PngChunk.Safe</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ImgInfo">PngChunk.ImgInfo</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Priority">PngChunk.Priority</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ChunkGroup">PngChunk.ChunkGroup</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Length">PngChunk.Length</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_Offset">PngChunk.Offset</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_FactoryRegister_System_String_System_Type_">PngChunk.FactoryRegister(string, Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_createEmptyChunk_System_Int32_System_Boolean_">PngChunk.createEmptyChunk(int, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_CloneChunk__1___0_Doji_Pngcs_ImageInfo_">PngChunk.CloneChunk&lt;T&gt;(T, ImageInfo)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html#Doji_Pngcs_Chunks_PngChunk_ToString">PngChunk.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE__ctor_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.#ctor*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE__ctor_Doji_Pngcs_ImageInfo_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.#ctor(Doji.Pngcs.ImageInfo)">
+  PngChunkPLTE(ImageInfo)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PngChunkPLTE(ImageInfo info)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>info</code> <a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_ID" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.ID">
+  ID
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string ID = &quot;PLTE&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_CloneDataFromRead_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.CloneDataFromRead*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_CloneDataFromRead_Doji_Pngcs_Chunks_PngChunk_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.CloneDataFromRead(Doji.Pngcs.Chunks.PngChunk)">
+  CloneDataFromRead(PngChunk)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to make a copy (normally deep) from other chunk</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void CloneDataFromRead(PngChunk other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_CreateRawChunk_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.CreateRawChunk*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_CreateRawChunk" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.CreateRawChunk">
+  CreateRawChunk()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serialization. Creates a Raw chunk, ready for write, from this chunk content</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override ChunkRaw CreateRawChunk()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Chunks.ChunkRaw.html">ChunkRaw</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_GetEntry_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetEntry*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_GetEntry_System_Int32_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetEntry(System.Int32)">
+  GetEntry(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>as packed RGB8</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetEntry(int n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_GetEntryRgb_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetEntryRgb*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_GetEntryRgb_System_Int32_System_Int32___" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetEntryRgb(System.Int32,System.Int32[])">
+  GetEntryRgb(int, int[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>shortcut: GetEntryRgb(index, int[] rgb, 0)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetEntryRgb(int n, int[] rgb)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>rgb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_GetEntryRgb_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetEntryRgb*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_GetEntryRgb_System_Int32_System_Int32___System_Int32_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetEntryRgb(System.Int32,System.Int32[],System.Int32)">
+  GetEntryRgb(int, int[], int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets n'th entry, filling 3 positions of given array, at given offset</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetEntryRgb(int index, int[] rgb, int offset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>rgb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+    <dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_GetNentries_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetNentries*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_GetNentries" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetNentries">
+  GetNentries()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetNentries()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_GetOrderingConstraint_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetOrderingConstraint*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_GetOrderingConstraint" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.GetOrderingConstraint">
+  GetOrderingConstraint()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get ordering constrain</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override PngChunk.ChunkOrderingConstraint GetOrderingConstraint()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.Chunks.PngChunk.html">PngChunk</a>.<a class="xref" href="Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint.html">ChunkOrderingConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_MinBitDepth_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.MinBitDepth*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_MinBitDepth" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.MinBitDepth">
+  MinBitDepth()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>minimum allowed bit depth, given palette size</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MinBitDepth()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>1-2-4-8</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_ParseFromRaw_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.ParseFromRaw*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_ParseFromRaw_Doji_Pngcs_Chunks_ChunkRaw_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.ParseFromRaw(Doji.Pngcs.Chunks.ChunkRaw)">
+  ParseFromRaw(ChunkRaw)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deserialization. Given a Raw chunk, just rad, fills this chunk content</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void ParseFromRaw(ChunkRaw chunk)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>chunk</code> <a class="xref" href="Doji.Pngcs.Chunks.ChunkRaw.html">ChunkRaw</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_SetEntry_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.SetEntry*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_SetEntry_System_Int32_System_Int32_System_Int32_System_Int32_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.SetEntry(System.Int32,System.Int32,System.Int32,System.Int32)">
+  SetEntry(int, int, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetEntry(int n, int r, int g, int b)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>g</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_Chunks_PngChunkPLTE_SetNentries_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.SetNentries*"></a>
+
+  <h3 id="Doji_Pngcs_Chunks_PngChunkPLTE_SetNentries_System_Int32_" data-uid="Doji.Pngcs.Chunks.PngChunkPLTE.SetNentries(System.Int32)">
+  SetNentries(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/Chunks/PngChunkPLTE.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Also allocates array</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetNentries(int nentries)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>nentries</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>1-256</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

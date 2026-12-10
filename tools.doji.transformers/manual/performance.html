@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Performance </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Performance ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.transformers/blob/master/docs/manual/performance.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="performance">Performance</h1>
+
+<p>These measurements come from one machine. They are examples, not guarantees: your numbers depend on the GPU, the graphics API and the Unity version.</p>
+<p>Rough numbers for greedy generation in Play mode with one frame after each token, as the sample runs. Each model generates 64 tokens after a short chat prompt.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Tokens/s<br>D3D12 / D3D11</th>
+<th>Peak VRAM<br>D3D12 / D3D11</th>
+<th>Peak RAM<br>D3D12 / D3D11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/julienkay/SmolLM2-135M-Instruct-sentis-float16">SmolLM2-135M-Instruct-sentis-float16</a></td>
+<td>13.2 / 21.8</td>
+<td>0.5 / 0.5 GB</td>
+<td>+0.3 / +0.3 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/julienkay/SmolLM2-360M-Instruct-sentis-float16">SmolLM2-360M-Instruct-sentis-float16</a></td>
+<td>11.2 / 19.0</td>
+<td>1.1 / 1.0 GB</td>
+<td>+0.4 / +0.3 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/julienkay/SmolLM2-1.7B-Instruct-sentis-float16">SmolLM2-1.7B-Instruct-sentis-float16</a></td>
+<td>10.2 / 11.0</td>
+<td>4.0 / 4.0 GB</td>
+<td>+0.5 / +0.6 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/julienkay/Phi-3-mini-4k-instruct-sentis-uint8">Phi-3-mini-4k-instruct-sentis-uint8</a></td>
+<td>6.7 / 7.4</td>
+<td>4.4 / 4.5 GB</td>
+<td>+0.3 / +0.4 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/julienkay/Phi-3-mini-4k-instruct-sentis-float16">Phi-3-mini-4k-instruct-sentis-float16</a></td>
+<td>6.0 / 6.5</td>
+<td>7.8 / 7.7 GB</td>
+<td>+0.5 / +0.6 GB</td>
+</tr>
+</tbody>
+</table>
+<p>In a release Player (vSync on), <code>GenerateAsync</code> picks the tokens on the GPU and takes about one frame per token. 64 tokens after a short prompt, the second of two runs:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Greedy, tokens/s<br>D3D12 / D3D11</th>
+<th>Sampling, tokens/s<br>D3D12 / D3D11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SmolLM2-135M-Instruct-sentis-float16</td>
+<td>46.6 / 49.7</td>
+<td>37.7 / 37.9</td>
+</tr>
+<tr>
+<td>SmolLM2-1.7B-Instruct-sentis-float16</td>
+<td>16.0 / 12.1</td>
+<td>14.5 / 11.3</td>
+</tr>
+</tbody>
+</table>
+<p>Sampling uses temperature 0.7, top-k 50, top-p 0.9 and repetition penalty 1.1. The Play mode table above was measured before the sampling moved to the GPU, when each token took about 3 frames.</p>
+<p>A small model runs several steps per frame. <code>PreTrainedModel.Pacing</code> caps the main-thread time that <code>GenerateAsync</code> spends on scheduling steps per frame (<code>MaxMillisecondsPerFrame</code>, 4 ms by default). doji-tech/tiny-random-LlamaForCausalLM-onnx (2 layers), 512 greedy tokens in a release Player with vSync on:</p>
+<table>
+<thead>
+<tr>
+<th><code>MaxMillisecondsPerFrame</code></th>
+<th>D3D12</th>
+<th>D3D11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>60 tokens/s, 16.7 ms/frame</td>
+<td>60 tokens/s, 16.7 ms/frame</td>
+</tr>
+<tr>
+<td>4</td>
+<td>110 tokens/s, 16.7 ms/frame</td>
+<td>79 tokens/s, 16.7 ms/frame</td>
+</tr>
+<tr>
+<td>8</td>
+<td>153 tokens/s, 16.7 ms/frame</td>
+<td>170 tokens/s, 16.7 ms/frame</td>
+</tr>
+<tr>
+<td>16</td>
+<td>181 tokens/s, 18.2 ms/frame</td>
+<td>353 tokens/s, 17.5 ms/frame</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>SpreadStepsOverFrames</code>, a step that takes longer than a frame goes on in the next frames. 64 greedy tokens, vSync on, mean frame time:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Default pacing<br>D3D12 / D3D11</th>
+<th>Spread, 4 ms<br>D3D12 / D3D11</th>
+<th>Spread, 8 ms<br>D3D12 / D3D11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SmolLM2-135M-Instruct-sentis-float16</td>
+<td>48 / 49 tokens/s, 21 / 20 ms/frame</td>
+<td>11.1 / 10.8 tokens/s, 17.0 / 16.8 ms/frame</td>
+<td>23.9 / 22.7 tokens/s, 17.1 / 16.9 ms/frame</td>
+</tr>
+<tr>
+<td>SmolLM2-1.7B-Instruct-sentis-float16</td>
+<td>15.9 / 12.0 tokens/s, 63 / 83 ms/frame</td>
+<td>14.6 / 11.8 tokens/s, 20.1 / 21.7 ms/frame</td>
+<td>15.5 / 12.1 tokens/s, 32.4 / 39.4 ms/frame</td>
+</tr>
+</tbody>
+</table>
+<p>The budget is main-thread time. SmolLM2-1.7B does much more GPU work per step than CPU work, so its parts of 8 ms carry more GPU work than a frame. Single frames take longer than the mean: with SmolLM2-1.7B, the longest frame of a run was 83 / 129 ms at 4 ms and 136 / 162 ms at 8 ms. With SmolLM2-135M, it was 106 / 42 ms at 4 ms and 68 / 34 ms at 8 ms.</p>
+<p>Long prompts with Phi-3-mini-4k-instruct-sentis-float16, 4 new tokens after the prompt:</p>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>D3D12</th>
+<th>D3D11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1024 tokens</td>
+<td>3.6 tokens/s, 10.3 GB VRAM</td>
+<td>4.2 tokens/s, 9.4 GB VRAM</td>
+</tr>
+<tr>
+<td>2048 tokens</td>
+<td>2.1 tokens/s, 11.6 GB VRAM (at the limit of the GPU)</td>
+<td>3.0 tokens/s, 9.7 GB VRAM</td>
+</tr>
+<tr>
+<td>3072 tokens</td>
+<td>not run: 2048 tokens already fill the GPU</td>
+<td>2.2 tokens/s, 10.3 GB VRAM (11.5 GB peak)</td>
+</tr>
+</tbody>
+</table>
+<p>Loading Qwen3.5-0.8B with <code>BackendType.GPUCompute</code> in a headless Editor (PlayMode test), D3D12, warm file cache, 3 runs each. Load is the time to a model ready to generate. 32 greedy tokens after a short chat prompt, the second of two runs, compared with the tokens of transformers (float32):</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Load</th>
+<th>RAM after load</th>
+<th>VRAM after load</th>
+<th>32 tokens</th>
+<th>Same tokens as transformers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model.sentis</code>, float16 (<code>ModelFile</code>)</td>
+<td>1.9–2.0 s</td>
+<td>+1.5 GB</td>
+<td>1.9 GB</td>
+<td>2.1 s</td>
+<td>32 of 32</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF">Qwen3.5-0.8B-BF16.gguf</a> (<code>FromGguf</code>, float16 on the GPU, F16 kernels of BlockQuant)</td>
+<td>2.7–3.1 s</td>
+<td>+1.1 GB</td>
+<td>1.4 GB</td>
+<td>0.8–0.9 s</td>
+<td>32 of 32</td>
+</tr>
+<tr>
+<td>Qwen3.5-0.8B-BF16.gguf before the F16 kernels (float16 weights cast to float32 on each step)</td>
+<td>3.3 s (7.0 s first run)</td>
+<td>+1.5 GB</td>
+<td>1.9 GB</td>
+<td>1.7–1.8 s</td>
+<td>32 of 32</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF">Qwen3.5-0.8B-Q8_0.gguf</a> (<code>FromGguf</code>, Q8_0 on the GPU)</td>
+<td>1.6–1.7 s</td>
+<td>+0.6 GB</td>
+<td>0.8 GB</td>
+<td>0.8 s</td>
+<td>32 of 32</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF">Qwen3.5-0.8B-Q4_K_M.gguf</a> (<code>FromGguf</code>, Q4_K, Q5_K, Q6_K and Q8_0 on the GPU)</td>
+<td>1.5–1.9 s</td>
+<td>+0.5 GB</td>
+<td>0.5 GB</td>
+<td>0.7–0.8 s</td>
+<td>first 25 of 32</td>
+</tr>
+</tbody>
+</table>
+<p>Other GGUF files (Q8_0, <code>FromGguf</code>, <code>BackendType.GPUCompute</code>, D3D12), measured in a headless Editor (PlayMode test), 2 to 4 runs each. Decode is greedy after a short chat prompt. Prefill is the time to the first token of a longer prompt. The logits of the last prompt token are within 1e-4 of transformers with the same dequantized weights:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Load</th>
+<th>Decode</th>
+<th>Prefill, about 200 tokens</th>
+<th>Prefill, about 1070 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">qwen2.5-0.5b-instruct-q8_0.gguf</a></td>
+<td>2.8–3.0 s</td>
+<td>31–45 tokens/s</td>
+<td>1140–1180 tokens/s</td>
+<td>930–1000 tokens/s</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF">Llama-3.2-1B-Instruct-Q8_0.gguf</a></td>
+<td>3.6–3.8 s</td>
+<td>47–49 tokens/s</td>
+<td>560 tokens/s</td>
+<td>600 tokens/s</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF">Phi-3.5-mini-instruct-Q8_0.gguf</a></td>
+<td>4.6–9.1 s</td>
+<td>18–22 tokens/s</td>
+<td>not measured</td>
+<td>not measured</td>
+</tr>
+</tbody>
+</table>
+<p>Larger GGUF files with quantized types (<code>FromGguf</code>, <code>BackendType.GPUCompute</code>, headless Editor, PlayMode test), one run each. Decode is greedy, about 150 tokens after a short chat prompt. Peak VRAM is above idle, from <code>nvidia-smi</code>. The earlier decode is the version before the one-row kernels of BlockQuant (sentis-utils), measured the same day:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Graphics API</th>
+<th>Load</th>
+<th>Decode</th>
+<th>Decode, earlier version</th>
+<th>Peak VRAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/bartowski/Qwen_Qwen3-8B-GGUF">Qwen_Qwen3-8B-Q8_0.gguf</a></td>
+<td>D3D12</td>
+<td>28 s</td>
+<td>27.0 tokens/s</td>
+<td>15.3 tokens/s</td>
+<td>+8.8 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/bartowski/Qwen_Qwen3-14B-GGUF">Qwen_Qwen3-14B-IQ4_XS.gguf</a></td>
+<td>D3D12</td>
+<td>26 s</td>
+<td>13.9 tokens/s</td>
+<td>4.4 tokens/s</td>
+<td>+8.1 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/bartowski/Qwen_Qwen3-32B-GGUF">Qwen_Qwen3-32B-IQ2_XXS.gguf</a></td>
+<td>D3D12</td>
+<td>30 s</td>
+<td>6.4 tokens/s</td>
+<td>2.8 tokens/s</td>
+<td>+9.3 GB</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/unsloth/Qwen3.5-27B-GGUF">Qwen3.5-27B-UD-IQ3_XXS.gguf</a></td>
+<td>Vulkan</td>
+<td>42 s</td>
+<td>4.5 tokens/s</td>
+<td>2.7 tokens/s</td>
+<td>+11.1 GB</td>
+</tr>
+<tr>
+<td>Qwen3.5-27B-UD-IQ3_XXS.gguf</td>
+<td>D3D12</td>
+<td>38 s</td>
+<td>1.4 tokens/s</td>
+<td>1.2 tokens/s</td>
+<td>+11.1 GB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The 27B file is near the 12 GB of the GPU. On D3D12, its decode is much slower than on Vulkan.</li>
+</ul>
+<p>Prefill of a prompt of 2021 tokens with the same files (D3D12, same setup, one run each, chunks of 256 tokens). The earlier version is the one before the float4 tiles and the prefetch of the tiled BlockQuant kernels (sentis-utils), measured the same day:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Prefill</th>
+<th>Prefill, earlier version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen_Qwen3-8B-Q8_0.gguf</td>
+<td>7.1 s (284 tokens/s)</td>
+<td>15.2 s (133 tokens/s)</td>
+</tr>
+<tr>
+<td>Qwen_Qwen3-14B-IQ4_XS.gguf</td>
+<td>11.2 s (180 tokens/s)</td>
+<td>25.0 s (81 tokens/s)</td>
+</tr>
+</tbody>
+</table>
+<p>Phi-3.5-mini-instruct-Q8_0.gguf with a prompt of 4200 tokens, longer than its original context of 4096 tokens (same setup, two to three runs each). With <code>StaticCache</code>, the cache has 4248 positions. Peak VRAM is above idle, from <code>nvidia-smi</code>. Private bytes include the D3D12 reservation of GPU memory:</p>
+<table>
+<thead>
+<tr>
+<th>Graphics API</th>
+<th>Cache</th>
+<th>Prefill</th>
+<th>Peak VRAM</th>
+<th>Peak private bytes</th>
+<th>Decode after it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D3D12</td>
+<td><code>DynamicCache</code></td>
+<td>211–229 tokens/s</td>
+<td>+7.4 GB</td>
+<td>10.2 GB</td>
+<td>11.6–12.1 tokens/s</td>
+</tr>
+<tr>
+<td>D3D12</td>
+<td><code>StaticCache</code></td>
+<td>201–202 tokens/s</td>
+<td>+7.0 GB</td>
+<td>9.5 GB</td>
+<td>16.4 tokens/s</td>
+</tr>
+<tr>
+<td>D3D11</td>
+<td><code>DynamicCache</code></td>
+<td>242–247 tokens/s</td>
+<td>+7.4 GB</td>
+<td>9.9 GB</td>
+<td>13.2–13.7 tokens/s</td>
+</tr>
+<tr>
+<td>D3D11</td>
+<td><code>StaticCache</code></td>
+<td>231–232 tokens/s</td>
+<td>+7.0 GB</td>
+<td>9.4 GB</td>
+<td>18.8–18.9 tokens/s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Before the reserved cache buffers and the wait between prefill chunks, GPU memory grew by 1.1 to 1.8 GB per chunk of 256 tokens, the run paged GPU memory to RAM after about 1800 tokens, and a prompt of 4200 tokens reset the GPU (D3D12 device removed).</li>
+<li>A decode step with <code>DynamicCache</code> copies the keys and values of all layers. <code>StaticCache</code> writes the new token in place. Its prefill chunks attend over all 4248 positions, so prefill is a little slower.</li>
+<li>Before <code>ScaledDotProductAttention</code> of sentis-utils, decode at this length ran at 2.2 tokens/s (D3D12 and D3D11), and prefill peaked at +8.3 to +8.9 GB VRAM: each step transposed all cached keys and ran MatMul and Softmax over all keys for one query.</li>
+<li>Before the tiled prefill kernels of BlockQuant, prefill of about 200 tokens ran at 565 tokens/s (Qwen2.5) and 262 tokens/s (Llama 3.2), and prompts of about 1000 tokens reset the GPU (D3D12 device removed).</li>
+</ul>
+<p>SmolLM2-1.7B-Instruct-sentis-float16 with a prompt of 4200 tokens (same setup, D3D12, two runs each, one run of the earlier version). With <code>StaticCache</code>, the cache has 4248 positions:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Cache</th>
+<th>Prefill</th>
+<th>Peak VRAM</th>
+<th>Peak private bytes</th>
+<th>Decode after it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eager attention of the export (before <code>ExportedAttention</code>)</td>
+<td><code>DynamicCache</code></td>
+<td>536 tokens/s</td>
+<td>+6.1 GB</td>
+<td>9.2 GB</td>
+<td>6.3–6.8 tokens/s</td>
+</tr>
+<tr>
+<td><code>ScaledDotProductAttention</code>, <code>UpdateCache</code></td>
+<td><code>DynamicCache</code></td>
+<td>621–646 tokens/s</td>
+<td>+5.0 GB</td>
+<td>7.7 GB</td>
+<td>9.0–9.9 tokens/s</td>
+</tr>
+<tr>
+<td><code>ScaledDotProductAttention</code>, <code>UpdateCache</code></td>
+<td><code>StaticCache</code></td>
+<td>571–577 tokens/s</td>
+<td>+4.9 GB</td>
+<td>7.5 GB</td>
+<td>9.4–10.5 tokens/s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p>The eager attention of the export transposed and copied the keys of each layer in each step, and cast the float16 cache to float32 and back. With the earlier version, the model had no <code>cache_position</code> input, so it ran with <code>DynamicCache</code> only.</p>
+</li>
+<li><p>Peak VRAM is the GPU memory that the model adds, from <code>nvidia-smi</code>. In the long-prompt table, VRAM is the memory of the whole GPU while the model holds its cache.</p>
+</li>
+<li><p>Peak RAM is the resident memory (working set) that the Editor process adds while it loads and runs the model.</p>
+</li>
+<li><p>D3D12 is the default graphics API of Unity 6 on Windows. On D3D12, GPU memory that a model frees during a long prompt can't be reused in the same frame, so long prompts need more VRAM. To use D3D11, turn off <em>Auto Graphics API for Windows</em> in the Player settings and put Direct3D11 first, or start the Editor with <code>-force-d3d11</code>.</p>
+</li>
+<li><p>Measured on 2026-11-24 (the release Player tables of SmolLM2 and the Qwen3.5 load table on 2026-11-25, its BF16 rows, the tables of other GGUF files and the long-prompt table of SmolLM2-1.7B on 2026-11-26, the tables of larger GGUF files on 2026-11-27) with <code>BackendType.GPUCompute</code>, Unity 6000.6.4f1, an NVIDIA GeForce RTX 3060 (12 GB) and an Intel Core i7-4790K. The D3D11 numbers come from one run per model.</p>
+</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

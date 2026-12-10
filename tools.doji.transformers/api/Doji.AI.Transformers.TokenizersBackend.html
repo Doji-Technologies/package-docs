@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class TokenizersBackend </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class TokenizersBackend ">
+      
+      <meta name="description" content="A tokenizer on top of a  of the tokenizers library, as all tokenizers of transformers v5 are. Loaded from tokenizer.json, it keeps the whole pipeline of the file. The model classes, such as , build the pipeline of their model instead and only take the vocabulary from the file.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.transformers/new/master/apiSpec/new?filename=Doji_AI_Transformers_TokenizersBackend.md&amp;value=---%0Auid%3A%20Doji.AI.Transformers.TokenizersBackend%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Transformers.TokenizersBackend">
+
+
+
+  <h1 id="Doji_AI_Transformers_TokenizersBackend" data-uid="Doji.AI.Transformers.TokenizersBackend" class="text-break">
+Class TokenizersBackend  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Transformers.html">Transformers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A tokenizer on top of a <span class="xref">Doji.AI.Tokenizers.Tokenizer</span> of the tokenizers library, as all tokenizers of transformers v5
+are. Loaded from <code>tokenizer.json</code>, it keeps the whole pipeline of the file. The model classes, such as
+<a class="xref" href="Doji.AI.Transformers.LlamaTokenizer.html">LlamaTokenizer</a>, build the pipeline of their model instead and only take the vocabulary from the file.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class TokenizersBackend : PreTrainedTokenizerBase</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html">PreTrainedTokenizerBase</a></div>
+      <div><span class="xref">TokenizersBackend</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Doji.AI.Transformers.CLIPTokenizer.html">CLIPTokenizer</a></div>
+      <div><a class="xref" href="Doji.AI.Transformers.GPT2Tokenizer.html">GPT2Tokenizer</a></div>
+      <div><a class="xref" href="Doji.AI.Transformers.LlamaTokenizer.html">LlamaTokenizer</a></div>
+      <div><a class="xref" href="Doji.AI.Transformers.Qwen2Tokenizer.html">Qwen2Tokenizer</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ApplyChatTemplate_System_Collections_Generic_IEnumerable_Doji_AI_Transformers_ChatMessage__System_Collections_Generic_IEnumerable_System_Object__System_Collections_Generic_IEnumerable_System_Object__System_String_System_Boolean_System_Boolean_System_Collections_Generic_IDictionary_System_String_System_Object__">PreTrainedTokenizerBase.ApplyChatTemplate(IEnumerable&lt;ChatMessage&gt;, IEnumerable&lt;object&gt;, IEnumerable&lt;object&gt;, string, bool, bool, IDictionary&lt;string, object&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ApplyChatTemplate_System_Collections_Generic_IEnumerable_System_Object__System_Collections_Generic_IEnumerable_System_Object__System_Collections_Generic_IEnumerable_System_Object__System_String_System_Boolean_System_Boolean_System_Collections_Generic_IDictionary_System_String_System_Object__">PreTrainedTokenizerBase.ApplyChatTemplate(IEnumerable&lt;object&gt;, IEnumerable&lt;object&gt;, IEnumerable&lt;object&gt;, string, bool, bool, IDictionary&lt;string, object&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_GetChatTemplate_System_String_System_Boolean_">PreTrainedTokenizerBase.GetChatTemplate(string, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_SpecialTokensMap">PreTrainedTokenizerBase.SpecialTokensMap</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ExtraSpecialTokens">PreTrainedTokenizerBase.ExtraSpecialTokens</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_SetSpecialTokens_System_String_System_String_System_String_System_String_">PreTrainedTokenizerBase.SetSpecialTokens(string, string, string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_BosToken">PreTrainedTokenizerBase.BosToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_EosToken">PreTrainedTokenizerBase.EosToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_UnkToken">PreTrainedTokenizerBase.UnkToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_SepToken">PreTrainedTokenizerBase.SepToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_PadToken">PreTrainedTokenizerBase.PadToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ClsToken">PreTrainedTokenizerBase.ClsToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_MaskToken">PreTrainedTokenizerBase.MaskToken</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_BosTokenId">PreTrainedTokenizerBase.BosTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_EosTokenId">PreTrainedTokenizerBase.EosTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_UnkTokenId">PreTrainedTokenizerBase.UnkTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_SepTokenId">PreTrainedTokenizerBase.SepTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_PadTokenId">PreTrainedTokenizerBase.PadTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ClsTokenId">PreTrainedTokenizerBase.ClsTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_MaskTokenId">PreTrainedTokenizerBase.MaskTokenId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_PadTokenTypeId">PreTrainedTokenizerBase.PadTokenTypeId</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_AllSpecialTokens">PreTrainedTokenizerBase.AllSpecialTokens</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_AllSpecialIds">PreTrainedTokenizerBase.AllSpecialIds</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_TOKENIZER_CONFIG_FILE">PreTrainedTokenizerBase.TOKENIZER_CONFIG_FILE</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_CHAT_TEMPLATE_FILE">PreTrainedTokenizerBase.CHAT_TEMPLATE_FILE</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Config">PreTrainedTokenizerBase.Config</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ModelMaxLength">PreTrainedTokenizerBase.ModelMaxLength</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_PaddingSide">PreTrainedTokenizerBase.PaddingSide</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_TruncationSide">PreTrainedTokenizerBase.TruncationSide</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ModelInputNames">PreTrainedTokenizerBase.ModelInputNames</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_CleanUpTokenizationSpaces">PreTrainedTokenizerBase.CleanUpTokenizationSpaces</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ConvertTokensToIds_System_Collections_Generic_IEnumerable_System_String__">PreTrainedTokenizerBase.ConvertTokensToIds(IEnumerable&lt;string&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_ConvertIdsToTokens_System_Collections_Generic_IEnumerable_System_Int32__System_Boolean_">PreTrainedTokenizerBase.ConvertIdsToTokens(IEnumerable&lt;int&gt;, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">PreTrainedTokenizerBase.Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_BatchDecode_System_Collections_Generic_IEnumerable_System_Collections_Generic_IEnumerable_System_Int32___System_Boolean_System_Nullable_System_Boolean__">PreTrainedTokenizerBase.BatchDecode(IEnumerable&lt;IEnumerable&lt;int&gt;&gt;, bool, bool?)</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_CleanUpTokenization_System_String_">PreTrainedTokenizerBase.CleanUpTokenization(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend__ctor_" data-uid="Doji.AI.Transformers.TokenizersBackend.#ctor*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend__ctor_Doji_AI_Tokenizers_Tokenizer_Doji_AI_Transformers_TokenizerConfig_" data-uid="Doji.AI.Transformers.TokenizersBackend.#ctor(Doji.AI.Tokenizers.Tokenizer,Doji.AI.Transformers.TokenizerConfig)">
+  TokenizersBackend(Tokenizer, TokenizerConfig)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TokenizersBackend(Tokenizer backend, TokenizerConfig config = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>backend</code> <span class="xref">Tokenizer</span></dt>
+    <dd></dd>
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Transformers.TokenizerConfig.html">TokenizerConfig</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend__ctor_" data-uid="Doji.AI.Transformers.TokenizersBackend.#ctor*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend__ctor_Doji_AI_Transformers_TokenizerConfig_System_Collections_Generic_List_System_String__Doji_AI_Transformers_Side_" data-uid="Doji.AI.Transformers.TokenizersBackend.#ctor(Doji.AI.Transformers.TokenizerConfig,System.Collections.Generic.List{System.String},Doji.AI.Transformers.Side)">
+  TokenizersBackend(TokenizerConfig, List&lt;string&gt;, Side)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>For model classes, which call <a class="xref" href="Doji.AI.Transformers.TokenizersBackend.html#Doji_AI_Transformers_TokenizersBackend_Initialize_Doji_AI_Tokenizers_Tokenizer_Doji_AI_Tokenizers_PostProcessors_PostProcessor_">Initialize(Tokenizer, PostProcessor)</a> once they have built their backend.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TokenizersBackend(TokenizerConfig config, List&lt;string&gt; modelInputNames, Side paddingSide = Side.Right)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Transformers.TokenizerConfig.html">TokenizerConfig</a></dt>
+    <dd></dd>
+    <dt><code>modelInputNames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>paddingSide</code> <a class="xref" href="Doji.AI.Transformers.Side.html">Side</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend__ctor_" data-uid="Doji.AI.Transformers.TokenizersBackend.#ctor*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend__ctor_System_String_Doji_AI_Transformers_TokenizerConfig_" data-uid="Doji.AI.Transformers.TokenizersBackend.#ctor(System.String,Doji.AI.Transformers.TokenizerConfig)">
+  TokenizersBackend(string, TokenizerConfig)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TokenizersBackend(string tokenizerJson, TokenizerConfig config = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tokenizerJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The content of <code>tokenizer.json</code>.</p>
+</dd>
+    <dt><code>config</code> <a class="xref" href="Doji.AI.Transformers.TokenizerConfig.html">TokenizerConfig</a></dt>
+    <dd><p>The content of <code>tokenizer_config.json</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_AddBosToken_" data-uid="Doji.AI.Transformers.TokenizersBackend.AddBosToken*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_AddBosToken" data-uid="Doji.AI.Transformers.TokenizersBackend.AddBosToken">
+  AddBosToken
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a> adds the BOS token.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AddBosToken { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_AddEosToken_" data-uid="Doji.AI.Transformers.TokenizersBackend.AddEosToken*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_AddEosToken" data-uid="Doji.AI.Transformers.TokenizersBackend.AddEosToken">
+  AddEosToken
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a> adds the EOS token.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AddEosToken { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_AddedTokensDecoder_" data-uid="Doji.AI.Transformers.TokenizersBackend.AddedTokensDecoder*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_AddedTokensDecoder" data-uid="Doji.AI.Transformers.TokenizersBackend.AddedTokensDecoder">
+  AddedTokensDecoder
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The added tokens by id.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;int, AddedToken&gt; AddedTokensDecoder { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <span class="xref">AddedToken</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_Backend_" data-uid="Doji.AI.Transformers.TokenizersBackend.Backend*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_Backend" data-uid="Doji.AI.Transformers.TokenizersBackend.Backend">
+  Backend
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The tokenizer of the tokenizers library that does the work.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Tokenizer Backend { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Tokenizer</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_Count_" data-uid="Doji.AI.Transformers.TokenizersBackend.Count*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_Count" data-uid="Doji.AI.Transformers.TokenizersBackend.Count">
+  Count
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of tokens in the vocabulary, with the added tokens.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int Count { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_VocabSize_" data-uid="Doji.AI.Transformers.TokenizersBackend.VocabSize*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_VocabSize" data-uid="Doji.AI.Transformers.TokenizersBackend.VocabSize">
+  VocabSize
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of tokens in the vocabulary, without the added tokens.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int VocabSize { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_AddTokens_" data-uid="Doji.AI.Transformers.TokenizersBackend.AddTokens*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_AddTokens_System_Collections_Generic_IEnumerable_Doji_AI_Tokenizers_AddedToken__System_Boolean_" data-uid="Doji.AI.Transformers.TokenizersBackend.AddTokens(System.Collections.Generic.IEnumerable{Doji.AI.Tokenizers.AddedToken},System.Boolean)">
+  AddTokens(IEnumerable&lt;AddedToken&gt;, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds tokens to the vocabulary. Returns how many it added.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AddTokens(IEnumerable&lt;AddedToken&gt; tokens, bool specialTokens = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">AddedToken</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>specialTokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether the tokens are special, which decoding can skip.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_AddTokens_" data-uid="Doji.AI.Transformers.TokenizersBackend.AddTokens*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_AddTokens_System_String___" data-uid="Doji.AI.Transformers.TokenizersBackend.AddTokens(System.String[])">
+  AddTokens(params string[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AddTokens(params string[] tokens)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_ConvertIdsToTokens_" data-uid="Doji.AI.Transformers.TokenizersBackend.ConvertIdsToTokens*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_ConvertIdsToTokens_System_Int32_" data-uid="Doji.AI.Transformers.TokenizersBackend.ConvertIdsToTokens(System.Int32)">
+  ConvertIdsToTokens(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The token of an id, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ConvertIdsToTokens(int id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_ConvertTokensToIds_" data-uid="Doji.AI.Transformers.TokenizersBackend.ConvertTokensToIds*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_ConvertTokensToIds_System_String_" data-uid="Doji.AI.Transformers.TokenizersBackend.ConvertTokensToIds(System.String)">
+  ConvertTokensToIds(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The id of a token, or the id of the unknown token if the vocabulary does not have it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int? ConvertTokensToIds(string token)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>token</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_ConvertTokensToString_" data-uid="Doji.AI.Transformers.TokenizersBackend.ConvertTokensToString*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_ConvertTokensToString_System_Collections_Generic_List_System_String__" data-uid="Doji.AI.Transformers.TokenizersBackend.ConvertTokensToString(System.Collections.Generic.List{System.String})">
+  ConvertTokensToString(List&lt;string&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L140"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Joins tokens into a text, as the decoder of the tokenizer does.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ConvertTokensToString(List&lt;string&gt; tokens)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_Decode_" data-uid="Doji.AI.Transformers.TokenizersBackend.Decode*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_Decode_System_Collections_Generic_IEnumerable_System_Int32__System_Boolean_System_Nullable_System_Boolean__" data-uid="Doji.AI.Transformers.TokenizersBackend.Decode(System.Collections.Generic.IEnumerable{System.Int32},System.Boolean,System.Nullable{System.Boolean})">
+  Decode(IEnumerable&lt;int&gt;, bool, bool?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decodes ids to text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string Decode(IEnumerable&lt;int&gt; tokenIds, bool skipSpecialTokens = false, bool? cleanUpTokenizationSpaces = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tokenIds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>skipSpecialTokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether to leave out the special tokens.</p>
+</dd>
+    <dt><code>cleanUpTokenizationSpaces</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd><p>Whether to remove the spaces before punctuation. By default, <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_CleanUpTokenizationSpaces">CleanUpTokenizationSpaces</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_DecodeBackend_" data-uid="Doji.AI.Transformers.TokenizersBackend.DecodeBackend*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_DecodeBackend_System_Collections_Generic_IEnumerable_System_Int32__System_Boolean_" data-uid="Doji.AI.Transformers.TokenizersBackend.DecodeBackend(System.Collections.Generic.IEnumerable{System.Int32},System.Boolean)">
+  DecodeBackend(IEnumerable&lt;int&gt;, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The decoding of the backend, which a model class may change.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual string DecodeBackend(IEnumerable&lt;int&gt; tokenIds, bool skipSpecialTokens)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tokenIds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>skipSpecialTokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_EncodeWithoutSpecialTokens_" data-uid="Doji.AI.Transformers.TokenizersBackend.EncodeWithoutSpecialTokens*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_EncodeWithoutSpecialTokens_System_Collections_Generic_IEnumerable_System_String__" data-uid="Doji.AI.Transformers.TokenizersBackend.EncodeWithoutSpecialTokens(System.Collections.Generic.IEnumerable{System.String})">
+  EncodeWithoutSpecialTokens(IEnumerable&lt;string&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The ids of a text split into words, without special tokens.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override List&lt;int&gt; EncodeWithoutSpecialTokens(IEnumerable&lt;string&gt; words)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>words</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_EncodeWithoutSpecialTokens_" data-uid="Doji.AI.Transformers.TokenizersBackend.EncodeWithoutSpecialTokens*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_EncodeWithoutSpecialTokens_System_String_" data-uid="Doji.AI.Transformers.TokenizersBackend.EncodeWithoutSpecialTokens(System.String)">
+  EncodeWithoutSpecialTokens(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L144"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The ids of a text, without special tokens.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override List&lt;int&gt; EncodeWithoutSpecialTokens(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_GetVocab_" data-uid="Doji.AI.Transformers.TokenizersBackend.GetVocab*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_GetVocab" data-uid="Doji.AI.Transformers.TokenizersBackend.GetVocab">
+  GetVocab()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The vocabulary with the added tokens, by token.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override Dictionary&lt;string, int&gt; GetVocab()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_Initialize_" data-uid="Doji.AI.Transformers.TokenizersBackend.Initialize*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_Initialize_Doji_AI_Tokenizers_Tokenizer_Doji_AI_Tokenizers_PostProcessors_PostProcessor_" data-uid="Doji.AI.Transformers.TokenizersBackend.Initialize(Doji.AI.Tokenizers.Tokenizer,Doji.AI.Tokenizers.PostProcessors.PostProcessor)">
+  Initialize(Tokenizer, PostProcessor)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the added tokens and the special tokens of the config to the backend, and builds its post-processor from
+<code>add_bos_token</code> and <code>add_eos_token</code> when the config sets them or there is none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void Initialize(Tokenizer backend, PostProcessor postProcessor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>backend</code> <span class="xref">Tokenizer</span></dt>
+    <dd></dd>
+    <dt><code>postProcessor</code> <span class="xref">PostProcessor</span></dt>
+    <dd><p>The post-processor of <code>tokenizer.json</code>, if there is one.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_NumSpecialTokensToAdd_" data-uid="Doji.AI.Transformers.TokenizersBackend.NumSpecialTokensToAdd*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_NumSpecialTokensToAdd_System_Boolean_" data-uid="Doji.AI.Transformers.TokenizersBackend.NumSpecialTokensToAdd(System.Boolean)">
+  NumSpecialTokensToAdd(bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of special tokens <a class="xref" href="Doji.AI.Transformers.PreTrainedTokenizerBase.html#Doji_AI_Transformers_PreTrainedTokenizerBase_Encode_Doji_AI_Transformers_Input_Doji_AI_Transformers_Input_System_Boolean_Doji_AI_Transformers_Padding_Doji_AI_Transformers_Truncation_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Boolean_System_Boolean_">Encode(Input, Input, bool, Padding, Truncation, int?, int?, bool?, bool?, bool, bool)</a> adds to a sequence or a pair.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int NumSpecialTokensToAdd(bool pair = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pair</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_PostProcess_" data-uid="Doji.AI.Transformers.TokenizersBackend.PostProcess*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_PostProcess_System_Collections_Generic_List_System_Int32__System_Collections_Generic_List_System_Int32__System_Boolean_" data-uid="Doji.AI.Transformers.TokenizersBackend.PostProcess(System.Collections.Generic.List{System.Int32},System.Collections.Generic.List{System.Int32},System.Boolean)">
+  PostProcess(List&lt;int&gt;, List&lt;int&gt;, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L150"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the special tokens to the ids of a sequence or a pair, and gives the type ids and the special tokens
+mask of the result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override (List&lt;int&gt; Ids, List&lt;int&gt; TypeIds, List&lt;int&gt; SpecialTokensMask) PostProcess(List&lt;int&gt; ids, List&lt;int&gt; pairIds, bool addSpecialTokens)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ids</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>pairIds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>addSpecialTokens</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-system.int32-,system.collections.generic.list-system.int32-,system.collections.generic.list-system.int32--.ids">Ids</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-system.int32-,system.collections.generic.list-system.int32-,system.collections.generic.list-system.int32--.typeids">TypeIds</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.collections.generic.list-system.int32-,system.collections.generic.list-system.int32-,system.collections.generic.list-system.int32--.specialtokensmask">SpecialTokensMask</a>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_Tokenize_" data-uid="Doji.AI.Transformers.TokenizersBackend.Tokenize*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_Tokenize_System_String_" data-uid="Doji.AI.Transformers.TokenizersBackend.Tokenize(System.String)">
+  Tokenize(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Splits a text into tokens, without special tokens.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override List&lt;string&gt; Tokenize(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Transformers_TokenizersBackend_UpdatePostProcessor_" data-uid="Doji.AI.Transformers.TokenizersBackend.UpdatePostProcessor*"></a>
+
+  <h3 id="Doji_AI_Transformers_TokenizersBackend_UpdatePostProcessor" data-uid="Doji.AI.Transformers.TokenizersBackend.UpdatePostProcessor">
+  UpdatePostProcessor()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.transformers/blob/master/tools.doji.transformers/Runtime/Scripts/TokenizationUtils/TokenizersBackend.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds a template post-processor that adds the BOS and EOS tokens as set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void UpdatePostProcessor()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

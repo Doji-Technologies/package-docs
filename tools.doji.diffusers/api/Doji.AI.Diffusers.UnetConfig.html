@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class UnetConfig </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class UnetConfig ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/new/master/apiSpec/new?filename=Doji_AI_Diffusers_UnetConfig.md&amp;value=---%0Auid%3A%20Doji.AI.Diffusers.UnetConfig%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Diffusers.UnetConfig">
+
+
+
+  <h1 id="Doji_AI_Diffusers_UnetConfig" data-uid="Doji.AI.Diffusers.UnetConfig" class="text-break">
+Class UnetConfig  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L5"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class UnetConfig : Config</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.Config.html">Config</a></div>
+      <div><span class="xref">UnetConfig</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Doji.AI.Diffusers.ControlNetConfig.html">ControlNetConfig</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_ConfigName">Config.ConfigName</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_ClassName">Config.ClassName</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_DiffusersVersion">Config.DiffusersVersion</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ActFn_" data-uid="Doji.AI.Diffusers.UnetConfig.ActFn*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ActFn" data-uid="Doji.AI.Diffusers.UnetConfig.ActFn">
+  ActFn
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L7"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;act_fn&quot;)]
+public string ActFn { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedType_" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedType" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedType">
+  AdditionEmbedType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L10"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;addition_embed_type&quot;)]
+public string AdditionEmbedType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedTypeNumHeads_" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedTypeNumHeads*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_AdditionEmbedTypeNumHeads" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionEmbedTypeNumHeads">
+  AdditionEmbedTypeNumHeads
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;addition_embed_type_num_heads&quot;)]
+public int? AdditionEmbedTypeNumHeads { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_AdditionTimeEmbedDim_" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionTimeEmbedDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_AdditionTimeEmbedDim" data-uid="Doji.AI.Diffusers.UnetConfig.AdditionTimeEmbedDim">
+  AdditionTimeEmbedDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;addition_time_embed_dim&quot;)]
+public int? AdditionTimeEmbedDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_AttentionHeadDim_" data-uid="Doji.AI.Diffusers.UnetConfig.AttentionHeadDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_AttentionHeadDim" data-uid="Doji.AI.Diffusers.UnetConfig.AttentionHeadDim">
+  AttentionHeadDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;attention_head_dim&quot;)]
+[JsonConverter(typeof(SingleOrArrayConverter&lt;int?&gt;))]
+public int?[] AttentionHeadDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_BlockOutChannels_" data-uid="Doji.AI.Diffusers.UnetConfig.BlockOutChannels*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_BlockOutChannels" data-uid="Doji.AI.Diffusers.UnetConfig.BlockOutChannels">
+  BlockOutChannels
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;block_out_channels&quot;)]
+public int?[] BlockOutChannels { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_CenterInputSample_" data-uid="Doji.AI.Diffusers.UnetConfig.CenterInputSample*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_CenterInputSample" data-uid="Doji.AI.Diffusers.UnetConfig.CenterInputSample">
+  CenterInputSample
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;center_input_sample&quot;)]
+public bool? CenterInputSample { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ClassEmbedType_" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbedType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ClassEmbedType" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbedType">
+  ClassEmbedType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;class_embed_type&quot;)]
+public object ClassEmbedType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ClassEmbeddingsConcat_" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbeddingsConcat*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ClassEmbeddingsConcat" data-uid="Doji.AI.Diffusers.UnetConfig.ClassEmbeddingsConcat">
+  ClassEmbeddingsConcat
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;class_embeddings_concat&quot;)]
+public bool? ClassEmbeddingsConcat { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ConvInKernel_" data-uid="Doji.AI.Diffusers.UnetConfig.ConvInKernel*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ConvInKernel" data-uid="Doji.AI.Diffusers.UnetConfig.ConvInKernel">
+  ConvInKernel
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;conv_in_kernel&quot;)]
+public int? ConvInKernel { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ConvOutKernel_" data-uid="Doji.AI.Diffusers.UnetConfig.ConvOutKernel*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ConvOutKernel" data-uid="Doji.AI.Diffusers.UnetConfig.ConvOutKernel">
+  ConvOutKernel
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;conv_out_kernel&quot;)]
+public int? ConvOutKernel { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_CrossAttentionDim_" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_CrossAttentionDim" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionDim">
+  CrossAttentionDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;cross_attention_dim&quot;)]
+public int? CrossAttentionDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_CrossAttentionNorm_" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionNorm*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_CrossAttentionNorm" data-uid="Doji.AI.Diffusers.UnetConfig.CrossAttentionNorm">
+  CrossAttentionNorm
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;cross_attention_norm&quot;)]
+public object CrossAttentionNorm { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_DownBlockTypes_" data-uid="Doji.AI.Diffusers.UnetConfig.DownBlockTypes*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_DownBlockTypes" data-uid="Doji.AI.Diffusers.UnetConfig.DownBlockTypes">
+  DownBlockTypes
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;down_block_types&quot;)]
+public string[] DownBlockTypes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_DownsamplePadding_" data-uid="Doji.AI.Diffusers.UnetConfig.DownsamplePadding*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_DownsamplePadding" data-uid="Doji.AI.Diffusers.UnetConfig.DownsamplePadding">
+  DownsamplePadding
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;downsample_padding&quot;)]
+public int? DownsamplePadding { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_DualCrossAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.DualCrossAttention*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_DualCrossAttention" data-uid="Doji.AI.Diffusers.UnetConfig.DualCrossAttention">
+  DualCrossAttention
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;dual_cross_attention&quot;)]
+public bool? DualCrossAttention { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_EncoderHidDim_" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_EncoderHidDim" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDim">
+  EncoderHidDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;encoder_hid_dim&quot;)]
+public object EncoderHidDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_EncoderHidDimType_" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDimType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_EncoderHidDimType" data-uid="Doji.AI.Diffusers.UnetConfig.EncoderHidDimType">
+  EncoderHidDimType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;encoder_hid_dim_type&quot;)]
+public object EncoderHidDimType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_FlipSinToCos_" data-uid="Doji.AI.Diffusers.UnetConfig.FlipSinToCos*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_FlipSinToCos" data-uid="Doji.AI.Diffusers.UnetConfig.FlipSinToCos">
+  FlipSinToCos
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;flip_sin_to_cos&quot;)]
+public bool? FlipSinToCos { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_FreqShift_" data-uid="Doji.AI.Diffusers.UnetConfig.FreqShift*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_FreqShift" data-uid="Doji.AI.Diffusers.UnetConfig.FreqShift">
+  FreqShift
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;freq_shift&quot;)]
+public int? FreqShift { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_InChannels_" data-uid="Doji.AI.Diffusers.UnetConfig.InChannels*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_InChannels" data-uid="Doji.AI.Diffusers.UnetConfig.InChannels">
+  InChannels
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;in_channels&quot;)]
+public int? InChannels { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_LayersPerBlock_" data-uid="Doji.AI.Diffusers.UnetConfig.LayersPerBlock*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_LayersPerBlock" data-uid="Doji.AI.Diffusers.UnetConfig.LayersPerBlock">
+  LayersPerBlock
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;layers_per_block&quot;)]
+public int? LayersPerBlock { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_MidBlockOnlyCrossAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockOnlyCrossAttention*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_MidBlockOnlyCrossAttention" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockOnlyCrossAttention">
+  MidBlockOnlyCrossAttention
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;mid_block_only_cross_attention&quot;)]
+public object MidBlockOnlyCrossAttention { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_MidBlockScaleFactor_" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockScaleFactor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_MidBlockScaleFactor" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockScaleFactor">
+  MidBlockScaleFactor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;mid_block_scale_factor&quot;)]
+public int? MidBlockScaleFactor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_MidBlockType_" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_MidBlockType" data-uid="Doji.AI.Diffusers.UnetConfig.MidBlockType">
+  MidBlockType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;mid_block_type&quot;)]
+public string MidBlockType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_NormEps_" data-uid="Doji.AI.Diffusers.UnetConfig.NormEps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_NormEps" data-uid="Doji.AI.Diffusers.UnetConfig.NormEps">
+  NormEps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;norm_eps&quot;)]
+public double NormEps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_NormNumGroups_" data-uid="Doji.AI.Diffusers.UnetConfig.NormNumGroups*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_NormNumGroups" data-uid="Doji.AI.Diffusers.UnetConfig.NormNumGroups">
+  NormNumGroups
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;norm_num_groups&quot;)]
+public int? NormNumGroups { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_NumAttentionHeads_" data-uid="Doji.AI.Diffusers.UnetConfig.NumAttentionHeads*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_NumAttentionHeads" data-uid="Doji.AI.Diffusers.UnetConfig.NumAttentionHeads">
+  NumAttentionHeads
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_attention_heads&quot;)]
+public object NumAttentionHeads { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_NumClassEmbeds_" data-uid="Doji.AI.Diffusers.UnetConfig.NumClassEmbeds*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_NumClassEmbeds" data-uid="Doji.AI.Diffusers.UnetConfig.NumClassEmbeds">
+  NumClassEmbeds
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_class_embeds&quot;)]
+public object NumClassEmbeds { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_OnlyCrossAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.OnlyCrossAttention*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_OnlyCrossAttention" data-uid="Doji.AI.Diffusers.UnetConfig.OnlyCrossAttention">
+  OnlyCrossAttention
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;only_cross_attention&quot;)]
+public bool? OnlyCrossAttention { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_OutChannels_" data-uid="Doji.AI.Diffusers.UnetConfig.OutChannels*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_OutChannels" data-uid="Doji.AI.Diffusers.UnetConfig.OutChannels">
+  OutChannels
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;out_channels&quot;)]
+public int? OutChannels { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ProjectionClassEmbeddingsInputDim_" data-uid="Doji.AI.Diffusers.UnetConfig.ProjectionClassEmbeddingsInputDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ProjectionClassEmbeddingsInputDim" data-uid="Doji.AI.Diffusers.UnetConfig.ProjectionClassEmbeddingsInputDim">
+  ProjectionClassEmbeddingsInputDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;projection_class_embeddings_input_dim&quot;)]
+public int? ProjectionClassEmbeddingsInputDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ResnetOutScaleFactor_" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetOutScaleFactor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ResnetOutScaleFactor" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetOutScaleFactor">
+  ResnetOutScaleFactor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;resnet_out_scale_factor&quot;)]
+public float? ResnetOutScaleFactor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ResnetSkipTimeAct_" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetSkipTimeAct*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ResnetSkipTimeAct" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetSkipTimeAct">
+  ResnetSkipTimeAct
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;resnet_skip_time_act&quot;)]
+public bool? ResnetSkipTimeAct { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_ResnetTimeScaleShift_" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetTimeScaleShift*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_ResnetTimeScaleShift" data-uid="Doji.AI.Diffusers.UnetConfig.ResnetTimeScaleShift">
+  ResnetTimeScaleShift
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;resnet_time_scale_shift&quot;)]
+public string ResnetTimeScaleShift { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_SampleSize_" data-uid="Doji.AI.Diffusers.UnetConfig.SampleSize*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_SampleSize" data-uid="Doji.AI.Diffusers.UnetConfig.SampleSize">
+  SampleSize
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;sample_size&quot;)]
+public int SampleSize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeCondProjDim_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeCondProjDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_TimeCondProjDim" data-uid="Doji.AI.Diffusers.UnetConfig.TimeCondProjDim">
+  TimeCondProjDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_cond_proj_dim&quot;)]
+public object TimeCondProjDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingActFn_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingActFn*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingActFn" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingActFn">
+  TimeEmbeddingActFn
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_embedding_act_fn&quot;)]
+public object TimeEmbeddingActFn { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingDim_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingDim*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingDim" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingDim">
+  TimeEmbeddingDim
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_embedding_dim&quot;)]
+public object TimeEmbeddingDim { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingType_" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_TimeEmbeddingType" data-uid="Doji.AI.Diffusers.UnetConfig.TimeEmbeddingType">
+  TimeEmbeddingType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_embedding_type&quot;)]
+public string TimeEmbeddingType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_TimestepPostAct_" data-uid="Doji.AI.Diffusers.UnetConfig.TimestepPostAct*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_TimestepPostAct" data-uid="Doji.AI.Diffusers.UnetConfig.TimestepPostAct">
+  TimestepPostAct
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;timestep_post_act&quot;)]
+public object TimestepPostAct { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_TransformerLayersPerBlock_" data-uid="Doji.AI.Diffusers.UnetConfig.TransformerLayersPerBlock*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_TransformerLayersPerBlock" data-uid="Doji.AI.Diffusers.UnetConfig.TransformerLayersPerBlock">
+  TransformerLayersPerBlock
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;transformer_layers_per_block&quot;)]
+[JsonConverter(typeof(SingleOrArrayConverter&lt;int?&gt;))]
+public int?[] TransformerLayersPerBlock { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_UpBlockTypes_" data-uid="Doji.AI.Diffusers.UnetConfig.UpBlockTypes*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_UpBlockTypes" data-uid="Doji.AI.Diffusers.UnetConfig.UpBlockTypes">
+  UpBlockTypes
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L133"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;up_block_types&quot;)]
+public string[] UpBlockTypes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_UpcastAttention_" data-uid="Doji.AI.Diffusers.UnetConfig.UpcastAttention*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_UpcastAttention" data-uid="Doji.AI.Diffusers.UnetConfig.UpcastAttention">
+  UpcastAttention
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;upcast_attention&quot;)]
+public object UpcastAttention { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_UnetConfig_UseLinearProjection_" data-uid="Doji.AI.Diffusers.UnetConfig.UseLinearProjection*"></a>
+
+  <h3 id="Doji_AI_Diffusers_UnetConfig_UseLinearProjection" data-uid="Doji.AI.Diffusers.UnetConfig.UseLinearProjection">
+  UseLinearProjection
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Models/UnetConfig.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;use_linear_projection&quot;)]
+public bool? UseLinearProjection { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

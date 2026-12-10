@@ -1,0 +1,819 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.formats.onnx/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.AttributeProto.Types.AttributeType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.AttributeProto.Types.AttributeType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.AttributeProto.Types.AttributeType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.AttributeProto.Types.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.AttributeProto.Types.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.AttributeProto.Types",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.AttributeProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.AttributeProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.AttributeProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.DeviceConfigurationProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.DeviceConfigurationProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.DeviceConfigurationProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ExternalTensorRange.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ExternalTensorRange.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ExternalTensorRange",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.FunctionProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.FunctionProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.FunctionProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.GraphProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.GraphProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.GraphProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.IntIntListEntryProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.IntIntListEntryProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.IntIntListEntryProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ModelProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ModelProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ModelProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.NodeDeviceConfigurationProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.NodeDeviceConfigurationProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.NodeDeviceConfigurationProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.NodeProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.NodeProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.NodeProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxExternalDataReader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxExternalDataReader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxExternalDataReader",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxExternalDataReader.yml\" sourcestartlinenumber=\"1\">Reads external tensor data for one model. Each external file is validated\nand opened once, then reused for every tensor stored in it. Dispose the\nreader to close the files. Not thread-safe: use one reader per thread.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxModelData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxModelData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxModelData",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxModelData.yml\" sourcestartlinenumber=\"1\">Managed model metadata with deferred, borrowed tensor data. Use it when tensor\nbytes should go straight to their final storage instead of into TensorProto lists.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxModelDimension.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxModelDimension.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxModelDimension",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxModelDimension.yml\" sourcestartlinenumber=\"1\">One dimension of an ONNX input shape.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxModelInputSignature.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxModelInputSignature.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxModelInputSignature",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxModelInputSignature.yml\" sourcestartlinenumber=\"1\">One tensor input of an ONNX graph.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxModelSignature.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxModelSignature.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxModelSignature",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxModelSignature.yml\" sourcestartlinenumber=\"1\">The runtime inputs of an ONNX graph, as read by <xref href=\"Doji.ONNX.OnnxModelSignatureReader\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxModelSignatureReader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxModelSignatureReader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxModelSignatureReader",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxModelSignatureReader.yml\" sourcestartlinenumber=\"1\">Reads the graph inputs, weight sizes, and operator types of an ONNX model without loading\nweights or node payloads.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxTensorData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxTensorData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxTensorData",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxTensorData.yml\" sourcestartlinenumber=\"1\">The deferred data of one TensorProto. Decoded data uses the raw_data layout:\nrow-major elements, little-endian, 4-bit types packed two per byte.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OnnxWeightBytes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OnnxWeightBytes.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OnnxWeightBytes",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.OnnxWeightBytes.yml\" sourcestartlinenumber=\"1\">The total initializer size of one data type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OperatorSetIdProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OperatorSetIdProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OperatorSetIdProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.OperatorStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.OperatorStatus.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.OperatorStatus",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ProtoBytesExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ProtoBytesExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ProtoBytesExtensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ProtoReader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ProtoReader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ProtoReader",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.ProtoReader.yml\" sourcestartlinenumber=\"1\">Reads protobuf wire-format primitives from a stream.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ShardedDimProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ShardedDimProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ShardedDimProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ShardingSpecProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ShardingSpecProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ShardingSpecProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.SimpleShardedDimProto.DimOneofCase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.SimpleShardedDimProto.DimOneofCase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.SimpleShardedDimProto.DimOneofCase",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.SimpleShardedDimProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.SimpleShardedDimProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.SimpleShardedDimProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.SparseTensorProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.SparseTensorProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.SparseTensorProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.StringStringEntryProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.StringStringEntryProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.StringStringEntryProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorAnnotation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorAnnotation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorAnnotation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorPayloadRange.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorPayloadRange.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorPayloadRange",
+      "Summary": "<p sourcefile=\"api/Doji.ONNX.TensorPayloadRange.yml\" sourcestartlinenumber=\"1\">A length-delimited payload excludes its prefix; scalar payloads exclude the field tag.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorProto.Types.DataLocation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorProto.Types.DataLocation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorProto.Types.DataLocation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorProto.Types.DataType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorProto.Types.DataType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorProto.Types.DataType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorProto.Types.Segment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorProto.Types.Segment.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorProto.Types.Segment",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorProto.Types.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorProto.Types.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorProto.Types",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorShapeProto.Types.Dimension.ValueOneofCase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorShapeProto.Types.Dimension.ValueOneofCase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorShapeProto.Types.Dimension.ValueOneofCase",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorShapeProto.Types.Dimension.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorShapeProto.Types.Dimension.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorShapeProto.Types.Dimension",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorShapeProto.Types.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorShapeProto.Types.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorShapeProto.Types",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TensorShapeProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TensorShapeProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TensorShapeProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TrainingInfoProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TrainingInfoProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TrainingInfoProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.Types.Map.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.Types.Map.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.Types.Map",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.Types.Optional.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.Types.Optional.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.Types.Optional",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.Types.Sequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.Types.Sequence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.Types.Sequence",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.Types.SparseTensor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.Types.SparseTensor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.Types.SparseTensor",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.Types.Tensor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.Types.Tensor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.Types.Tensor",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.Types.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.Types.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.Types",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.ValueOneofCase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.ValueOneofCase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto.ValueOneofCase",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.TypeProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.TypeProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.TypeProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.ValueInfoProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.ValueInfoProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.ValueInfoProto",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.Version.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.Version.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX.Version",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.ONNX.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.ONNX.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.ONNX",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/doji.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/doji.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

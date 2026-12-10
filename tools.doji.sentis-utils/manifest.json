@@ -1,0 +1,491 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.sentis-utils/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ArrayUtils.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ArrayUtils.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ArrayUtils",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Attention.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Attention.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Attention",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Attention.yml\" sourcestartlinenumber=\"1\">Attention that needs less memory: each attention of a model becomes one layer that never holds the scores of\nall queries. <xref href=\"Doji.AI.Attention.Slice(Unity.InferenceEngine.Model%2cSystem.Int64)\" data-throw-if-not-resolved=\"false\"></xref> computes them for a few queries at a time, like diffusers'\n<code>enable_attention_slicing</code>. <xref href=\"Doji.AI.Attention.UseFlashAttention(Unity.InferenceEngine.Model)\" data-throw-if-not-resolved=\"false\"></xref> computes them in one GPU kernel that keeps them\nout of memory, like flash attention. The result is the same, apart from rounding.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.BlockQuant.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.BlockQuant.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.BlockQuant",
+      "Summary": "<p sourcefile=\"api/Doji.AI.BlockQuant.yml\" sourcestartlinenumber=\"1\">Linear and embedding weights that stay in quantized blocks on the device. A <code>BlockQuantMatMul</code> or\n<code>BlockQuantGather</code> layer reads the blocks directly, so the weight takes the memory of its blocks only.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.BlockQuantFormat.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.BlockQuantFormat.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.BlockQuantFormat",
+      "Summary": "<p sourcefile=\"api/Doji.AI.BlockQuantFormat.yml\" sourcestartlinenumber=\"1\">The block formats of <xref href=\"Doji.AI.BlockQuant\" data-throw-if-not-resolved=\"false\"></xref>. They hold the values of the ggml types of the same name (the\ntypes of GGUF files).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.CoordTransformMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.CoordTransformMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.CoordTransformMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.CoordTransformMode.yml\" sourcestartlinenumber=\"1\">Options for how to transform between the coordinate in the output tensor and the coordinate in the input tensor in <code sourcefile=\"api/Doji.AI.CoordTransformMode.yml\" sourcestartlinenumber=\"1\">Resize</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.DepthToSpaceMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.DepthToSpaceMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.DepthToSpaceMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.DepthToSpaceMode.yml\" sourcestartlinenumber=\"1\">Options for the ordering of the elements in <code sourcefile=\"api/Doji.AI.DepthToSpaceMode.yml\" sourcestartlinenumber=\"1\">DepthToSpace</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ExternalWeights.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ExternalWeights.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ExternalWeights",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ExternalWeights.yml\" sourcestartlinenumber=\"1\">Weights of a <xref href=\"Unity.InferenceEngine.FunctionalGraph\" data-throw-if-not-resolved=\"false\"></xref> whose data comes from an <xref href=\"Doji.AI.IWeightSource\" data-throw-if-not-resolved=\"false\"></xref> instead of\nmanaged arrays. Build the graph with <xref href=\"Doji.AI.ExternalWeights.Add(System.String%2cUnity.InferenceEngine.DataType%2cUnity.InferenceEngine.TensorShape)\" data-throw-if-not-resolved=\"false\"></xref> for each weight, then <xref href=\"Doji.AI.ExternalWeights.Compile\" data-throw-if-not-resolved=\"false\"></xref> it to a\n<xref href=\"Doji.AI.ModelFile\" data-throw-if-not-resolved=\"false\"></xref>, which reads each weight from the source when it creates a worker.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.FunctionalReshape.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.FunctionalReshape.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.FunctionalReshape",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.HalfPrecision.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.HalfPrecision.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.HalfPrecision",
+      "Summary": "<p sourcefile=\"api/Doji.AI.HalfPrecision.yml\" sourcestartlinenumber=\"1\">Inputs and outputs of a model in float16 (<xref href=\"Unity.InferenceEngine.DataType.Short\" data-throw-if-not-resolved=\"false\"></xref>), which take half the memory of float32.\nFor example, the KV cache of a language model, which the model reads as inputs and writes as outputs, can stay\nin float16 between runs, as transformers and llama.cpp keep the cache of a float16 model in float16.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.IWeightSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.IWeightSource.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.IWeightSource",
+      "Summary": "<p sourcefile=\"api/Doji.AI.IWeightSource.yml\" sourcestartlinenumber=\"1\">Gives the data of the weights of a model built with <xref href=\"Doji.AI.ExternalWeights\" data-throw-if-not-resolved=\"false\"></xref>, for example from a file\nformat that Inference Engine does not read. A <xref href=\"Doji.AI.ModelFile\" data-throw-if-not-resolved=\"false\"></xref> asks for each weight when it needs it,\nand disposes the source with itself when the source is <xref href=\"System.IDisposable\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.IWeights.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.IWeights.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.IWeights",
+      "Summary": "<p sourcefile=\"api/Doji.AI.IWeights.yml\" sourcestartlinenumber=\"1\">The tensors of a weights file as weights of a <xref href=\"Unity.InferenceEngine.FunctionalGraph\" data-throw-if-not-resolved=\"false\"></xref>, whatever the file format\n(for example GGUF or safetensors). A model builder written against this interface loads from every format that\nimplements it. Tensor names are those of the file: a builder maps them itself.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.InterpolationMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.InterpolationMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.InterpolationMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.InterpolationMode.yml\" sourcestartlinenumber=\"1\">Options for the interpolation mode to use for <code sourcefile=\"api/Doji.AI.InterpolationMode.yml\" sourcestartlinenumber=\"1\">Resize</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.LinearAttention.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.LinearAttention.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.LinearAttention",
+      "Summary": "<p sourcefile=\"api/Doji.AI.LinearAttention.yml\" sourcestartlinenumber=\"1\">Linear attention operators for models built with the functional API of Inference Engine.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelFile.StreamingWorker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelFile.StreamingWorker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelFile.StreamingWorker",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelFile.StreamingWorker.yml\" sourcestartlinenumber=\"1\">A GPU worker that uploads each weight before the first layer that reads it, and frees it after the last\none, so the GPU holds the weights of a few layers at a time. Each run reads all weights again, from the\nfile, the <xref href=\"Doji.AI.IWeightSource\" data-throw-if-not-resolved=\"false\"></xref>, or the copy in memory (<xref href=\"Doji.AI.ModelFile.KeepWeightsInMemory\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ModelFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ModelFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ModelFile",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ModelFile.yml\" sourcestartlinenumber=\"1\">An open .sentis file whose weights stay in the file until a worker needs them, or a model whose weights come\nfrom an <xref href=\"Doji.AI.IWeightSource\" data-throw-if-not-resolved=\"false\"></xref> (see <xref href=\"Doji.AI.ExternalWeights\" data-throw-if-not-resolved=\"false\"></xref>). On\n<xref href=\"Unity.InferenceEngine.BackendType.GPUCompute\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"Unity.InferenceEngine.BackendType.CPU\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"Doji.AI.ModelFile.CreateWorker(Unity.InferenceEngine.BackendType)\" data-throw-if-not-resolved=\"false\"></xref> reads each\nweight into native memory, and uploads it to the GPU, so the weights are never in managed memory. The file stays open until the handle is disposed, so on\nWindows it cannot be deleted or moved meanwhile. A uint8 embedding table dequantizes only the rows it reads, as\n<xref href=\"Doji.AI.QuantizedGather.Fuse(Unity.InferenceEngine.Model)\" data-throw-if-not-resolved=\"false\"></xref> does.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.NearestMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.NearestMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.NearestMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.NearestMode.yml\" sourcestartlinenumber=\"1\">Options for how to sample the nearest element in <code sourcefile=\"api/Doji.AI.NearestMode.yml\" sourcestartlinenumber=\"1\">Resize</code> when using <code sourcefile=\"api/Doji.AI.NearestMode.yml\" sourcestartlinenumber=\"1\">InterpolationMode.NearestMode</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Ops.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Ops.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Ops",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.PadMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.PadMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.PadMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.PadMode.yml\" sourcestartlinenumber=\"1\">Options for the padding values for <code sourcefile=\"api/Doji.AI.PadMode.yml\" sourcestartlinenumber=\"1\">Pad</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.PaddingMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.PaddingMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.PaddingMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.PaddingMode.yml\" sourcestartlinenumber=\"1\">Padding mode for outside grid values.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.QuantizedGather.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.QuantizedGather.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.QuantizedGather",
+      "Summary": "<p sourcefile=\"api/Doji.AI.QuantizedGather.yml\" sourcestartlinenumber=\"1\">Gathers the rows of a uint8 weight before it dequantizes them. A quantized embedding table is a\nDequantizeUint8 layer followed by a Gather, which turns the whole table into float32 to read a few rows of it:\nfor the embeddings of Qwen3 4B, that is 1.6 GB. The result is the same.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Readbacks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Readbacks.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Readbacks",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Readbacks.yml\" sourcestartlinenumber=\"1\">Removes the GPU readbacks of small CPU tensors from a model, for example of a sequence length that a model\ncomputes from the shape of an input.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.ScaleMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.ScaleMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.ScaleMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.ScaleMode.yml\" sourcestartlinenumber=\"1\">Options for the scaling mode to use for <code sourcefile=\"api/Doji.AI.ScaleMode.yml\" sourcestartlinenumber=\"1\">Resize</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.SentisUtils.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.SentisUtils.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.SentisUtils",
+      "Summary": "<p sourcefile=\"api/Doji.AI.SentisUtils.yml\" sourcestartlinenumber=\"1\">Extends Ops class with not-yet implemented operators\nand some overloads for more convenience.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tensors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tensors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tensors",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tensors.yml\" sourcestartlinenumber=\"1\">Creates tensors on a device.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.TriluMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.TriluMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.TriluMode",
+      "Summary": "<p sourcefile=\"api/Doji.AI.TriluMode.yml\" sourcestartlinenumber=\"1\">Options for which part of the input matrix to retain in <code sourcefile=\"api/Doji.AI.TriluMode.yml\" sourcestartlinenumber=\"1\">Trilu</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.WorkerScheduling.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.WorkerScheduling.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.WorkerScheduling",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.WorkerUtils.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.WorkerUtils.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.WorkerUtils",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

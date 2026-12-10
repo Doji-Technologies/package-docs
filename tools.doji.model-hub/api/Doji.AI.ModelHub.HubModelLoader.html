@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HubModelLoader </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HubModelLoader ">
+      
+      <meta name="description" content="Loads the models of one package from the ways a user can name them: a file of the package&#39;s manifest, a file path of their own, a , or nothing for the package&#39;s default model. Packages keep one instance and call it from their factory methods.  uses it for you.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/new/master/apiSpec/new?filename=Doji_AI_ModelHub_HubModelLoader.md&amp;value=---%0Auid%3A%20Doji.AI.ModelHub.HubModelLoader%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.ModelHub.HubModelLoader">
+
+
+
+  <h1 id="Doji_AI_ModelHub_HubModelLoader" data-uid="Doji.AI.ModelHub.HubModelLoader" class="text-break">
+Class HubModelLoader  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.ModelHub.html">ModelHub</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Loads the models of one package from the ways a user can name them: a file of the package's manifest, a file
+path of their own, a <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a>, or nothing for the package's default model. Packages
+keep one instance and call it from their factory methods. <a class="xref" href="Doji.AI.ModelHub.PretrainedModel-1.html">PretrainedModel&lt;T&gt;</a> uses it for you.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class HubModelLoader</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">HubModelLoader</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader__ctor_" data-uid="Doji.AI.ModelHub.HubModelLoader.#ctor*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader__ctor_System_String_System_String_System_String_" data-uid="Doji.AI.ModelHub.HubModelLoader.#ctor(System.String,System.String,System.String)">
+  HubModelLoader(string, string, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HubModelLoader(string packageId, string repoId, string defaultRepoPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>packageId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Your package id, for example <code>tools.doji.midas</code>.</p>
+</dd>
+    <dt><code>repoId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The repository of the default model, for example <code>julienkay/sentis-MiDaS</code>.</p>
+</dd>
+    <dt><code>defaultRepoPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The default model's path in that repository.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_DefaultModel_" data-uid="Doji.AI.ModelHub.HubModelLoader.DefaultModel*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_DefaultModel" data-uid="Doji.AI.ModelHub.HubModelLoader.DefaultModel">
+  DefaultModel
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The model that loads when the user names none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HubModelReference DefaultModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_DefaultRepoPath_" data-uid="Doji.AI.ModelHub.HubModelLoader.DefaultRepoPath*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_DefaultRepoPath" data-uid="Doji.AI.ModelHub.HubModelLoader.DefaultRepoPath">
+  DefaultRepoPath
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string DefaultRepoPath { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_PackageId_" data-uid="Doji.AI.ModelHub.HubModelLoader.PackageId*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_PackageId" data-uid="Doji.AI.ModelHub.HubModelLoader.PackageId">
+  PackageId
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string PackageId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_RepoId_" data-uid="Doji.AI.ModelHub.HubModelLoader.RepoId*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_RepoId" data-uid="Doji.AI.ModelHub.HubModelLoader.RepoId">
+  RepoId
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The repository that a bare repository path refers to.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RepoId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_IsFilePath_" data-uid="Doji.AI.ModelHub.HubModelLoader.IsFilePath*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_IsFilePath_System_String_" data-uid="Doji.AI.ModelHub.HubModelLoader.IsFilePath(System.String)">
+  IsFilePath(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a string names a file of the user's own: a file that exists, or any absolute path. A missing
+absolute path then fails with its path instead of a lookup in the manifest.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsFilePath(string model)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_Load_" data-uid="Doji.AI.ModelHub.HubModelLoader.Load*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_Load_Doji_AI_ModelHub_HubModelReference_" data-uid="Doji.AI.ModelHub.HubModelLoader.Load(Doji.AI.ModelHub.HubModelReference)">
+  Load(HubModelReference)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LoadedModel Load(HubModelReference model)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelHub.LoadedModel.html">LoadedModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_Load_" data-uid="Doji.AI.ModelHub.HubModelLoader.Load*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_Load_System_String_" data-uid="Doji.AI.ModelHub.HubModelLoader.Load(System.String)">
+  Load(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads without waiting, like <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html#Doji_AI_ModelHub_HubModelLoader_LoadAsync_System_String_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_">LoadAsync(string, IProgress&lt;DownloadProgress&gt;, CancellationToken)</a>.
+Works in the Editor and for bundled models on Windows, macOS, Linux, and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LoadedModel Load(string model = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelHub.LoadedModel.html">LoadedModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_LoadAsync_" data-uid="Doji.AI.ModelHub.HubModelLoader.LoadAsync*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_LoadAsync_Doji_AI_ModelHub_HubModelReference_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.ModelHub.HubModelLoader.LoadAsync(Doji.AI.ModelHub.HubModelReference,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">
+  LoadAsync(HubModelReference, IProgress&lt;DownloadProgress&gt;, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model chosen with the <a class="xref" href="Doji.AI.ModelHub.HubModelAttribute.html">HubModelAttribute</a> picker or from <a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_GetModelFiles_System_String_">GetModelFiles(string)</a>.
+Null loads <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html#Doji_AI_ModelHub_HubModelLoader_DefaultModel">DefaultModel</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;LoadedModel&gt; LoadAsync(HubModelReference model, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.ModelHub.LoadedModel.html">LoadedModel</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_LoadAsync_" data-uid="Doji.AI.ModelHub.HubModelLoader.LoadAsync*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_LoadAsync_System_String_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.ModelHub.HubModelLoader.LoadAsync(System.String,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">
+  LoadAsync(string, IProgress&lt;DownloadProgress&gt;, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads a model named by a string. Works on every platform; a model that the project downloads at runtime
+is fetched on first use.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;LoadedModel&gt; LoadAsync(string model = null, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Null for <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html#Doji_AI_ModelHub_HubModelLoader_DefaultModel">DefaultModel</a>. A path of a <code>.sentis</code> or <code>.onnx</code> file loads that file
+(<a class="xref" href="Doji.AI.ModelHub.Hub.html#Doji_AI_ModelHub_Hub_LoadModelFromFile_System_String_">LoadModelFromFile(string)</a>). Anything else is a file of the package's manifest, see
+<a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html#Doji_AI_ModelHub_HubModelLoader_ToReference_System_String_">ToReference(string)</a>.</p>
+</dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.ModelHub.LoadedModel.html">LoadedModel</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelHub_HubModelLoader_ToReference_" data-uid="Doji.AI.ModelHub.HubModelLoader.ToReference*"></a>
+
+  <h3 id="Doji_AI_ModelHub_HubModelLoader_ToReference_System_String_" data-uid="Doji.AI.ModelHub.HubModelLoader.ToReference(System.String)">
+  ToReference(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.model-hub/blob/master/tools.doji.model-hub/Runtime/Core/HubModelLoader.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Turns a string that is not a file path into a reference: null or empty for <a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html#Doji_AI_ModelHub_HubModelLoader_DefaultModel">DefaultModel</a>,
+<code>owner/name:path</code> for a file of another repository the package declares, anything else for a path in
+<a class="xref" href="Doji.AI.ModelHub.HubModelLoader.html#Doji_AI_ModelHub_HubModelLoader_RepoId">RepoId</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HubModelReference ToReference(string model)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelHub.HubModelReference.html">HubModelReference</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

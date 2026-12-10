@@ -1,0 +1,22 @@
+{
+  "com.doji.midas": "1.4.0",
+  "com.doji.mobilesam": "2.0.0",
+  "com.doji.package-authoring": "1.0.1",
+  "com.doji.safetensors": "1.0.0",
+  "com.doji.wix": "2.5.0",
+  "tools.doji.convexify": "2.0.0",
+  "tools.doji.diffusers": "0.4.0",
+  "tools.doji.downloads": "1.0.0",
+  "tools.doji.formats.gguf": "0.1.0",
+  "tools.doji.formats.onnx": "0.1.0",
+  "tools.doji.formats.safetensors": "0.1.0",
+  "tools.doji.midas": "2.0.0",
+  "tools.doji.mobilesam": "2.0.0",
+  "tools.doji.model-hub": "0.1.0",
+  "tools.doji.onnx-model-loader": "0.1.0",
+  "tools.doji.package-authoring": "1.0.4",
+  "tools.doji.pngcs": "0.1.0",
+  "tools.doji.sentis-utils": "0.2.0",
+  "tools.doji.tokenizers": "0.1.0",
+  "tools.doji.transformers": "0.2.0"
+}
