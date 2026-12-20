@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>RD Flow 64 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="RD Flow 64 ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/blob/master/docs/models/rd-flow-64.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="rd-flow-64">RD Flow 64</h1>
+
+<p><a href="https://huggingface.co/Retro-Diffusion/rd-flow-64">RD Flow 64</a> by Retro Diffusion draws 64 × 64 pixel art. Each pixel is a color of a palette, or transparent, so the images are clean sprites and scenes, ready for a game.</p>
+<p><img src="../images/rd-flow-64.webp" alt="Six transparent sprites (a knight, a treasure chest, a phoenix, an isometric cottage, a slime, a spellbook) and six scenes (a tavern, a shrine, a neon street, a castle, a sunken ship, a village under the northern lights)"></p>
+<pre><code class="lang-csharp">using var pipe = await RDFlowPipeline.FromPretrainedAsync();
+var output = await pipe.GenerateAsync(new RDFlowParameters {
+    Prompt = caption,
+    NumImages = 4,
+});
+Texture2D sprite = output.Images[0].ToTexture();
+</code></pre>
+<p>RD Flow 64 is not a diffusers model, so <code>RDFlowPipeline</code> has its own parameters and output, and <code>AutoPipelineForText2Image</code> does not load it.</p>
+<h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>64 × 64 only.</td>
+</tr>
+<tr>
+<td><code>NumInferenceSteps</code></td>
+<td>16 (the default).</td>
+</tr>
+<tr>
+<td><code>GuidanceScale</code></td>
+<td>3 to 4 (default 4).</td>
+</tr>
+<tr>
+<td><code>Transparent</code></td>
+<td>True (the default) for a sprite on a transparent background. False for a full scene.</td>
+</tr>
+<tr>
+<td><code>Palette</code></td>
+<td>Optional. Locks the colors: the model draws with these colors only.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../images/rd-flow-64-palette.webp" alt="The same castle caption with a free palette, and with the PICO-8 palette locked"></p>
+<p>The same caption with the palette the model picks (left) and with the 16 colors of PICO-8 locked (right).</p>
+<h2 id="tips">Tips</h2>
+<ul>
+<li><strong>Write a long caption: 120 to 200 words</strong> of plain sentences. The model learned from such captions, and short prompts give much worse images. The <a href="https://github.com/Retro-Diffusion/rd-flow-64/blob/main/PROMPTING.md">prompting guide</a> of Retro Diffusion shows the order to describe things in.</li>
+<li>Don't write &quot;pixel art&quot;, &quot;sprite&quot;, &quot;64x64&quot; or &quot;image&quot;: the model knows already.</li>
+<li>There is no negative prompt, and anything you name can show up in the image.</li>
+<li>Transparent sprites come out better than full scenes.</li>
+<li><code>ToTexture</code> uses point filtering, so the pixels stay sharp when you scale the texture. Without <code>Palette</code>, <code>RDFlowImage.Palette</code> returns the colors the model picked.</li>
+<li>The prompt reader is the same file as the text encoder of FLUX.3 [klein]. If you use both, it downloads once.</li>
+</ul>
+<h2 id="example-caption">Example caption</h2>
+<p>The knight of the gallery above, from seed 2. The caption follows the order of the prompting guide: what it is, the parts from top to bottom, the pose, the view and framing, the background, and the rendering.</p>
+<blockquote>
+<p>A young knight hero in polished steel armour stands ready for adventure. The helmet is rounded steel with a narrow dark visor slit and a short crimson plume rising from the top and curling backward. A deep blue cape hangs from both shoulders down to the back of the knees, its inner lining a darker navy. The breastplate is bright silver with a pale blue-white highlight across the chest and a small gold emblem of a sun at its centre. Silver pauldrons cover both shoulders, and brown leather gloves grip a straight steel sword held upright in the right hand, its blade pale grey with a gold crossguard. The left arm carries a round wooden shield with a blue face and a silver rim. Steel greaves cover the legs, ending in dark brown boots. The knight stands upright in a confident pose, feet apart, facing the viewer at a slight angle. It is shown in three-quarter view, full body, centred in the frame and filling most of its height. The whole knight is visible with a clear margin on every side and nothing cut off. The background is transparent. The art uses a dark outline, soft shading with light from the upper left, and a palette of silver, deep blue, crimson, gold and brown.</p>
+</blockquote>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

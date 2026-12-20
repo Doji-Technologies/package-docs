@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Getting Started </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting Started ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.mobilesam/blob/master/docs/manual/getting-started.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.doji-tech.com/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting Started</h1>
+
+<p>Welcome to the MobileSAM package! This package allows you to perform segmentation tasks in Unity using MobileSAM models. Below is a quick guide on how to get started with this package, including code samples to help you integrate it into your Unity project.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#get-the-models">Get the Models</a></li>
+<li><a href="#basic-setup">Basic Setup</a></li>
+<li><a href="#performing-segmentation">Performing Segmentation</a></li>
+<li><a href="#full-example">Full Example</a></li>
+</ul>
+<h2 id="installation">Installation</h2>
+<ol>
+<li>Import the MobileSAM package into your Unity project via OpenUPM.</li>
+</ol>
+<p>In <code>Edit -&gt; Project Settings -&gt; Package Manager</code>
+add a new scoped registry:</p>
+<p><code>Name: Doji</code>
+<code>URL: https://package.openupm.com</code>
+<code>Scope(s): tools.doji</code></p>
+<p>In the Package Manager install <code>tools.doji.mobilesam</code> either by name or select it in the list under <code>Package Manager -&gt; My Registries</code></p>
+<p>MobileSAM requires Unity 6000.3 or later. Package Manager also installs Sentis and AI Model Hub (<code>tools.doji.model-hub</code>).</p>
+<h2 id="get-the-models">Get the Models</h2>
+<p>The package does not contain model files. It loads the encoder and decoder from the Hugging Face repository
+<a href="https://huggingface.co/julienkay/sentis-MobileSAM">julienkay/sentis-MobileSAM</a> through AI Model Hub.</p>
+<ol>
+<li>Open <code>Window &gt; AI Model Hub</code>.</li>
+<li>Select <code>julienkay/sentis-MobileSAM</code> and click <strong>Download &amp; Import</strong>.</li>
+</ol>
+<p>Builds bundle the imported models by default. To download them in the player instead, see the
+<a href="https://docs.doji-tech.com/tools.doji.model-hub/manual/getting-started-project-users.html">AI Model Hub manual</a>. A player that downloads ONNX models also needs the ONNX Model Loader
+package (<code>tools.doji.onnx-model-loader</code>) to convert them.</p>
+<h2 id="basic-setup">Basic Setup</h2>
+<p>To begin using MobileSAM, you need to create an instance of the <code>MobileSAM</code> class. The instance will handle loading the models and initializing the segmentation process.</p>
+<p><code>CreateAsync</code> works on every platform, also when the models are downloaded at runtime:</p>
+<pre><code class="lang-csharp">using Doji.AI.Segmentation;
+
+MobileSAM mobileSAMPredictor = await MobileSAM.CreateAsync();
+</code></pre>
+<p>The constructor loads the models without waiting. It works in the Editor and for bundled models on Windows,
+macOS, Linux and iOS:</p>
+<pre><code class="lang-csharp">MobileSAM mobileSAMPredictor = new MobileSAM();
+</code></pre>
+<h2 id="performing-segmentation">Performing Segmentation</h2>
+<p>To perform segmentation on an image, you need to provide the input image as a <code>Texture</code> and provide point prompts that guide the segmentation process.</p>
+<h3 id="setting-an-image-for-segmentation">Setting an Image for Segmentation</h3>
+<p>Before running the segmentation, you must set the image using the <a href="xref:Doji.AI.Segmentation.MobileSAM.SetImage(Texture)">SetImage(Texture)</a> method:</p>
+<pre><code class="lang-csharp">_mobileSAMPredictor.SetImage(TestImage);
+</code></pre>
+<p>This method processes the image and prepares it for segmentation.</p>
+<h3 id="predicting-masks">Predicting Masks</h3>
+<p>To predict masks, use the <a class="xref" href="../api/Doji.AI.Segmentation.MobileSAM.html#Doji_AI_Segmentation_MobileSAM_Predict_System_Single___System_Single___">Predict(float[], float[])</a> method:</p>
+<pre><code class="lang-csharp">_mobileSAMPredictor.Predict(pointCoords, pointLabels);
+</code></pre>
+<ul>
+<li><code>pointCoords</code>: An array of point coordinates <code>[x1, y1, x2, y2, ...]</code> in pixel values.</li>
+<li><code>pointLabels</code>: An array of labels corresponding to each point (1 for foreground, 0 for background).</li>
+</ul>
+<p><strong>Note</strong>: Currently, the <code>box</code> and <code>maskInput</code> parameters are not yet supported.</p>
+<h3 id="retrieving-results">Retrieving Results</h3>
+<p>The segmentation result is stored in the <code>Result</code> property:</p>
+<pre><code class="lang-csharp">RenderTexture resultTexture = _mobileSAMPredictor.Result;
+</code></pre>
+<p>You can then use this <code>RenderTexture</code> in your Unity application, for example, to display it on a UI element or apply it to a material.</p>
+<h3 id="cleaning-up">Cleaning Up</h3>
+<p>Always dispose of the <code>MobileSAM</code> instance when you're done using it to free up resources:</p>
+<pre><code class="lang-csharp">_mobileSAMPredictor.Dispose();
+</code></pre>
+<h2 id="full-example">Full Example</h2>
+<p>Here's a complete example of setting up and using the MobileSAM predictor in a Unity script:</p>
+<pre><code class="lang-csharp">using UnityEngine;
+using Doji.AI.Segmentation;
+
+public class SegmentationExample : MonoBehaviour
+{
+    private MobileSAM _mobileSAMPredictor;
+    public Texture TestImage;
+    public RenderTexture Result;
+
+    private async void Start()
+    {
+        // Load the models from AI Model Hub and initialize the MobileSAM predictor
+        _mobileSAMPredictor = await MobileSAM.CreateAsync();
+        
+        // Set the image for segmentation
+        _mobileSAMPredictor.SetImage(TestImage);
+        
+        // Perform segmentation
+        DoSegmentation();
+    }
+
+    private void DoSegmentation()
+    {
+        if (TestImage == null) {
+            Debug.LogError(&quot;TestImage is null. Assign a texture to TestImage.&quot;);
+            return;
+        }
+
+        // Example prompt: a single point in the middle of the image
+        float[] pointCoords = new float[] { TestImage.width / 2f, TestImage.height / 2f };
+        float[] pointLabels = new float[] { 1f };  // 1 for foreground point
+
+        // Perform segmentation
+        _mobileSAMPredictor.Predict(pointCoords, pointLabels);
+
+        // Retrieve the result
+        Result = _mobileSAMPredictor.Result;
+        
+        // Use the result texture (e.g., display on UI, apply to a material, etc.)
+    }
+
+    private void OnDestroy()
+    {
+        // Clean up resources
+        _mobileSAMPredictor.Dispose();
+    }
+}
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

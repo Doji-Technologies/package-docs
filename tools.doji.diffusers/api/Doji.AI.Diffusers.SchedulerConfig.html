@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SchedulerConfig </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SchedulerConfig ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/new/master/apiSpec/new?filename=Doji_AI_Diffusers_SchedulerConfig.md&amp;value=---%0Auid%3A%20Doji.AI.Diffusers.SchedulerConfig%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Diffusers.SchedulerConfig">
+
+
+
+  <h1 id="Doji_AI_Diffusers_SchedulerConfig" data-uid="Doji.AI.Diffusers.SchedulerConfig" class="text-break">
+Class SchedulerConfig  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SchedulerConfig : Config</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Doji.AI.Diffusers.Config.html">Config</a></div>
+      <div><span class="xref">SchedulerConfig</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_ClassName">Config.ClassName</a>
+    </div>
+    <div>
+      <a class="xref" href="Doji.AI.Diffusers.Config.html#Doji_AI_Diffusers_Config_DiffusersVersion">Config.DiffusersVersion</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_BetaEnd_" data-uid="Doji.AI.Diffusers.SchedulerConfig.BetaEnd*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_BetaEnd" data-uid="Doji.AI.Diffusers.SchedulerConfig.BetaEnd">
+  BetaEnd
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;beta_end&quot;)]
+public float? BetaEnd { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_BetaSchedule_" data-uid="Doji.AI.Diffusers.SchedulerConfig.BetaSchedule*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_BetaSchedule" data-uid="Doji.AI.Diffusers.SchedulerConfig.BetaSchedule">
+  BetaSchedule
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;beta_schedule&quot;)]
+public Schedule? BetaSchedule { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Schedule.html">Schedule</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_BetaStart_" data-uid="Doji.AI.Diffusers.SchedulerConfig.BetaStart*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_BetaStart" data-uid="Doji.AI.Diffusers.SchedulerConfig.BetaStart">
+  BetaStart
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;beta_start&quot;)]
+public float? BetaStart { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_ClipSample_" data-uid="Doji.AI.Diffusers.SchedulerConfig.ClipSample*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_ClipSample" data-uid="Doji.AI.Diffusers.SchedulerConfig.ClipSample">
+  ClipSample
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;clip_sample&quot;)]
+public bool? ClipSample { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_ClipSampleRange_" data-uid="Doji.AI.Diffusers.SchedulerConfig.ClipSampleRange*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_ClipSampleRange" data-uid="Doji.AI.Diffusers.SchedulerConfig.ClipSampleRange">
+  ClipSampleRange
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;clip_sample_range&quot;)]
+public float? ClipSampleRange { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_ConfigName_" data-uid="Doji.AI.Diffusers.SchedulerConfig.ConfigName*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_ConfigName" data-uid="Doji.AI.Diffusers.SchedulerConfig.ConfigName">
+  ConfigName
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ConfigName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_DynamicThresholdingRatio_" data-uid="Doji.AI.Diffusers.SchedulerConfig.DynamicThresholdingRatio*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_DynamicThresholdingRatio" data-uid="Doji.AI.Diffusers.SchedulerConfig.DynamicThresholdingRatio">
+  DynamicThresholdingRatio
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;dynamic_thresholding_ratio&quot;)]
+public float? DynamicThresholdingRatio { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_InterpolationType_" data-uid="Doji.AI.Diffusers.SchedulerConfig.InterpolationType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_InterpolationType" data-uid="Doji.AI.Diffusers.SchedulerConfig.InterpolationType">
+  InterpolationType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;interpolation_type&quot;)]
+public Interpolation? InterpolationType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Interpolation.html">Interpolation</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_InvertSigmas_" data-uid="Doji.AI.Diffusers.SchedulerConfig.InvertSigmas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_InvertSigmas" data-uid="Doji.AI.Diffusers.SchedulerConfig.InvertSigmas">
+  InvertSigmas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L162"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;invert_sigmas&quot;)]
+public bool? InvertSigmas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_NumTrainTimesteps_" data-uid="Doji.AI.Diffusers.SchedulerConfig.NumTrainTimesteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_NumTrainTimesteps" data-uid="Doji.AI.Diffusers.SchedulerConfig.NumTrainTimesteps">
+  NumTrainTimesteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L100"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;num_train_timesteps&quot;)]
+public int? NumTrainTimesteps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_OriginalInferenceSteps_" data-uid="Doji.AI.Diffusers.SchedulerConfig.OriginalInferenceSteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_OriginalInferenceSteps" data-uid="Doji.AI.Diffusers.SchedulerConfig.OriginalInferenceSteps">
+  OriginalInferenceSteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;original_inference_steps&quot;)]
+public int? OriginalInferenceSteps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_PredictionType_" data-uid="Doji.AI.Diffusers.SchedulerConfig.PredictionType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_PredictionType" data-uid="Doji.AI.Diffusers.SchedulerConfig.PredictionType">
+  PredictionType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;prediction_type&quot;)]
+public Prediction? PredictionType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Prediction.html">Prediction</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_RescaleBetasZeroSnr_" data-uid="Doji.AI.Diffusers.SchedulerConfig.RescaleBetasZeroSnr*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_RescaleBetasZeroSnr" data-uid="Doji.AI.Diffusers.SchedulerConfig.RescaleBetasZeroSnr">
+  RescaleBetasZeroSnr
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;rescale_betas_zero_snr&quot;)]
+public bool? RescaleBetasZeroSnr { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_SampleMaxValue_" data-uid="Doji.AI.Diffusers.SchedulerConfig.SampleMaxValue*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_SampleMaxValue" data-uid="Doji.AI.Diffusers.SchedulerConfig.SampleMaxValue">
+  SampleMaxValue
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;sample_max_value&quot;)]
+public float? SampleMaxValue { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_SetAlphaToOne_" data-uid="Doji.AI.Diffusers.SchedulerConfig.SetAlphaToOne*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_SetAlphaToOne" data-uid="Doji.AI.Diffusers.SchedulerConfig.SetAlphaToOne">
+  SetAlphaToOne
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;set_alpha_to_one&quot;)]
+public bool? SetAlphaToOne { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_Shift_" data-uid="Doji.AI.Diffusers.SchedulerConfig.Shift*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_Shift" data-uid="Doji.AI.Diffusers.SchedulerConfig.Shift">
+  Shift
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L150"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;shift&quot;)]
+public float? Shift { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_ShiftTerminal_" data-uid="Doji.AI.Diffusers.SchedulerConfig.ShiftTerminal*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_ShiftTerminal" data-uid="Doji.AI.Diffusers.SchedulerConfig.ShiftTerminal">
+  ShiftTerminal
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L159"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;shift_terminal&quot;)]
+public float? ShiftTerminal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_SigmaMax_" data-uid="Doji.AI.Diffusers.SchedulerConfig.SigmaMax*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_SigmaMax" data-uid="Doji.AI.Diffusers.SchedulerConfig.SigmaMax">
+  SigmaMax
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;sigma_max&quot;)]
+public float? SigmaMax { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_SigmaMin_" data-uid="Doji.AI.Diffusers.SchedulerConfig.SigmaMin*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_SigmaMin" data-uid="Doji.AI.Diffusers.SchedulerConfig.SigmaMin">
+  SigmaMin
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;sigma_min&quot;)]
+public float? SigmaMin { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_SkipPrkSteps_" data-uid="Doji.AI.Diffusers.SchedulerConfig.SkipPrkSteps*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_SkipPrkSteps" data-uid="Doji.AI.Diffusers.SchedulerConfig.SkipPrkSteps">
+  SkipPrkSteps
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;skip_prk_steps&quot;)]
+public bool? SkipPrkSteps { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_StepsOffset_" data-uid="Doji.AI.Diffusers.SchedulerConfig.StepsOffset*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_StepsOffset" data-uid="Doji.AI.Diffusers.SchedulerConfig.StepsOffset">
+  StepsOffset
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;steps_offset&quot;)]
+public int? StepsOffset { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_StochasticSampling_" data-uid="Doji.AI.Diffusers.SchedulerConfig.StochasticSampling*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_StochasticSampling" data-uid="Doji.AI.Diffusers.SchedulerConfig.StochasticSampling">
+  StochasticSampling
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;stochastic_sampling&quot;)]
+public bool? StochasticSampling { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_Thresholding_" data-uid="Doji.AI.Diffusers.SchedulerConfig.Thresholding*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_Thresholding" data-uid="Doji.AI.Diffusers.SchedulerConfig.Thresholding">
+  Thresholding
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L121"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;thresholding&quot;)]
+public bool? Thresholding { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_TimeShiftType_" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimeShiftType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_TimeShiftType" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimeShiftType">
+  TimeShiftType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L156"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;time_shift_type&quot;)]
+public string TimeShiftType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_TimestepScaling_" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimestepScaling*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_TimestepScaling" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimestepScaling">
+  TimestepScaling
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;timestep_scaling&quot;)]
+public float? TimestepScaling { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_TimestepSpacing_" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimestepSpacing*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_TimestepSpacing" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimestepSpacing">
+  TimestepSpacing
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;timestep_spacing&quot;)]
+public Spacing? TimestepSpacing { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Spacing.html">Spacing</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_TimestepType_" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimestepType*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_TimestepType" data-uid="Doji.AI.Diffusers.SchedulerConfig.TimestepType">
+  TimestepType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;timestep_type&quot;)]
+public Timestep? TimestepType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.Timestep.html">Timestep</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_TrainedBetas_" data-uid="Doji.AI.Diffusers.SchedulerConfig.TrainedBetas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_TrainedBetas" data-uid="Doji.AI.Diffusers.SchedulerConfig.TrainedBetas">
+  TrainedBetas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;trained_betas&quot;)]
+public float[] TrainedBetas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_UseBetaSigmas_" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseBetaSigmas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_UseBetaSigmas" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseBetaSigmas">
+  UseBetaSigmas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L171"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;use_beta_sigmas&quot;)]
+public bool? UseBetaSigmas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_UseDynamicShifting_" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseDynamicShifting*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_UseDynamicShifting" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseDynamicShifting">
+  UseDynamicShifting
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L153"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;use_dynamic_shifting&quot;)]
+public bool? UseDynamicShifting { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_UseExponentialSigmas_" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseExponentialSigmas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_UseExponentialSigmas" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseExponentialSigmas">
+  UseExponentialSigmas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;use_exponential_sigmas&quot;)]
+public bool? UseExponentialSigmas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_SchedulerConfig_UseKarrasSigmas_" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseKarrasSigmas*"></a>
+
+  <h3 id="Doji_AI_Diffusers_SchedulerConfig_UseKarrasSigmas" data-uid="Doji.AI.Diffusers.SchedulerConfig.UseKarrasSigmas">
+  UseKarrasSigmas
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Schedulers/SchedulerConfig.cs/#L133"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonProperty(&quot;use_karras_sigmas&quot;)]
+public bool? UseKarrasSigmas { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

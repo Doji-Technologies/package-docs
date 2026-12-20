@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class GgufFile </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class GgufFile ">
+      
+      <meta name="description" content="A GGUF file (version 2 or 3): its metadata and tensor table. The header is read when the file is opened; the tensor data stays in the file until  reads it.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.formats.gguf/new/master/apiSpec/new?filename=Doji_Gguf_GgufFile.md&amp;value=---%0Auid%3A%20Doji.Gguf.GgufFile%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.formats.gguf">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.Gguf.GgufFile">
+
+
+
+  <h1 id="Doji_Gguf_GgufFile" data-uid="Doji.Gguf.GgufFile" class="text-break">
+Class GgufFile  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.Gguf.html">Gguf</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A GGUF file (version 2 or 3): its metadata and tensor table. The header is read when the file is opened; the
+tensor data stays in the file until <a class="xref" href="Doji.Gguf.GgufFile.html#Doji_Gguf_GgufFile_ReadTensor_Doji_Gguf_GgufTensorInfo_Unity_Collections_NativeArray_System_Byte__">ReadTensor(GgufTensorInfo, NativeArray&lt;byte&gt;)</a> reads it.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class GgufFile</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">GgufFile</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_Gguf_GgufFile_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Metadata values are C# values: <code>byte</code>, <code>sbyte</code>, <code>ushort</code>, <code>short</code>, <code>uint</code>,
+<code>int</code>, <code>float</code>, <code>bool</code>, <code>string</code>, <code>ulong</code>, <code>long</code> and <code>double</code>. An array is a
+typed array of these (<code>string[]</code>, <code>int[]</code>, ...), or <code>object[]</code> for an array of arrays.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_Gguf_GgufFile_Alignment_" data-uid="Doji.Gguf.GgufFile.Alignment*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Alignment" data-uid="Doji.Gguf.GgufFile.Alignment">
+  Alignment
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The alignment of the tensor data: <code>general.alignment</code>, 32 by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long Alignment { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_Architecture_" data-uid="Doji.Gguf.GgufFile.Architecture*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Architecture" data-uid="Doji.Gguf.GgufFile.Architecture">
+  Architecture
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The architecture of the model: <code>general.architecture</code>, for example <code>llama</code> or <code>qwen35</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Architecture { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_DataOffset_" data-uid="Doji.Gguf.GgufFile.DataOffset*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_DataOffset" data-uid="Doji.Gguf.GgufFile.DataOffset">
+  DataOffset
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The position of the tensor data in the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long DataOffset { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_Metadata_" data-uid="Doji.Gguf.GgufFile.Metadata*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Metadata" data-uid="Doji.Gguf.GgufFile.Metadata">
+  Metadata
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyDictionary&lt;string, object&gt; Metadata { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2">IReadOnlyDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_Path_" data-uid="Doji.Gguf.GgufFile.Path*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Path" data-uid="Doji.Gguf.GgufFile.Path">
+  Path
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Path { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_Tensors_" data-uid="Doji.Gguf.GgufFile.Tensors*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Tensors" data-uid="Doji.Gguf.GgufFile.Tensors">
+  Tensors
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The tensors, in the order of the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;GgufTensorInfo&gt; Tensors { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_Version_" data-uid="Doji.Gguf.GgufFile.Version*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Version" data-uid="Doji.Gguf.GgufFile.Version">
+  Version
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The GGUF version of the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint Version { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_Gguf_GgufFile_ContainsKey_" data-uid="Doji.Gguf.GgufFile.ContainsKey*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_ContainsKey_System_String_" data-uid="Doji.Gguf.GgufFile.ContainsKey(System.String)">
+  ContainsKey(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L156"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ContainsKey(string key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_ContainsTensor_" data-uid="Doji.Gguf.GgufFile.ContainsTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_ContainsTensor_System_String_" data-uid="Doji.Gguf.GgufFile.ContainsTensor(System.String)">
+  ContainsTensor(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ContainsTensor(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_GetTensor_" data-uid="Doji.Gguf.GgufFile.GetTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_GetTensor_System_String_" data-uid="Doji.Gguf.GgufFile.GetTensor(System.String)">
+  GetTensor(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GgufTensorInfo GetTensor(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+    <dd><p>The file has no tensor <code class="paramref">name</code>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Doji_Gguf_GgufFile_GetValue_" data-uid="Doji.Gguf.GgufFile.GetValue*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_GetValue__1_System_String_" data-uid="Doji.Gguf.GgufFile.GetValue``1(System.String)">
+  GetValue&lt;T&gt;(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L181"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a metadata value as <code class="typeparamref">T</code>, as <a class="xref" href="Doji.Gguf.GgufFile.html#Doji_Gguf_GgufFile_TryGetValue__1_System_String___0__">TryGetValue&lt;T&gt;(string, out T)</a> does.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetValue&lt;T&gt;(string key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+    <dd><p>The file has no such key, or its value is not a <code class="typeparamref">T</code>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Doji_Gguf_GgufFile_GetValue_" data-uid="Doji.Gguf.GgufFile.GetValue*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_GetValue__1_System_String___0_" data-uid="Doji.Gguf.GgufFile.GetValue``1(System.String,``0)">
+  GetValue&lt;T&gt;(string, T)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a metadata value as <code class="typeparamref">T</code>, or <code class="paramref">defaultValue</code> when the file has no
+such key.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetValue&lt;T&gt;(string key, T defaultValue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>defaultValue</code> <span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_Open_" data-uid="Doji.Gguf.GgufFile.Open*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_Open_System_String_" data-uid="Doji.Gguf.GgufFile.Open(System.String)">
+  Open(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opens the GGUF file at <code class="paramref">path</code> and reads its header.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static GgufFile Open(string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Gguf.GgufFile.html">GgufFile</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_ReadTensor_" data-uid="Doji.Gguf.GgufFile.ReadTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_ReadTensor_Doji_Gguf_GgufTensorInfo_Doji_Gguf_GgufOutput_System_Boolean_System_Byte__" data-uid="Doji.Gguf.GgufFile.ReadTensor(Doji.Gguf.GgufTensorInfo,Doji.Gguf.GgufOutput,System.Boolean,System.Byte*)">
+  ReadTensor(GgufTensorInfo, GgufOutput, bool, byte*)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L242"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads <code class="paramref">tensor</code> and converts it to float32 or float16 into <code class="paramref">destination</code>,
+as <a class="xref" href="Doji.Gguf.GgufConvert.html#Doji_Gguf_GgufConvert_Schedule_Doji_Gguf_GgufType_System_Byte__System_Int32_System_Int32_Doji_Gguf_GgufOutput_System_Boolean_System_Byte__Unity_Jobs_JobHandle_">Schedule(GgufType, byte*, int, int, GgufOutput, bool, byte*, JobHandle)</a> does. Transposed, the data is [columns, rows].</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(GgufTensorInfo tensor, GgufOutput output, bool transpose, byte* destination)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tensor</code> <a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a></dt>
+    <dd></dd>
+    <dt><code>output</code> <a class="xref" href="Doji.Gguf.GgufOutput.html">GgufOutput</a></dt>
+    <dd></dd>
+    <dt><code>transpose</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_ReadTensor_" data-uid="Doji.Gguf.GgufFile.ReadTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_ReadTensor_Doji_Gguf_GgufTensorInfo_Doji_Gguf_GgufOutput_System_Boolean_Unity_Collections_NativeArray_System_Byte__" data-uid="Doji.Gguf.GgufFile.ReadTensor(Doji.Gguf.GgufTensorInfo,Doji.Gguf.GgufOutput,System.Boolean,Unity.Collections.NativeArray{System.Byte})">
+  ReadTensor(GgufTensorInfo, GgufOutput, bool, NativeArray&lt;byte&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L230"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads <code class="paramref">tensor</code> and converts it to float32 or float16 into <code class="paramref">destination</code>,
+as <a class="xref" href="Doji.Gguf.GgufConvert.html#Doji_Gguf_GgufConvert_Schedule_Doji_Gguf_GgufType_System_Byte__System_Int32_System_Int32_Doji_Gguf_GgufOutput_System_Boolean_System_Byte__Unity_Jobs_JobHandle_">Schedule(GgufType, byte*, int, int, GgufOutput, bool, byte*, JobHandle)</a> does. Transposed, the data is [columns, rows].</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(GgufTensorInfo tensor, GgufOutput output, bool transpose, NativeArray&lt;byte&gt; destination)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tensor</code> <a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a></dt>
+    <dd></dd>
+    <dt><code>output</code> <a class="xref" href="Doji.Gguf.GgufOutput.html">GgufOutput</a></dt>
+    <dd></dd>
+    <dt><code>transpose</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Unity.Collections.NativeArray_1.html">NativeArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_ReadTensor_" data-uid="Doji.Gguf.GgufFile.ReadTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_ReadTensor_Doji_Gguf_GgufTensorInfo_System_Byte__" data-uid="Doji.Gguf.GgufFile.ReadTensor(Doji.Gguf.GgufTensorInfo,System.Byte*)">
+  ReadTensor(GgufTensorInfo, byte*)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L224"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the data of <code class="paramref">tensor</code> as it is in the file, into <code class="paramref">destination</code>,
+which has room for <a class="xref" href="Doji.Gguf.GgufTensorInfo.html#Doji_Gguf_GgufTensorInfo_ByteCount">ByteCount</a> bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(GgufTensorInfo tensor, byte* destination)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tensor</code> <a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_ReadTensor_" data-uid="Doji.Gguf.GgufFile.ReadTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_ReadTensor_Doji_Gguf_GgufTensorInfo_Unity_Collections_NativeArray_System_Byte__" data-uid="Doji.Gguf.GgufFile.ReadTensor(Doji.Gguf.GgufTensorInfo,Unity.Collections.NativeArray{System.Byte})">
+  ReadTensor(GgufTensorInfo, NativeArray&lt;byte&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L213"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the data of <code class="paramref">tensor</code> as it is in the file, into the first
+<a class="xref" href="Doji.Gguf.GgufTensorInfo.html#Doji_Gguf_GgufTensorInfo_ByteCount">ByteCount</a> bytes of <code class="paramref">destination</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadTensor(GgufTensorInfo tensor, NativeArray&lt;byte&gt; destination)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tensor</code> <a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a></dt>
+    <dd></dd>
+    <dt><code>destination</code> <a class="xref" href="https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Unity.Collections.NativeArray_1.html">NativeArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_TryGetTensor_" data-uid="Doji.Gguf.GgufFile.TryGetTensor*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_TryGetTensor_System_String_Doji_Gguf_GgufTensorInfo__" data-uid="Doji.Gguf.GgufFile.TryGetTensor(System.String,Doji.Gguf.GgufTensorInfo@)">
+  TryGetTensor(string, out GgufTensorInfo)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L199"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetTensor(string name, out GgufTensorInfo tensor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="Doji.Gguf.GgufTensorInfo.html">GgufTensorInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Gguf_GgufFile_TryGetValue_" data-uid="Doji.Gguf.GgufFile.TryGetValue*"></a>
+
+  <h3 id="Doji_Gguf_GgufFile_TryGetValue__1_System_String___0__" data-uid="Doji.Gguf.GgufFile.TryGetValue``1(System.String,``0@)">
+  TryGetValue&lt;T&gt;(string, out T)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.gguf/blob/master/tools.doji.formats.gguf/Runtime/GgufFile.cs/#L162"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a metadata value as <code class="typeparamref">T</code>. A number converts to another number type when the value
+fits, for example a <code>uint</code> to an <code>int</code> or a <code>long</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetValue&lt;T&gt;(string key, out T value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

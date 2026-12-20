@@ -1,0 +1,1065 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.tokenizers/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.AddedToken.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.AddedToken.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.AddedToken",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.AddedToken.yml\" sourcestartlinenumber=\"1\">A token added to the vocabulary of a <xref href=\"Doji.AI.Tokenizers.Tokenizer\" data-throw-if-not-resolved=\"false\"></xref>, such as a special token. Added tokens are split\nout of the text before the model sees it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.BPEDecoder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.BPEDecoder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.BPEDecoder",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.BPEDecoder.yml\" sourcestartlinenumber=\"1\">Replaces the end-of-word suffix with a space, except after the last token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.ByteFallback.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.ByteFallback.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.ByteFallback",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.ByteFallback.yml\" sourcestartlinenumber=\"1\">Decodes runs of byte tokens (<code>&lt;0xE3&gt;</code>) as UTF-8; each byte of an invalid run becomes U+FFFD.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.ByteLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.ByteLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.ByteLevel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.ByteLevel.yml\" sourcestartlinenumber=\"1\">Maps the characters of byte-level tokens back to bytes and decodes them as UTF-8.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.CTC.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.CTC.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.CTC",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.CTC.yml\" sourcestartlinenumber=\"1\">The decoder of CTC speech models: merges repeated tokens and drops the padding token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.Decoder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.Decoder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.Decoder",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.Decoder.yml\" sourcestartlinenumber=\"1\">Turns tokens back into text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.Fuse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.Fuse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.Fuse",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.Fuse.yml\" sourcestartlinenumber=\"1\">Joins all tokens into one.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.Metaspace.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.Metaspace.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.Metaspace",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.Metaspace.yml\" sourcestartlinenumber=\"1\">Turns '▁' back into spaces, and drops the one in front of the first token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.Replace.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.Replace.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.Replace",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.Sequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.Sequence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.Sequence",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.Strip.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.Strip.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.Strip",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.Strip.yml\" sourcestartlinenumber=\"1\">Removes up to <xref href=\"Doji.AI.Tokenizers.Decoders.Strip.Start\" data-throw-if-not-resolved=\"false\"></xref> leading and <xref href=\"Doji.AI.Tokenizers.Decoders.Strip.Stop\" data-throw-if-not-resolved=\"false\"></xref> trailing <xref href=\"Doji.AI.Tokenizers.Decoders.Strip.Content\" data-throw-if-not-resolved=\"false\"></xref> characters of each token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.WordPiece.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.WordPiece.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders.WordPiece",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Decoders.WordPiece.yml\" sourcestartlinenumber=\"1\">Joins WordPiece tokens: drops the continuation prefix, and puts a space before the other tokens.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Decoders.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Decoders.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Decoders",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Encoding.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Encoding.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Encoding",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Encoding.yml\" sourcestartlinenumber=\"1\">The result of <xref href=\"Doji.AI.Tokenizers.Tokenizer.Encode(System.String%2cSystem.String%2cSystem.Boolean)\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.ModelProto.PieceType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.ModelProto.PieceType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.ModelProto.PieceType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.ModelProto.SentencePiece.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.ModelProto.SentencePiece.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.ModelProto.SentencePiece",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.ModelProto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.ModelProto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.ModelProto",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.ModelProto.yml\" sourcestartlinenumber=\"1\">The contents of a sentencepiece model file (for example <code>tokenizer.model</code>) that\n<xref href=\"Doji.AI.Tokenizers.SentencePieceProcessor\" data-throw-if-not-resolved=\"false\"></xref> uses. Change it before creating the processor to change how it tokenizes,\nas transformers does for its non-legacy Llama tokenizer (<xref href=\"Doji.AI.Tokenizers.NormalizerSpec.AddDummyPrefix\" data-throw-if-not-resolved=\"false\"></xref>).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.ModelType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.ModelType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.ModelType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Models.BPE.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Models.BPE.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Models.BPE",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Models.BPE.yml\" sourcestartlinenumber=\"1\">Byte-pair encoding: starts from the characters of a word and merges pairs by rank.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Models.Model.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Models.Model.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Models.Model",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Models.Model.yml\" sourcestartlinenumber=\"1\">Splits a word into tokens of its vocabulary.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Models.Unigram.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Models.Unigram.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Models.Unigram",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Models.Unigram.yml\" sourcestartlinenumber=\"1\">The unigram language model of sentencepiece: the segmentation with the best total score.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Models.WordLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Models.WordLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Models.WordLevel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Models.WordLevel.yml\" sourcestartlinenumber=\"1\">Maps each word to its id, or to the unknown token.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Models.WordPiece.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Models.WordPiece.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Models.WordPiece",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Models.WordPiece.yml\" sourcestartlinenumber=\"1\">WordPiece, as BERT uses: the longest tokens of the vocabulary from the start of the word, with the\ncontinuation prefix (<code>##</code>) inside the word.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Models.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Models.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Models",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.NormalizerSpec.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.NormalizerSpec.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.NormalizerSpec",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.NormalizerSpec.yml\" sourcestartlinenumber=\"1\">How a sentencepiece model normalizes the text before tokenizing it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.BertNormalizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.BertNormalizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.BertNormalizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.BertNormalizer.yml\" sourcestartlinenumber=\"1\">The normalizer of BERT: cleans the text, splits Chinese characters, strips accents and lowercases.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.ByteLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.ByteLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.ByteLevel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.ByteLevel.yml\" sourcestartlinenumber=\"1\">Maps each byte of the UTF-8 text to a printable character, as the ByteLevel pre-tokenizer does.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Lowercase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Lowercase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Lowercase",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFC.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFC.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.NFC",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFD.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFD.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.NFD",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFKC.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFKC.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.NFKC",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFKD.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.NFKD.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.NFKD",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Nmt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Nmt.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Nmt",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.Nmt.yml\" sourcestartlinenumber=\"1\">The normalizer of sentencepiece's NMT rules: removes control characters and makes some characters spaces.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Normalizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Normalizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Normalizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.Normalizer.yml\" sourcestartlinenumber=\"1\">Changes the text before it is split, for example to lowercase it or to apply Unicode normalization.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Pattern.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Pattern.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Pattern",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.Pattern.yml\" sourcestartlinenumber=\"1\">The pattern of a Replace normalizer or a Split pre-tokenizer: a literal string or an Oniguruma regex.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Precompiled.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Precompiled.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Precompiled",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.Precompiled.yml\" sourcestartlinenumber=\"1\">The normalization rules of a sentencepiece model (its precompiled charsmap), applied per grapheme as the\ntokenizers library does.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Prepend.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Prepend.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Prepend",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Replace.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Replace.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Replace",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Sequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Sequence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Sequence",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.Strip.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.Strip.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.Strip",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.StripAccents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.StripAccents.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers.StripAccents",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Normalizers.StripAccents.yml\" sourcestartlinenumber=\"1\">Removes the combining marks. Usually follows NFD.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Normalizers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Normalizers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Normalizers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.BertProcessing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.BertProcessing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.BertProcessing",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PostProcessors.BertProcessing.yml\" sourcestartlinenumber=\"1\">BERT's <code>[CLS] A [SEP] B [SEP]</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.ByteLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.ByteLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.ByteLevel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PostProcessors.ByteLevel.yml\" sourcestartlinenumber=\"1\">Changes only the offsets, which this port does not compute.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.PostProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.PostProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.PostProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PostProcessors.PostProcessor.yml\" sourcestartlinenumber=\"1\">Adds the special tokens of a model around the encoded text, such as a BOS token, and sets the type ids of a pair.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.RobertaProcessing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.RobertaProcessing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.RobertaProcessing",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PostProcessors.RobertaProcessing.yml\" sourcestartlinenumber=\"1\">RoBERTa's <code>&lt;s&gt; A &lt;/s&gt;&lt;/s&gt; B &lt;/s&gt;</code>, with all type ids 0.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.Sequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.Sequence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.Sequence",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.Piece.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.Piece.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.Piece",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.Piece.yml\" sourcestartlinenumber=\"1\">A piece of a template: a special token, or one of the sequences (A or B), with its type id.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors.TemplateProcessing",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PostProcessors.TemplateProcessing.yml\" sourcestartlinenumber=\"1\">Adds special tokens by a template, such as <code>&quot;&lt;s&gt; $A &lt;/s&gt;&quot;</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PostProcessors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PostProcessors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PostProcessors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.BertPreTokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.BertPreTokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.BertPreTokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.BertPreTokenizer.yml\" sourcestartlinenumber=\"1\">The pre-tokenizer of BERT: splits at whitespace and isolates punctuation.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.ByteLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.ByteLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.ByteLevel",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.ByteLevel.yml\" sourcestartlinenumber=\"1\">Splits like GPT-2, then maps each byte of the UTF-8 text to a printable character.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.CharDelimiterSplit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.CharDelimiterSplit.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.CharDelimiterSplit",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Digits.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Digits.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.Digits",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.Digits.yml\" sourcestartlinenumber=\"1\">Splits off the digits, each on its own or in runs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Metaspace.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Metaspace.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.Metaspace",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.Metaspace.yml\" sourcestartlinenumber=\"1\">Replaces spaces with '▁' (U+2581), as sentencepiece does, adds one in front, and splits before each.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.PreTokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.PreTokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.PreTokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.PreTokenizer.yml\" sourcestartlinenumber=\"1\">Splits the normalized text into words. The model tokenizes each word on its own.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.PrependScheme.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.PrependScheme.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.PrependScheme",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Punctuation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Punctuation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.Punctuation",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Sequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Sequence.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.Sequence",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Split.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Split.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.Split",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.Split.yml\" sourcestartlinenumber=\"1\">Splits at the matches of a pattern.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.SplitDelimiterBehavior.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.SplitDelimiterBehavior.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.SplitDelimiterBehavior",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.SplitDelimiterBehavior.yml\" sourcestartlinenumber=\"1\">How a split keeps the matches of its pattern.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Whitespace.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.Whitespace.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.Whitespace",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.Whitespace.yml\" sourcestartlinenumber=\"1\">Splits into runs of word characters and runs of other characters, without the whitespace.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.WhitespaceSplit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.WhitespaceSplit.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers.WhitespaceSplit",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.PreTokenizers.WhitespaceSplit.yml\" sourcestartlinenumber=\"1\">Splits at whitespace.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.PreTokenizers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.PreTokenizers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.SentencePieceProcessor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.SentencePieceProcessor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.SentencePieceProcessor",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.SentencePieceProcessor.yml\" sourcestartlinenumber=\"1\">Encodes text into ids and decodes ids into text with a sentencepiece model (for example <code>tokenizer.model</code> of\nLlama, Phi-3 or T5). A C# port of Google's sentencepiece library: it gives the same ids and text as its\n<code>SentencePieceProcessor</code> for BPE and unigram models, with normalization rules, user defined symbols and\nbyte fallback.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Token.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Token.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Token",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Token.yml\" sourcestartlinenumber=\"1\">A token: its id in the vocabulary and its text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.Tokenizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.Tokenizer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.Tokenizer",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.Tokenizer.yml\" sourcestartlinenumber=\"1\">A port of the Hugging Face tokenizers library: reads <code>tokenizer.json</code> and encodes and decodes like it.\nA text goes through the added tokens, the <xref href=\"Doji.AI.Tokenizers.Tokenizer.Normalizer\" data-throw-if-not-resolved=\"false\"></xref>, the <xref href=\"Doji.AI.Tokenizers.Tokenizer.PreTokenizer\" data-throw-if-not-resolved=\"false\"></xref>, the\n<xref href=\"Doji.AI.Tokenizers.Tokenizer.Model\" data-throw-if-not-resolved=\"false\"></xref> and the <xref href=\"Doji.AI.Tokenizers.Tokenizer.PostProcessor\" data-throw-if-not-resolved=\"false\"></xref>; the <xref href=\"Doji.AI.Tokenizers.Tokenizer.Decoder\" data-throw-if-not-resolved=\"false\"></xref> turns tokens back into text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.TrainerSpec.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.TrainerSpec.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers.TrainerSpec",
+      "Summary": "<p sourcefile=\"api/Doji.AI.Tokenizers.TrainerSpec.yml\" sourcestartlinenumber=\"1\">The training settings of a sentencepiece model that change how it tokenizes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.Tokenizers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.Tokenizers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.Tokenizers",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

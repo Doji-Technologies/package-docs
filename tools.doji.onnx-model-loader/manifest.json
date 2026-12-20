@@ -1,0 +1,205 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.onnx-model-loader/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver",
+      "Summary": "<p sourcefile=\"api/Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.yml\" sourcestartlinenumber=\"1\">Interface for receiving callbacks for metadata during ONNX import.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.InferenceEngine.ONNXModelMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.InferenceEngine.ONNXModelMetadata.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.InferenceEngine.ONNXModelMetadata",
+      "Summary": "<p sourcefile=\"api/Doji.AI.InferenceEngine.ONNXModelMetadata.yml\" sourcestartlinenumber=\"1\">Contains additional metadata about the ONNX model, stored in the ONNX file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.InferenceEngine.OnnxImportException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.InferenceEngine.OnnxImportException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.InferenceEngine.OnnxImportException",
+      "Summary": "<p sourcefile=\"api/Doji.AI.InferenceEngine.OnnxImportException.yml\" sourcestartlinenumber=\"1\">Thrown when an ONNX model cannot be converted. The message names the model file and lists\nevery conversion error, such as unsupported operators or data types.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.InferenceEngine.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.InferenceEngine.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.InferenceEngine",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.OnnxModelLoader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.OnnxModelLoader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI.OnnxModelLoader",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.AI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.AI.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.AI",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/doji.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/doji.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/loading-models.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/loading-models.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/quantization-and-sentis-files.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/quantization-and-sentis-files.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

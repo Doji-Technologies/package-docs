@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Performance </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Performance ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.transformers/blob/master/docs/manual/performance.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="performance">Performance</h1>
+
+<p>Performance shows up at three points in a chat. You load the model, wait for the first part of the reply, then watch the rest appear. GPU memory affects which models and prompt lengths your app can handle.</p>
+<h2 id="loading-the-model">Loading the model</h2>
+<p><strong>Load time</strong> is how long it takes to read the model files and get the model ready to answer. It depends on how much data the app needs to read, how fast the drive can supply it, and how long it takes to prepare the model for the GPU. Keep the model loaded if your app will answer more than one prompt.</p>
+<p>A <strong>cold read</strong> has to fetch the model data from storage. On a <strong>warm read</strong>, the operating system may still have some or all of the file in memory from a previous load. A quick reload can therefore give a very different result from a cold start on the same machine. When measuring startup, record the drive type and whether the file was already cached. Measure any first-time download or conversion separately.</p>
+<h2 id="waiting-for-the-first-part-of-the-reply">Waiting for the first part of the reply</h2>
+<p><strong>Prefill</strong> is when the model reads the prompt. A prompt may include chat history, instructions, or pasted text as well as the latest message. More text usually means a longer wait before the reply starts.</p>
+<p>The model reads text in <strong>tokens</strong>. A token can be a whole word, part of a word, or punctuation. For prefill, the examples below report seconds to the first token so you can see how long the initial wait was.</p>
+<h2 id="streaming-the-reply">Streaming the reply</h2>
+<p><strong>Decode</strong> is when the model generates the reply, one token at a time. Decode speed is measured in <strong>tokens per second</strong>. Higher numbers mean the reply appears faster.</p>
+<h2 id="fitting-the-model-in-gpu-memory">Fitting the model in GPU memory</h2>
+<p><strong>VRAM</strong> is the memory on the graphics card. The model uses it for the model data, temporary work, and a cache for the text it has already processed.</p>
+<p><strong>Peak VRAM</strong> is the most GPU memory used during a run. Leave room for the rest of your Unity app, which shares the same GPU. Start with a small model and check memory use in the scene where it will run, using prompts close to what players will send.</p>
+<p>On Windows, Direct3D 11 and Direct3D 12 can differ in speed and peak GPU memory, especially for long prompts. If your app is close to the GPU's memory limit, compare both with the same model and prompt in your own build.</p>
+<h2 id="how-the-cache-affects-speed-and-memory">How the cache affects speed and memory</h2>
+<p>The <strong>KV cache</strong> saves work the model has already done on earlier tokens. As the model adds to its reply, it can reuse that work. If your app keeps the cache between chat turns, the model can also reuse the part of the prompt that matches what it already processed.</p>
+<ul>
+<li>A <strong>dynamic cache</strong> starts small and grows as the model processes more text. Copying data into a larger buffer takes time and can briefly use extra memory.</li>
+<li>A <strong>static cache</strong> reserves room for a set number of tokens and writes each new entry into that space. That can speed up long replies. Reserving much more room than you need uses extra VRAM and can slow generation.</li>
+</ul>
+<p>The two caches can have similar peak VRAM when the static capacity is close to the number of tokens the dynamic cache actually holds. Peak VRAM also includes the model and its temporary GPU buffers.</p>
+<p>See <a href="generating-text.html#reuse-the-cache-between-turns">how to reuse a cache between turns</a>.</p>
+<h2 id="faster-replies-that-repeat-the-prompt">Faster replies that repeat the prompt</h2>
+<p>Some replies copy large parts of the prompt: a code edit, a rewrite of a paragraph, an answer that quotes names or numbers from a document. For these, <strong>prompt lookup decoding</strong> can make decode about twice as fast. It is off by default, because it makes most other replies slower.</p>
+<p>How it works: the model guesses the next few tokens by finding the last tokens of the text earlier in the prompt, and copying what came after them. One run of the model then checks all the guesses at once. Checking a few tokens costs about as much as generating one, so each correct guess saves a run. The model keeps only the guesses it would have chosen anyway, so the reply is exactly the same as without prompt lookup.</p>
+<p>Turn it on with <code>PromptLookupNumTokens</code>, the most tokens to guess per step. transformers calls the same setting <code>prompt_lookup_num_tokens</code>.</p>
+<pre><code class="lang-csharp">var config = new GenerationConfig {
+    MaxNewTokens = 256,
+    PromptLookupNumTokens = 10,
+};
+int[] ids = model.Generate(prompt, config);
+</code></pre>
+<p><code>MaxMatchingNgramSize</code> (default 2) sets how many of the last tokens the model looks up.</p>
+<p>When to use it:</p>
+<ul>
+<li>Use it when the reply is mostly text from the prompt. In our tests, a code edit was decoded about twice as fast.</li>
+<li>Don't use it for free chat. The guesses are mostly wrong, and each wrong guess costs more than a normal step. In our tests, chat replies were decoded 15 to 35 percent slower.</li>
+<li>Measure your own prompts with and without it. The gain depends on how much of the reply repeats the prompt.</li>
+</ul>
+<p>Requirements:</p>
+<ul>
+<li>Greedy decoding only: <code>DoSample</code> must be false. Prompt lookup throws an exception with sampling.</li>
+<li>GGUF files loaded with <code>FromGguf</code>, of the architectures <code>llama</code>, <code>qwen2</code>, <code>qwen3</code> and <code>phi3</code>. ONNX and <code>.sentis</code> models are not supported, and neither is Qwen3.5.</li>
+<li>A static cache. Without a <code>cache</code> argument, generation creates one. If you pass your own cache, create it with <code>model.CreateStaticCache(capacity)</code>.</li>
+</ul>
+<h2 id="short-runs-of-a-few-tokens">Short runs of a few tokens</h2>
+<p>A run of a few tokens (up to 16) costs little more than a run of one, because the model reads its weights once for all of them. This is automatic and needs no setting. It is what makes prompt lookup decoding pay off.</p>
+<h2 id="example-measurements">Example measurements</h2>
+<table>
+<thead>
+<tr>
+<th>Model file</th>
+<th style="text-align: right;">Wait for first token</th>
+<th style="text-align: right;">Decode speed</th>
+<th style="text-align: right;">Peak extra VRAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3 8B Q8_0 (GGUF)</td>
+<td style="text-align: right;">7.1 s</td>
+<td style="text-align: right;">27 tokens/s</td>
+<td style="text-align: right;">8.8 GB</td>
+</tr>
+<tr>
+<td>Qwen3 14B IQ4_XS (GGUF)</td>
+<td style="text-align: right;">11.2 s</td>
+<td style="text-align: right;">13.9 tokens/s</td>
+<td style="text-align: right;">8.1 GB</td>
+</tr>
+</tbody>
+</table>
+<p>Decode speed and peak extra VRAM were measured after a short prompt. Peak extra VRAM is the increase above idle. The wait for the first token was measured separately with a prompt of about 2,000 tokens. The 14B file stores model data at lower precision, which helps explain its lower memory use.</p>
+<p>Measured on November 27, 2026, in Unity 6000.6.4f1 on an NVIDIA GeForce RTX 3060 (12 GB) with an Intel Core i7-4790K, using Direct3D 12 and the GPU Compute backend.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

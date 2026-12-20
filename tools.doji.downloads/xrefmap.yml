@@ -1,0 +1,318 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: Doji.Downloads
+  name: Doji.Downloads
+  href: api/Doji.Downloads.html
+  commentId: N:Doji.Downloads
+  fullName: Doji.Downloads
+  nameWithType: Doji.Downloads
+- uid: Doji.Downloads.DownloadProgress
+  name: DownloadProgress
+  href: api/Doji.Downloads.DownloadProgress.html
+  commentId: T:Doji.Downloads.DownloadProgress
+  fullName: Doji.Downloads.DownloadProgress
+  nameWithType: DownloadProgress
+- uid: Doji.Downloads.DownloadProgress.#ctor(System.Int64,System.Nullable{System.Int64})
+  name: DownloadProgress(long, long?)
+  href: api/Doji.Downloads.DownloadProgress.html#Doji_Downloads_DownloadProgress__ctor_System_Int64_System_Nullable_System_Int64__
+  commentId: M:Doji.Downloads.DownloadProgress.#ctor(System.Int64,System.Nullable{System.Int64})
+  name.vb: New(Long, Long?)
+  fullName: Doji.Downloads.DownloadProgress.DownloadProgress(long, long?)
+  fullName.vb: Doji.Downloads.DownloadProgress.New(Long, Long?)
+  nameWithType: DownloadProgress.DownloadProgress(long, long?)
+  nameWithType.vb: DownloadProgress.New(Long, Long?)
+- uid: Doji.Downloads.DownloadProgress.#ctor*
+  name: DownloadProgress
+  href: api/Doji.Downloads.DownloadProgress.html#Doji_Downloads_DownloadProgress__ctor_
+  commentId: Overload:Doji.Downloads.DownloadProgress.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Doji.Downloads.DownloadProgress.DownloadProgress
+  fullName.vb: Doji.Downloads.DownloadProgress.New
+  nameWithType: DownloadProgress.DownloadProgress
+  nameWithType.vb: DownloadProgress.New
+- uid: Doji.Downloads.DownloadProgress.DownloadedBytes
+  name: DownloadedBytes
+  href: api/Doji.Downloads.DownloadProgress.html#Doji_Downloads_DownloadProgress_DownloadedBytes
+  commentId: P:Doji.Downloads.DownloadProgress.DownloadedBytes
+  fullName: Doji.Downloads.DownloadProgress.DownloadedBytes
+  nameWithType: DownloadProgress.DownloadedBytes
+- uid: Doji.Downloads.DownloadProgress.DownloadedBytes*
+  name: DownloadedBytes
+  href: api/Doji.Downloads.DownloadProgress.html#Doji_Downloads_DownloadProgress_DownloadedBytes_
+  commentId: Overload:Doji.Downloads.DownloadProgress.DownloadedBytes
+  isSpec: "True"
+  fullName: Doji.Downloads.DownloadProgress.DownloadedBytes
+  nameWithType: DownloadProgress.DownloadedBytes
+- uid: Doji.Downloads.DownloadProgress.TotalBytes
+  name: TotalBytes
+  href: api/Doji.Downloads.DownloadProgress.html#Doji_Downloads_DownloadProgress_TotalBytes
+  commentId: P:Doji.Downloads.DownloadProgress.TotalBytes
+  fullName: Doji.Downloads.DownloadProgress.TotalBytes
+  nameWithType: DownloadProgress.TotalBytes
+- uid: Doji.Downloads.DownloadProgress.TotalBytes*
+  name: TotalBytes
+  href: api/Doji.Downloads.DownloadProgress.html#Doji_Downloads_DownloadProgress_TotalBytes_
+  commentId: Overload:Doji.Downloads.DownloadProgress.TotalBytes
+  isSpec: "True"
+  fullName: Doji.Downloads.DownloadProgress.TotalBytes
+  nameWithType: DownloadProgress.TotalBytes
+- uid: Doji.Downloads.FileLock
+  name: FileLock
+  href: api/Doji.Downloads.FileLock.html
+  commentId: T:Doji.Downloads.FileLock
+  fullName: Doji.Downloads.FileLock
+  nameWithType: FileLock
+- uid: Doji.Downloads.FileLock.AcquireAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)
+  name: AcquireAsync(string, TimeSpan, CancellationToken)
+  href: api/Doji.Downloads.FileLock.html#Doji_Downloads_FileLock_AcquireAsync_System_String_System_TimeSpan_System_Threading_CancellationToken_
+  commentId: M:Doji.Downloads.FileLock.AcquireAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)
+  name.vb: AcquireAsync(String, TimeSpan, CancellationToken)
+  fullName: Doji.Downloads.FileLock.AcquireAsync(string, System.TimeSpan, System.Threading.CancellationToken)
+  fullName.vb: Doji.Downloads.FileLock.AcquireAsync(String, System.TimeSpan, System.Threading.CancellationToken)
+  nameWithType: FileLock.AcquireAsync(string, TimeSpan, CancellationToken)
+  nameWithType.vb: FileLock.AcquireAsync(String, TimeSpan, CancellationToken)
+- uid: Doji.Downloads.FileLock.AcquireAsync*
+  name: AcquireAsync
+  href: api/Doji.Downloads.FileLock.html#Doji_Downloads_FileLock_AcquireAsync_
+  commentId: Overload:Doji.Downloads.FileLock.AcquireAsync
+  isSpec: "True"
+  fullName: Doji.Downloads.FileLock.AcquireAsync
+  nameWithType: FileLock.AcquireAsync
+- uid: Doji.Downloads.FileLock.Dispose
+  name: Dispose()
+  href: api/Doji.Downloads.FileLock.html#Doji_Downloads_FileLock_Dispose
+  commentId: M:Doji.Downloads.FileLock.Dispose
+  fullName: Doji.Downloads.FileLock.Dispose()
+  nameWithType: FileLock.Dispose()
+- uid: Doji.Downloads.FileLock.Dispose*
+  name: Dispose
+  href: api/Doji.Downloads.FileLock.html#Doji_Downloads_FileLock_Dispose_
+  commentId: Overload:Doji.Downloads.FileLock.Dispose
+  isSpec: "True"
+  fullName: Doji.Downloads.FileLock.Dispose
+  nameWithType: FileLock.Dispose
+- uid: Doji.Downloads.FileLock.TryAcquire(System.String,Doji.Downloads.FileLock@)
+  name: TryAcquire(string, out FileLock)
+  href: api/Doji.Downloads.FileLock.html#Doji_Downloads_FileLock_TryAcquire_System_String_Doji_Downloads_FileLock__
+  commentId: M:Doji.Downloads.FileLock.TryAcquire(System.String,Doji.Downloads.FileLock@)
+  name.vb: TryAcquire(String, FileLock)
+  fullName: Doji.Downloads.FileLock.TryAcquire(string, out Doji.Downloads.FileLock)
+  fullName.vb: Doji.Downloads.FileLock.TryAcquire(String, Doji.Downloads.FileLock)
+  nameWithType: FileLock.TryAcquire(string, out FileLock)
+  nameWithType.vb: FileLock.TryAcquire(String, FileLock)
+- uid: Doji.Downloads.FileLock.TryAcquire*
+  name: TryAcquire
+  href: api/Doji.Downloads.FileLock.html#Doji_Downloads_FileLock_TryAcquire_
+  commentId: Overload:Doji.Downloads.FileLock.TryAcquire
+  isSpec: "True"
+  fullName: Doji.Downloads.FileLock.TryAcquire
+  nameWithType: FileLock.TryAcquire
+- uid: Doji.Downloads.JsonStateStore
+  name: JsonStateStore
+  href: api/Doji.Downloads.JsonStateStore.html
+  commentId: T:Doji.Downloads.JsonStateStore
+  fullName: Doji.Downloads.JsonStateStore
+  nameWithType: JsonStateStore
+- uid: Doji.Downloads.JsonStateStore.Delete(System.String)
+  name: Delete(string)
+  href: api/Doji.Downloads.JsonStateStore.html#Doji_Downloads_JsonStateStore_Delete_System_String_
+  commentId: M:Doji.Downloads.JsonStateStore.Delete(System.String)
+  name.vb: Delete(String)
+  fullName: Doji.Downloads.JsonStateStore.Delete(string)
+  fullName.vb: Doji.Downloads.JsonStateStore.Delete(String)
+  nameWithType: JsonStateStore.Delete(string)
+  nameWithType.vb: JsonStateStore.Delete(String)
+- uid: Doji.Downloads.JsonStateStore.Delete*
+  name: Delete
+  href: api/Doji.Downloads.JsonStateStore.html#Doji_Downloads_JsonStateStore_Delete_
+  commentId: Overload:Doji.Downloads.JsonStateStore.Delete
+  isSpec: "True"
+  fullName: Doji.Downloads.JsonStateStore.Delete
+  nameWithType: JsonStateStore.Delete
+- uid: Doji.Downloads.JsonStateStore.Load*
+  name: Load
+  href: api/Doji.Downloads.JsonStateStore.html#Doji_Downloads_JsonStateStore_Load_
+  commentId: Overload:Doji.Downloads.JsonStateStore.Load
+  isSpec: "True"
+  fullName: Doji.Downloads.JsonStateStore.Load
+  nameWithType: JsonStateStore.Load
+- uid: Doji.Downloads.JsonStateStore.Load``1(System.String)
+  name: Load<TState>(string)
+  href: api/Doji.Downloads.JsonStateStore.html#Doji_Downloads_JsonStateStore_Load__1_System_String_
+  commentId: M:Doji.Downloads.JsonStateStore.Load``1(System.String)
+  name.vb: Load(Of TState)(String)
+  fullName: Doji.Downloads.JsonStateStore.Load<TState>(string)
+  fullName.vb: Doji.Downloads.JsonStateStore.Load(Of TState)(String)
+  nameWithType: JsonStateStore.Load<TState>(string)
+  nameWithType.vb: JsonStateStore.Load(Of TState)(String)
+- uid: Doji.Downloads.JsonStateStore.Save*
+  name: Save
+  href: api/Doji.Downloads.JsonStateStore.html#Doji_Downloads_JsonStateStore_Save_
+  commentId: Overload:Doji.Downloads.JsonStateStore.Save
+  isSpec: "True"
+  fullName: Doji.Downloads.JsonStateStore.Save
+  nameWithType: JsonStateStore.Save
+- uid: Doji.Downloads.JsonStateStore.Save``1(System.String,``0)
+  name: Save<TState>(string, TState)
+  href: api/Doji.Downloads.JsonStateStore.html#Doji_Downloads_JsonStateStore_Save__1_System_String___0_
+  commentId: M:Doji.Downloads.JsonStateStore.Save``1(System.String,``0)
+  name.vb: Save(Of TState)(String, TState)
+  fullName: Doji.Downloads.JsonStateStore.Save<TState>(string, TState)
+  fullName.vb: Doji.Downloads.JsonStateStore.Save(Of TState)(String, TState)
+  nameWithType: JsonStateStore.Save<TState>(string, TState)
+  nameWithType.vb: JsonStateStore.Save(Of TState)(String, TState)
+- uid: Doji.Downloads.PersistentItemQueueState
+  name: PersistentItemQueueState
+  href: api/Doji.Downloads.PersistentItemQueueState.html
+  commentId: T:Doji.Downloads.PersistentItemQueueState
+  fullName: Doji.Downloads.PersistentItemQueueState
+  nameWithType: PersistentItemQueueState
+- uid: Doji.Downloads.PersistentItemQueueState.Create(System.Collections.Generic.IEnumerable{System.String})
+  name: Create(IEnumerable<string>)
+  href: api/Doji.Downloads.PersistentItemQueueState.html#Doji_Downloads_PersistentItemQueueState_Create_System_Collections_Generic_IEnumerable_System_String__
+  commentId: M:Doji.Downloads.PersistentItemQueueState.Create(System.Collections.Generic.IEnumerable{System.String})
+  name.vb: Create(IEnumerable(Of String))
+  fullName: Doji.Downloads.PersistentItemQueueState.Create(System.Collections.Generic.IEnumerable<string>)
+  fullName.vb: Doji.Downloads.PersistentItemQueueState.Create(System.Collections.Generic.IEnumerable(Of String))
+  nameWithType: PersistentItemQueueState.Create(IEnumerable<string>)
+  nameWithType.vb: PersistentItemQueueState.Create(IEnumerable(Of String))
+- uid: Doji.Downloads.PersistentItemQueueState.Create*
+  name: Create
+  href: api/Doji.Downloads.PersistentItemQueueState.html#Doji_Downloads_PersistentItemQueueState_Create_
+  commentId: Overload:Doji.Downloads.PersistentItemQueueState.Create
+  isSpec: "True"
+  fullName: Doji.Downloads.PersistentItemQueueState.Create
+  nameWithType: PersistentItemQueueState.Create
+- uid: Doji.Downloads.PersistentItemQueueState.CurrentItemKey
+  name: CurrentItemKey
+  href: api/Doji.Downloads.PersistentItemQueueState.html#Doji_Downloads_PersistentItemQueueState_CurrentItemKey
+  commentId: P:Doji.Downloads.PersistentItemQueueState.CurrentItemKey
+  fullName: Doji.Downloads.PersistentItemQueueState.CurrentItemKey
+  nameWithType: PersistentItemQueueState.CurrentItemKey
+- uid: Doji.Downloads.PersistentItemQueueState.CurrentItemKey*
+  name: CurrentItemKey
+  href: api/Doji.Downloads.PersistentItemQueueState.html#Doji_Downloads_PersistentItemQueueState_CurrentItemKey_
+  commentId: Overload:Doji.Downloads.PersistentItemQueueState.CurrentItemKey
+  isSpec: "True"
+  fullName: Doji.Downloads.PersistentItemQueueState.CurrentItemKey
+  nameWithType: PersistentItemQueueState.CurrentItemKey
+- uid: Doji.Downloads.PersistentItemQueueState.PendingItemKeys
+  name: PendingItemKeys
+  href: api/Doji.Downloads.PersistentItemQueueState.html#Doji_Downloads_PersistentItemQueueState_PendingItemKeys
+  commentId: P:Doji.Downloads.PersistentItemQueueState.PendingItemKeys
+  fullName: Doji.Downloads.PersistentItemQueueState.PendingItemKeys
+  nameWithType: PersistentItemQueueState.PendingItemKeys
+- uid: Doji.Downloads.PersistentItemQueueState.PendingItemKeys*
+  name: PendingItemKeys
+  href: api/Doji.Downloads.PersistentItemQueueState.html#Doji_Downloads_PersistentItemQueueState_PendingItemKeys_
+  commentId: Overload:Doji.Downloads.PersistentItemQueueState.PendingItemKeys
+  isSpec: "True"
+  fullName: Doji.Downloads.PersistentItemQueueState.PendingItemKeys
+  nameWithType: PersistentItemQueueState.PendingItemKeys
+- uid: Doji.Downloads.ResumableDownloader
+  name: ResumableDownloader
+  href: api/Doji.Downloads.ResumableDownloader.html
+  commentId: T:Doji.Downloads.ResumableDownloader
+  fullName: Doji.Downloads.ResumableDownloader
+  nameWithType: ResumableDownloader
+- uid: Doji.Downloads.ResumableDownloader.DownloadFileAsync(System.String,System.String,System.Nullable{System.Int64},System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)
+  name: DownloadFileAsync(string, string, long?, IProgress<DownloadProgress>, CancellationToken)
+  href: api/Doji.Downloads.ResumableDownloader.html#Doji_Downloads_ResumableDownloader_DownloadFileAsync_System_String_System_String_System_Nullable_System_Int64__System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_
+  commentId: M:Doji.Downloads.ResumableDownloader.DownloadFileAsync(System.String,System.String,System.Nullable{System.Int64},System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)
+  name.vb: DownloadFileAsync(String, String, Long?, IProgress(Of DownloadProgress), CancellationToken)
+  fullName: Doji.Downloads.ResumableDownloader.DownloadFileAsync(string, string, long?, System.IProgress<Doji.Downloads.DownloadProgress>, System.Threading.CancellationToken)
+  fullName.vb: Doji.Downloads.ResumableDownloader.DownloadFileAsync(String, String, Long?, System.IProgress(Of Doji.Downloads.DownloadProgress), System.Threading.CancellationToken)
+  nameWithType: ResumableDownloader.DownloadFileAsync(string, string, long?, IProgress<DownloadProgress>, CancellationToken)
+  nameWithType.vb: ResumableDownloader.DownloadFileAsync(String, String, Long?, IProgress(Of DownloadProgress), CancellationToken)
+- uid: Doji.Downloads.ResumableDownloader.DownloadFileAsync*
+  name: DownloadFileAsync
+  href: api/Doji.Downloads.ResumableDownloader.html#Doji_Downloads_ResumableDownloader_DownloadFileAsync_
+  commentId: Overload:Doji.Downloads.ResumableDownloader.DownloadFileAsync
+  isSpec: "True"
+  fullName: Doji.Downloads.ResumableDownloader.DownloadFileAsync
+  nameWithType: ResumableDownloader.DownloadFileAsync
+- uid: Doji.Downloads.UnityWebRequestExtensions
+  name: UnityWebRequestExtensions
+  href: api/Doji.Downloads.UnityWebRequestExtensions.html
+  commentId: T:Doji.Downloads.UnityWebRequestExtensions
+  fullName: Doji.Downloads.UnityWebRequestExtensions
+  nameWithType: UnityWebRequestExtensions
+- uid: Doji.Downloads.UnityWebRequestExtensions.SendAsync(UnityEngine.Networking.UnityWebRequest,System.Threading.CancellationToken)
+  name: SendAsync(UnityWebRequest, CancellationToken)
+  href: api/Doji.Downloads.UnityWebRequestExtensions.html#Doji_Downloads_UnityWebRequestExtensions_SendAsync_UnityEngine_Networking_UnityWebRequest_System_Threading_CancellationToken_
+  commentId: M:Doji.Downloads.UnityWebRequestExtensions.SendAsync(UnityEngine.Networking.UnityWebRequest,System.Threading.CancellationToken)
+  fullName: Doji.Downloads.UnityWebRequestExtensions.SendAsync(UnityEngine.Networking.UnityWebRequest, System.Threading.CancellationToken)
+  nameWithType: UnityWebRequestExtensions.SendAsync(UnityWebRequest, CancellationToken)
+- uid: Doji.Downloads.UnityWebRequestExtensions.SendAsync*
+  name: SendAsync
+  href: api/Doji.Downloads.UnityWebRequestExtensions.html#Doji_Downloads_UnityWebRequestExtensions_SendAsync_
+  commentId: Overload:Doji.Downloads.UnityWebRequestExtensions.SendAsync
+  isSpec: "True"
+  fullName: Doji.Downloads.UnityWebRequestExtensions.SendAsync
+  nameWithType: UnityWebRequestExtensions.SendAsync
+- uid: Doji.Downloads.WebRequestException
+  name: WebRequestException
+  href: api/Doji.Downloads.WebRequestException.html
+  commentId: T:Doji.Downloads.WebRequestException
+  fullName: Doji.Downloads.WebRequestException
+  nameWithType: WebRequestException
+- uid: Doji.Downloads.WebRequestException.#ctor(System.String,System.Int64,System.String)
+  name: WebRequestException(string, long, string)
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException__ctor_System_String_System_Int64_System_String_
+  commentId: M:Doji.Downloads.WebRequestException.#ctor(System.String,System.Int64,System.String)
+  name.vb: New(String, Long, String)
+  fullName: Doji.Downloads.WebRequestException.WebRequestException(string, long, string)
+  fullName.vb: Doji.Downloads.WebRequestException.New(String, Long, String)
+  nameWithType: WebRequestException.WebRequestException(string, long, string)
+  nameWithType.vb: WebRequestException.New(String, Long, String)
+- uid: Doji.Downloads.WebRequestException.#ctor*
+  name: WebRequestException
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException__ctor_
+  commentId: Overload:Doji.Downloads.WebRequestException.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Doji.Downloads.WebRequestException.WebRequestException
+  fullName.vb: Doji.Downloads.WebRequestException.New
+  nameWithType: WebRequestException.WebRequestException
+  nameWithType.vb: WebRequestException.New
+- uid: Doji.Downloads.WebRequestException.Error
+  name: Error
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException_Error
+  commentId: P:Doji.Downloads.WebRequestException.Error
+  fullName: Doji.Downloads.WebRequestException.Error
+  nameWithType: WebRequestException.Error
+- uid: Doji.Downloads.WebRequestException.Error*
+  name: Error
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException_Error_
+  commentId: Overload:Doji.Downloads.WebRequestException.Error
+  isSpec: "True"
+  fullName: Doji.Downloads.WebRequestException.Error
+  nameWithType: WebRequestException.Error
+- uid: Doji.Downloads.WebRequestException.ResponseCode
+  name: ResponseCode
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException_ResponseCode
+  commentId: P:Doji.Downloads.WebRequestException.ResponseCode
+  fullName: Doji.Downloads.WebRequestException.ResponseCode
+  nameWithType: WebRequestException.ResponseCode
+- uid: Doji.Downloads.WebRequestException.ResponseCode*
+  name: ResponseCode
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException_ResponseCode_
+  commentId: Overload:Doji.Downloads.WebRequestException.ResponseCode
+  isSpec: "True"
+  fullName: Doji.Downloads.WebRequestException.ResponseCode
+  nameWithType: WebRequestException.ResponseCode
+- uid: Doji.Downloads.WebRequestException.Url
+  name: Url
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException_Url
+  commentId: P:Doji.Downloads.WebRequestException.Url
+  fullName: Doji.Downloads.WebRequestException.Url
+  nameWithType: WebRequestException.Url
+- uid: Doji.Downloads.WebRequestException.Url*
+  name: Url
+  href: api/Doji.Downloads.WebRequestException.html#Doji_Downloads_WebRequestException_Url_
+  commentId: Overload:Doji.Downloads.WebRequestException.Url
+  isSpec: "True"
+  fullName: Doji.Downloads.WebRequestException.Url
+  nameWithType: WebRequestException.Url

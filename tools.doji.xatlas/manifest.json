@@ -1,0 +1,439 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.xatlas/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.Atlas.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.Atlas.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.Atlas",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.Atlas.yml\" sourcestartlinenumber=\"1\">Makes one UV atlas for one or more triangle meshes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.AtlasMesh.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.AtlasMesh.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.AtlasMesh",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.AtlasMesh.yml\" sourcestartlinenumber=\"1\">The vertices and triangles of one mesh in a packed <xref href=\"Doji.XAtlas.Atlas\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.AtlasVertex.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.AtlasVertex.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.AtlasVertex",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.AtlasVertex.yml\" sourcestartlinenumber=\"1\">One vertex of a mesh in the atlas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.ChartOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.ChartOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.ChartOptions",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.ChartOptions.yml\" sourcestartlinenumber=\"1\">Sets where <xref href=\"Doji.XAtlas.Atlas.ComputeCharts(Doji.XAtlas.ChartOptions)\" data-throw-if-not-resolved=\"false\"></xref> cuts the surface.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.Editor.UVAtlasSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.Editor.UVAtlasSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.Editor.UVAtlasSettings",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.Editor.UVAtlasSettings.yml\" sourcestartlinenumber=\"1\">The options of a UV atlas that the Editor generates for a model or a mesh asset.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.Editor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.Editor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.Editor",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.MeshInputs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.MeshInputs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.MeshInputs",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.MeshInputs.yml\" sourcestartlinenumber=\"1\">Selects the attributes of a Unity mesh that guide the cuts between the charts.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.PackOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.PackOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.PackOptions",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.PackOptions.yml\" sourcestartlinenumber=\"1\">Sets the size of the atlas and the space between its charts.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.RuntimeUnwrapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.RuntimeUnwrapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas.RuntimeUnwrapper",
+      "Summary": "<p sourcefile=\"api/Doji.XAtlas.RuntimeUnwrapper.yml\" sourcestartlinenumber=\"1\">Gives a Unity mesh new UV coordinates with one call.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.XAtlas.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.XAtlas.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.XAtlas",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/bake.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/bake.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/input-uv.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/input-uv.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/inspector.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/inspector.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/max-cost.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/max-cost.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/menu-window.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/menu-window.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/padding.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/padding.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/preview-checker.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/preview-checker.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/preview-islands.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/preview-islands.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/problem-apply.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/problem-apply.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/problem-islands.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/problem-islands.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/problem-lines.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/problem-lines.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/problem-replaced-uvs.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/problem-replaced-uvs.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/problem-stretched.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/problem-stretched.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/seams.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/seams.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/several-atlases.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/several-atlases.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/submeshes.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/submeshes.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/unwrap.webp",
+      "output": {
+        "resource": {
+          "relative_path": "images/unwrap.webp"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/artists.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/artists.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/developers.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/developers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

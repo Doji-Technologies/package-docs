@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Command Line and CI </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Command Line and CI ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/blob/master/docs/manual/command-line.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="command-line-and-ci">Command Line and CI</h1>
+
+<p>AI Model Hub adds commands to the <a href="https://docs.unity3d.com/Packages/com.unity.pipeline@0.8/manual/index.html">Unity CLI</a> when the project has the <code>com.unity.pipeline</code> package. Scripts, CI jobs, and coding agents use them to see which models a project needs, to download and set them up, and to add optional models and files, without the Model Hub window.</p>
+<p>The commands do what the Model Hub buttons do. They never open a dialog: each command answers in under a second, a download runs in the background, and a step that needs a person's decision is refused with a message that names the argument to pass. Without <code>com.unity.pipeline</code>, the commands are not compiled and the rest of AI Model Hub works as before.</p>
+<h2 id="commands">Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model_hub_status [--repo &lt;id&gt;]</code></td>
+<td>Lists every model the project's manifests declare: the owner package, the model id, the requested revision, the commit it resolved to, the state and its reason, and each file with whether it is optional, used by the project, downloaded, and set up. Reads local state only.</td>
+</tr>
+<tr>
+<td><code>model_hub_sync [--repo &lt;id&gt;] [--mode full\|download] [--wait true]</code></td>
+<td>Starts a background download and setup of the models that need it, and returns at once. <code>full</code> (the default) downloads and converts; <code>download</code> downloads and converts nothing. A model with no ONNX file to convert, or whose conversions exist, is then ready to load.</td>
+</tr>
+<tr>
+<td><code>model_hub_sync_status</code></td>
+<td>Says whether a sync runs, shows its progress (the model, the current file, bytes downloaded), and the result of the last sync for each model.</td>
+</tr>
+<tr>
+<td><code>model_hub_add --repo &lt;id&gt; [--path &lt;path&gt;]</code></td>
+<td>Adds an optional model of a package to the project manifest, like <strong>Add</strong> in the Model Hub window. With <code>--path</code>, adds one optional file, like the <strong>Files</strong> tab. It does not start a download: run <code>model_hub_sync</code> afterwards.</td>
+</tr>
+<tr>
+<td><code>model_hub_remove --repo &lt;id&gt; [--path &lt;path&gt;]</code></td>
+<td>Removes an optional model or file from the project manifest. Downloaded files stay in the cache.</td>
+</tr>
+<tr>
+<td><code>model_hub_set_file --repo &lt;id&gt; --path &lt;path&gt; --quantization none\|float16\|uint8</code></td>
+<td>Sets the quantization of an ONNX file, like the <strong>Files</strong> tab. It does not start a download: run <code>model_hub_sync</code> afterwards.</td>
+</tr>
+<tr>
+<td><code>model_hub_cache_info</code></td>
+<td>Shows the download cache and the folder of converted models in use, what set each (<code>editor_setting</code>, <code>HF_HUB_CACHE</code>, <code>HF_HOME</code>, <code>DOJI_MODEL_HUB_DATA_ROOT</code>, or <code>default</code>), the free space on their drives, and environment variables that changed after Unity started.</td>
+</tr>
+<tr>
+<td><code>model_hub_cancel</code></td>
+<td>Cancels the running sync. Files that finished downloading stay in the cache.</td>
+</tr>
+<tr>
+<td><code>model_hub_remove_cache --repo &lt;id&gt; --confirm true [--converted true]</code></td>
+<td>Deletes one model from the cache on this machine, with all its versions, like <strong>Remove from Cache</strong> in the Disk Usage window. The model does not need to be declared by the project. Converted models stay usable. With <code>--converted true</code>, the model's converted Sentis files are deleted too, so the next sync downloads and converts from scratch.</td>
+</tr>
+</tbody>
+</table>
+<p><code>--repo</code> takes the Hugging Face model id exactly as the manifest writes it, for example <code>owner/model</code>. Ids are case-sensitive here; a wrong case gets a hint with the declared id.</p>
+<h2 id="download-a-projects-models">Download a project's models</h2>
+<p>With the project open in the Editor:</p>
+<pre><code class="lang-bash">unity command model_hub_status
+unity command model_hub_sync
+unity command model_hub_sync_status
+</code></pre>
+<p>Run <code>model_hub_sync_status</code> again until <code>finished</code> is <code>true</code>. <code>run.state</code> is then <code>succeeded</code>, <code>failed</code>, or <code>canceled</code>, and <code>run.results</code> has one entry per model with <code>ok</code> and, for a failure, the error message.</p>
+<p>When <code>model_hub_sync</code> starts nothing, <code>started</code> is <code>false</code> and each model in <code>dependencies</code> says why:</p>
+<table>
+<thead>
+<tr>
+<th><code>reason</code></th>
+<th>Meaning</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ready</code></td>
+<td>Every selected file is downloaded and set up.</td>
+<td>None.</td>
+</tr>
+<tr>
+<td><code>invalid_repository</code></td>
+<td>The model was not found on Hugging Face.</td>
+<td>Correct the model id in the manifest.</td>
+</tr>
+<tr>
+<td><code>selection_required</code></td>
+<td>All model files of the dependency are optional, and the project uses none.</td>
+<td>Add one with <code>model_hub_add --repo &lt;id&gt; --path &lt;file&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>not_enabled</code></td>
+<td>The model is optional and the project does not use it. It is not an error.</td>
+<td>Add it with <code>model_hub_add --repo &lt;id&gt;</code> if the project needs it.</td>
+</tr>
+<tr>
+<td><code>revision_conflict</code></td>
+<td>Manifests request different revisions of the same model.</td>
+<td>Change the manifests so they use one revision.</td>
+</tr>
+<tr>
+<td><code>already_running</code></td>
+<td>Another sync runs. Only one sync runs at a time.</td>
+<td>Wait for it, or run <code>model_hub_cancel</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Set Up All Models</strong> in <code>Tools &gt; Doji &gt; AI Model Hub</code> writes the same explanation to the Console when it has nothing to do.</p>
+<h2 id="add-an-optional-model">Add an optional model</h2>
+<pre><code class="lang-bash">unity command model_hub_add --repo owner/model
+unity command model_hub_sync --repo owner/model
+</code></pre>
+<p><code>model_hub_status</code> lists the model with <code>optional: true</code>, <code>enabled</code>, and <code>downloadSizeBytes</code> when the file list is known. Remove it again with <code>model_hub_remove --repo owner/model</code>; downloaded files stay in the cache.</p>
+<h2 id="add-an-optional-file">Add an optional file</h2>
+<pre><code class="lang-bash">unity command model_hub_add --repo owner/model --path onnx/model_large.onnx
+unity command model_hub_sync --repo owner/model
+</code></pre>
+<p>Both commands write the project manifest, <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>, like the Model Hub window. Adding a file of an optional model adds the model too. Quantization applies to ONNX files that the project uses; set it with <code>model_hub_set_file</code> after the file list is known, for example after a <code>--mode download</code> sync.</p>
+<h2 id="one-shot-runs-in-ci">One-shot runs in CI</h2>
+<p><code>unity run</code> starts the Editor in batch mode, runs one command, and exits. In batch mode <code>model_hub_sync</code> waits until the sync ends, so the job ends with the models ready:</p>
+<pre><code class="lang-bash">unity run path/to/Project --command model_hub_sync -- --mode full
+</code></pre>
+<p>The command fails when an argument is invalid, for example an unknown model id. Read <code>run.state</code> and <code>run.results</code> in the output to see whether every model succeeded. In an open Editor, <code>--wait true</code> makes <code>model_hub_sync</code> wait the same way; the default is to return at once and let you poll.</p>
+<h3 id="without-the-unity-cli">Without the Unity CLI</h3>
+<p>Without <code>com.unity.pipeline</code>, use <code>-executeMethod</code>. Leave out <code>-quit</code> for <code>Sync</code>: it exits the Editor itself when the work is done. With <code>-quit</code>, <code>Sync</code> stops at once with exit code <code>2</code>, because Unity would wait without updating the Editor and the sync would never end.</p>
+<pre><code class="lang-bash">Unity -batchmode -projectPath path/to/Project -executeMethod Doji.AI.ModelHub.Editor.ModelHubBatch.Sync -modelHubOutput sync.json
+Unity -batchmode -projectPath path/to/Project -executeMethod Doji.AI.ModelHub.Editor.ModelHubBatch.Status
+Unity -batchmode -quit -projectPath path/to/Project -executeMethod Doji.AI.ModelHub.Editor.ModelHubBatch.Add -modelHubRepo owner/model
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Doji.AI.ModelHub.Editor.ModelHubBatch.Sync</code></td>
+<td>Like <code>model_hub_sync</code> in batch mode: downloads and sets up the models that need it and waits until the sync ends.</td>
+</tr>
+<tr>
+<td><code>Doji.AI.ModelHub.Editor.ModelHubBatch.Status</code></td>
+<td>Like <code>model_hub_status</code>.</td>
+</tr>
+<tr>
+<td><code>Doji.AI.ModelHub.Editor.ModelHubBatch.Add</code></td>
+<td>Like <code>model_hub_add</code>: adds an optional model, or with <code>-modelHubPath &lt;file&gt;</code> one optional file, to the project manifest. It does not download: run <code>Sync</code> afterwards. It ends at once, so <code>-quit</code> is fine.</td>
+</tr>
+<tr>
+<td><code>Doji.AI.ModelHub.Editor.ModelHubBatch.Remove</code></td>
+<td>Like <code>model_hub_remove</code>. Takes the arguments of <code>Add</code>.</td>
+</tr>
+<tr>
+<td><code>Doji.AI.ModelHub.Editor.ModelHubBatch.RemoveCache</code></td>
+<td>Like <code>model_hub_remove_cache</code>: <code>-modelHubRepo &lt;id&gt; -modelHubConfirm true</code>, and <code>-modelHubConverted true</code> to delete the converted Sentis files too. It ends at once, so <code>-quit</code> is fine.</td>
+</tr>
+</tbody>
+</table>
+<p>Arguments: <code>-modelHubRepo &lt;id&gt;</code> for one model, <code>-modelHubMode full|download</code> (<code>Sync</code> only), and <code>-modelHubOutput &lt;path&gt;</code> to write the JSON result to a file. The result is also in the Editor log. The exit code is <code>0</code> when the sync succeeded or every model the project uses is ready, <code>1</code> when a model failed or is not ready, and <code>2</code> for an invalid argument or an error.</p>
+<h2 id="requests-that-need-a-person">Requests that need a person</h2>
+<p>Some steps should not happen without a person's decision. The commands refuse them and say how to proceed:</p>
+<ul>
+<li><code>model_hub_remove_cache</code> and <code>ModelHubBatch.RemoveCache</code> delete files that other projects on this machine may use. Without <code>--confirm true</code> (<code>-modelHubConfirm true</code> in batch mode) they change nothing.</li>
+<li>Optional models and files are often large. Add them only when the project needs them.</li>
+</ul>
+<p>Model licenses are shown, never accepted: <code>model_hub_status</code> lists the license each model card declares, when the cache has the model card. AI Model Hub downloads public models only and sends no Hugging Face token, so there is no license prompt to answer.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

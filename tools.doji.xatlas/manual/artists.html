@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>For Artists </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="For Artists ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.xatlas/blob/master/docs/manual/artists.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.xatlas">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="for-artists">For Artists</h1>
+
+<p>xAtlas unwraps a model while Unity imports it. You turn it on in the import settings of the model, next to the settings you already know. You write no code.</p>
+<p>A <strong>UV island</strong> is one flat piece of the surface. A <strong>seam</strong> is a cut between two islands. The <strong>UV atlas</strong> is the texture layout with all islands side by side.</p>
+<h2 id="is-this-the-right-tool">Is this the right tool?</h2>
+<p>Use it when:</p>
+<ul>
+<li>a model has no UVs, for example a 3D scan, a CAD part or a generated model</li>
+<li>you bake a texture or a lightmap in Unity and need UVs that do not overlap</li>
+<li>the model changes often, and you do not want to unwrap it again each time</li>
+</ul>
+<p>Unwrap the model in Blender, Maya or a similar tool when:</p>
+<ul>
+<li>you paint the texture outside of Unity. The new UVs exist only in Unity, and your FBX or OBJ file does not get them.</li>
+<li>you want to choose the place of each seam by hand, for example on the face of a main character</li>
+</ul>
+<h2 id="add-a-uv-atlas-to-a-model">Add a UV atlas to a model</h2>
+<ol>
+<li>Select the FBX or OBJ file in the Project window.</li>
+<li>In the Inspector, turn on <strong>Generate UV Atlas</strong>.</li>
+<li>Click <strong>Preview</strong> to see the result.</li>
+<li>Click <strong>Apply</strong> in the same box.</li>
+</ol>
+<p><img src="../images/inspector.webp" alt="The import settings of a model with Generate UV Atlas turned on. Below are the options UV Channel, Texture Size, Padding, Seams, Separate Materials, Keep UV Islands and One Atlas for All Meshes, and the buttons Preview, Revert and Apply"></p>
+<ul>
+<li>Your model file stays as it is.</li>
+<li>Prefabs and scenes that use the model keep working. Bones, blend shapes and materials stay.</li>
+<li>When you save a new version of the model, Unity makes the atlas again with the same options. The islands can then have other places, so bake the texture again.</li>
+<li>To remove the atlas, turn the option off and click <strong>Apply</strong>.</li>
+</ul>
+<p>You can select several models and apply the same options to all of them.</p>
+<h2 id="all-settings">All settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UV Channel</strong></td>
+<td>Where the new UVs go. They replace the UVs that are there. <a href="#choose-the-uv-channel">Which channel?</a></td>
+</tr>
+<tr>
+<td><strong>Texture Size</strong></td>
+<td>The size of the texture that you plan to bake. The default is 1024.</td>
+</tr>
+<tr>
+<td><strong>Padding</strong></td>
+<td>The empty pixels around each UV island. They stop colors from bleeding into the next island. The default is 4. <a href="#texture-size-and-padding">How much?</a></td>
+</tr>
+<tr>
+<td><strong>Seams</strong></td>
+<td>Less stretching or fewer seams. Start with <strong>Balanced</strong>. <a href="#seams-or-stretching">See the difference</a></td>
+</tr>
+<tr>
+<td><strong>Max Cost</strong></td>
+<td>Shows when <strong>Seams</strong> is <strong>Custom</strong>. Less Stretching is 0.5, Balanced is 2, and Fewer Seams is 8.</td>
+</tr>
+<tr>
+<td><strong>Separate Materials</strong></td>
+<td>No UV island crosses the border between two materials.</td>
+</tr>
+<tr>
+<td><strong>Keep UV Islands</strong></td>
+<td>Keeps the islands that you made and only arranges them again. <strong>Seams</strong> then has no effect. <a href="#use-your-own-uv-islands">More</a></td>
+</tr>
+<tr>
+<td><strong>One Atlas for All Meshes</strong></td>
+<td>All meshes of the model share one texture. Turn it off to give each mesh its own.</td>
+</tr>
+</tbody>
+</table>
+<p>These are the settings that most models need. Scripts can set more, such as how strongly seams follow hard edges. A programmer finds them in <a href="developers.html#all-chart-options">For Developers</a>.</p>
+<h2 id="check-the-result">Check the result</h2>
+<p>The preview shows the model on the left and its texture on the right. Drag to turn the model, and scroll to zoom.</p>
+<p><strong>Islands</strong> gives each UV island its own color. The borders between the colors are the seams.</p>
+<p><img src="../images/preview-islands.webp" alt="The preview window with the islands of a monkey head, on the surface and in the texture"></p>
+<p><strong>Checker</strong> puts a checkerboard on the model. Squares of the same size everywhere mean that each part gets the same amount of detail. Squares that look bent or long show where the texture stretches.</p>
+<p><img src="../images/preview-checker.webp" alt="The preview window with a checkerboard on the same head"></p>
+<h2 id="choose-the-uv-channel">Choose the UV channel</h2>
+<p>A model can hold up to eight sets of UVs, the channels UV0 to UV7. The atlas replaces the UVs in the channel that you choose.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Choose it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UV0</td>
+<td>The normal textures of the model. Most shaders read this channel.</td>
+</tr>
+<tr>
+<td>UV1</td>
+<td>Baked lightmaps</td>
+</tr>
+<tr>
+<td>UV2 to UV7</td>
+<td>Your own shaders, for example for a detail map or a baked effect</td>
+</tr>
+</tbody>
+</table>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>If the model already has textures, do not choose UV0. The textures no longer match the new UVs. The Inspector warns you too.</p>
+</div>
+<p>The Inspector first suggests a channel that is still free.</p>
+<h3 id="lightmaps">Lightmaps</h3>
+<p>Unity has its own option for lightmaps, <strong>Generate Lightmap UVs</strong>. To use xAtlas instead, turn that option off and choose <strong>UV1</strong>. Turn off <strong>One Atlas for All Meshes</strong> too, because each object gets its own place in the lightmap.</p>
+<h2 id="seams-or-stretching">Seams or stretching</h2>
+<p>Every unwrap is a trade. More seams let the pieces lie flatter, so the texture stretches less. Fewer seams are easier to hide, but the texture stretches more.</p>
+<p><img src="../images/seams.webp" alt="A monkey head with the settings Less Stretching, Balanced and Fewer Seams"></p>
+<table>
+<thead>
+<tr>
+<th>Seams</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Less Stretching</strong></td>
+<td>Scans, and textures with fine, regular patterns</td>
+</tr>
+<tr>
+<td><strong>Balanced</strong></td>
+<td>Most models</td>
+</tr>
+<tr>
+<td><strong>Fewer Seams</strong></td>
+<td>Smooth and organic shapes, where a seam is easy to see</td>
+</tr>
+<tr>
+<td><strong>Custom</strong></td>
+<td>Your own value. Higher values give fewer seams.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="texture-size-and-padding">Texture size and padding</h2>
+<p>Set <strong>Texture Size</strong> to the size of the texture that you bake. The atlas then keeps the right distance between the islands.</p>
+<p><strong>Padding</strong> is the empty space around each island, in pixels. Without it, the color of one island bleeds into the next one. You see this as thin lines along the seams, most of all from far away.</p>
+<p><img src="../images/padding.webp" alt="The same islands with a padding of 2 and of 12 pixels"></p>
+<table>
+<thead>
+<tr>
+<th>Texture size</th>
+<th>Padding to start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>512</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1024</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2048</td>
+<td>8</td>
+</tr>
+<tr>
+<td>4096</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>Bake with the same padding in your baking tool. Baking tools also call it margin, bleed or dilation.</p>
+<h2 id="models-with-several-meshes-or-materials">Models with several meshes or materials</h2>
+<ul>
+<li><strong>One Atlas for All Meshes</strong> puts all meshes of the model on one sheet, so they can share one texture. Turn it off to give each mesh its own sheet.</li>
+<li><strong>Separate Materials</strong> keeps each island inside one material.</li>
+</ul>
+<h2 id="use-your-own-uv-islands">Use your own UV islands</h2>
+<p>You unwrapped the model yourself, and the islands are good, but they overlap or waste space? Turn on <strong>Keep UV Islands</strong>. xAtlas keeps the shape of each island from UV0. It only turns, scales and moves the islands, so that all parts get the same amount of detail.</p>
+<p><img src="../images/input-uv.webp" alt="A can with a hand-made UV layout, where the lids are too large and the side is too small. After packing, all parts have the right size"></p>
+<p>Faces that overlap inside one island still overlap in the result.</p>
+<h2 id="meshes-without-a-model-file">Meshes without a model file</h2>
+<p>Some meshes are Unity assets and have no import settings, for example meshes that a tool saved. Right-click such a mesh in the Project window and choose <strong>Save Meshes with UV Atlas...</strong>. Unity saves a copy of the mesh with the atlas next to the source.</p>
+<p><img src="../images/menu-window.webp" alt="The window Save Meshes with UV Atlas with one mesh and the atlas options"></p>
+<p>Use the copy in your scene in place of the source.</p>
+<h2 id="when-something-looks-wrong">When something looks wrong</h2>
+<h3 id="the-texture-is-scrambled">The texture is scrambled</h3>
+<p>The new UVs replaced the UVs that the texture was painted for. Colors end up in the wrong places.</p>
+<p><img src="../images/problem-replaced-uvs.webp" alt="A painted head. With the new UVs in UV0 the stripes are scrambled. With the new UVs in UV1 the paint fits"></p>
+<p><strong>Fix:</strong> choose another <strong>UV Channel</strong> than UV0. If you want the new UVs in UV0, bake or paint the texture again.</p>
+<h3 id="thin-lines-along-the-seams">Thin lines along the seams</h3>
+<p>The texture has no spare color around the islands, so the background shows through at the seams. Far away, the lines get thicker.</p>
+<p><img src="../images/problem-lines.webp" alt="The same head up close. Without padding, dark lines follow the seams. With padding and a margin, the lines are gone"></p>
+<p><strong>Fix:</strong> raise <strong>Padding</strong>, and bake with a margin of the same size. Check that <strong>Texture Size</strong> is the size of your texture.</p>
+<h3 id="the-texture-looks-stretched">The texture looks stretched</h3>
+<p><strong>Keep UV Islands</strong> keeps the shape of your islands, and their stretching too. Here the old UVs were projected from the front, so the squares smear on the side of the head.</p>
+<p><img src="../images/problem-stretched.webp" alt="A checkerboard on a head, seen from the side. With Keep UV Islands on, the squares are long and bent. With it off, they are even"></p>
+<p><strong>Fix:</strong> turn off <strong>Keep UV Islands</strong>, so that the model gets new islands. If it is off already, set <strong>Seams</strong> to <strong>Less Stretching</strong>.</p>
+<h3 id="too-many-small-islands">Too many small islands</h3>
+<p>Each small bump of a rough surface can become an island of its own. This is common with 3D scans.</p>
+<p><img src="../images/problem-islands.webp" alt="The islands of a head with a rough surface, and of the same head with a smooth surface"></p>
+<p><strong>Fix:</strong> smooth the model in your 3D tool, then import it again. <strong>Fewer Seams</strong> helps too. On the rough head above, it halves the number of islands.</p>
+<h3 id="the-apply-button-is-gray">The Apply button is gray</h3>
+<p>You also changed another import setting, for example <strong>Scale Factor</strong>. The Inspector then shows the note &quot;Apply or revert the other import settings first.&quot;</p>
+<p><img src="../images/problem-apply.webp" alt="The import settings with the note above the gray Apply button"></p>
+<p><strong>Fix:</strong> click <strong>Apply</strong> or <strong>Revert</strong> at the bottom of the import settings. Then click <strong>Apply</strong> in the box of the atlas.</p>
+<h3 id="the-console-shows-a-message">The Console shows a message</h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;The … UV islands do not fit into a texture …&quot;</td>
+<td>Choose a larger <strong>Texture Size</strong> or less <strong>Padding</strong>.</td>
+</tr>
+<tr>
+<td>&quot;The mesh … got no UV atlas.&quot;</td>
+<td>Turn off <strong>Keep Quads</strong> on the <strong>Model</strong> tab.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

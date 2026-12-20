@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RDFlowPipeline </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RDFlowPipeline ">
+      
+      <meta name="description" content="RD Flow 64 by Retro Diffusion (https://retrodiffusion.ai): 64 x 64 pixel art from a caption. A port of the Pipeline of rdflow (github.com/Retro-Diffusion/rd-flow-64), which is not a diffusers pipeline.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/new/master/apiSpec/new?filename=Doji_AI_Diffusers_RDFlowPipeline.md&amp;value=---%0Auid%3A%20Doji.AI.Diffusers.RDFlowPipeline%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Diffusers.RDFlowPipeline">
+
+
+
+  <h1 id="Doji_AI_Diffusers_RDFlowPipeline" data-uid="Doji.AI.Diffusers.RDFlowPipeline" class="text-break">
+Class RDFlowPipeline  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>RD Flow 64 by Retro Diffusion (<a href="https://retrodiffusion.ai">https://retrodiffusion.ai</a>): 64 x 64 pixel art from a caption. A port of the
+<code>Pipeline</code> of rdflow (github.com/Retro-Diffusion/rd-flow-64), which is not a diffusers pipeline.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class RDFlowPipeline : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">RDFlowPipeline</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_AI_Diffusers_RDFlowPipeline_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The drawing model works on the pixel grid in OKLab and alpha, with flow matching. Once the image is mostly formed,
+a palette is fixed (the given one, or one extracted from the model's own guess), and a pointer head picks a
+palette colour or transparent for every pixel. The prompt reader is the first layers of Qwen3-VL-4B-Instruct,
+here from a GGUF file of llama.cpp.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline__ctor_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.#ctor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline__ctor_Doji_AI_Diffusers_RDFlowModel_Doji_AI_Diffusers_TextEncoder_Doji_AI_Transformers_PreTrainedTokenizerBase_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.#ctor(Doji.AI.Diffusers.RDFlowModel,Doji.AI.Diffusers.TextEncoder,Doji.AI.Transformers.PreTrainedTokenizerBase,Unity.InferenceEngine.BackendType)">
+  RDFlowPipeline(RDFlowModel, TextEncoder, PreTrainedTokenizerBase, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RDFlowPipeline(RDFlowModel model, TextEncoder textEncoder, PreTrainedTokenizerBase tokenizer, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="Doji.AI.Diffusers.RDFlowModel.html">RDFlowModel</a></dt>
+    <dd></dd>
+    <dt><code>textEncoder</code> <a class="xref" href="Doji.AI.Diffusers.TextEncoder.html">TextEncoder</a></dt>
+    <dd></dd>
+    <dt><code>tokenizer</code> <a class="xref" href="https://docs.doji-tech.com/tools.doji.transformers/api/Doji.AI.Transformers.PreTrainedTokenizerBase.html">PreTrainedTokenizerBase</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_DefaultModel" data-uid="Doji.AI.Diffusers.RDFlowPipeline.DefaultModel">
+  DefaultModel
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string DefaultModel = &quot;Retro-Diffusion/rd-flow-64&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_DefaultTextEncoderFile" data-uid="Doji.AI.Diffusers.RDFlowPipeline.DefaultTextEncoderFile">
+  DefaultTextEncoderFile
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string DefaultTextEncoderFile = &quot;text_encoders/Qwen3-VL-4B-Instruct-Q8_0.gguf&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_DefaultTextEncoderModel" data-uid="Doji.AI.Diffusers.RDFlowPipeline.DefaultTextEncoderModel">
+  DefaultTextEncoderModel
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string DefaultTextEncoderModel = &quot;AtomicChat/FLUX-3-Image-Klein-GGUF&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_DefaultWeights" data-uid="Doji.AI.Diffusers.RDFlowPipeline.DefaultWeights">
+  DefaultWeights
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string DefaultWeights = &quot;rd-flow-64.safetensors&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_Config_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Config*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_Config" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Config">
+  Config
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RDFlowConfig Config { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.RDFlowConfig.html">RDFlowConfig</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_Model_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Model*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_Model" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Model">
+  Model
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RDFlowModel Model { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.RDFlowModel.html">RDFlowModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_TextEncoder_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.TextEncoder*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_TextEncoder" data-uid="Doji.AI.Diffusers.RDFlowPipeline.TextEncoder">
+  TextEncoder
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TextEncoder TextEncoder { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.TextEncoder.html">TextEncoder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_Tokenizer_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Tokenizer*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_Tokenizer" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Tokenizer">
+  Tokenizer
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PreTrainedTokenizerBase Tokenizer { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.doji-tech.com/tools.doji.transformers/api/Doji.AI.Transformers.PreTrainedTokenizerBase.html">PreTrainedTokenizerBase</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_Dispose_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Dispose*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_Dispose" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Dispose">
+  Dispose()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L346"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_FromPretrained_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.FromPretrained*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_FromPretrained_System_String_System_String_System_String_System_String_Unity_InferenceEngine_BackendType_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.FromPretrained(System.String,System.String,System.String,System.String,Unity.InferenceEngine.BackendType)">
+  FromPretrained(string, string, string, string, BackendType)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads RD Flow 64 through AI Model Hub: the drawing model from <code class="paramref">modelId</code>
+(<code>config.json</code> and <code class="paramref">weights</code>), and the prompt reader and its tokenizer from the GGUF
+file of Qwen3-VL-4B-Instruct <code class="paramref">textEncoderFile</code> in <code class="paramref">textEncoderModelId</code>.
+Without waiting: works in the Editor and for bundled or already downloaded models on Windows, macOS, Linux,
+and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static RDFlowPipeline FromPretrained(string modelId = &quot;Retro-Diffusion/rd-flow-64&quot;, string weights = &quot;rd-flow-64.safetensors&quot;, string textEncoderModelId = &quot;AtomicChat/FLUX-3-Image-Klein-GGUF&quot;, string textEncoderFile = &quot;text_encoders/Qwen3-VL-4B-Instruct-Q8_0.gguf&quot;, BackendType backend = BackendType.GPUCompute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>weights</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>textEncoderModelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>textEncoderFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.RDFlowPipeline.html">RDFlowPipeline</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_FromPretrainedAsync_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.FromPretrainedAsync*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_FromPretrainedAsync_System_String_System_String_System_String_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.FromPretrainedAsync(System.String,System.String,System.String,System.String,Unity.InferenceEngine.BackendType,System.IProgress{Doji.Downloads.DownloadProgress},System.Threading.CancellationToken)">
+  FromPretrainedAsync(string, string, string, string, BackendType, IProgress&lt;DownloadProgress&gt;, CancellationToken)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads RD Flow 64 through AI Model Hub: the drawing model from <code class="paramref">modelId</code>
+(<code>config.json</code> and <code class="paramref">weights</code>), and the prompt reader and its tokenizer from the GGUF
+file of Qwen3-VL-4B-Instruct <code class="paramref">textEncoderFile</code> in <code class="paramref">textEncoderModelId</code>.
+Without waiting: works in the Editor and for bundled or already downloaded models on Windows, macOS, Linux,
+and iOS.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;RDFlowPipeline&gt; FromPretrainedAsync(string modelId = &quot;Retro-Diffusion/rd-flow-64&quot;, string weights = &quot;rd-flow-64.safetensors&quot;, string textEncoderModelId = &quot;AtomicChat/FLUX-3-Image-Klein-GGUF&quot;, string textEncoderFile = &quot;text_encoders/Qwen3-VL-4B-Instruct-Q8_0.gguf&quot;, BackendType backend = BackendType.GPUCompute, IProgress&lt;DownloadProgress&gt; progress = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>modelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>weights</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>textEncoderModelId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>textEncoderFile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>backend</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.BackendType.html">BackendType</a></dt>
+    <dd></dd>
+    <dt><code>progress</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iprogress-1">IProgress</a>&lt;<span class="xref">DownloadProgress</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.Diffusers.RDFlowPipeline.html">RDFlowPipeline</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_AI_Diffusers_RDFlowPipeline_FromPretrainedAsync_System_String_System_String_System_String_System_String_Unity_InferenceEngine_BackendType_System_IProgress_Doji_Downloads_DownloadProgress__System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Works on every platform except the Web.</p>
+</div>
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_Generate_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Generate*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_Generate_Doji_AI_Diffusers_RDFlowParameters_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.Generate(Doji.AI.Diffusers.RDFlowParameters)">
+  Generate(RDFlowParameters)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RDFlowOutput Generate(RDFlowParameters parameters)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameters</code> <a class="xref" href="Doji.AI.Diffusers.RDFlowParameters.html">RDFlowParameters</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.Diffusers.RDFlowOutput.html">RDFlowOutput</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_RDFlowPipeline_GenerateAsync_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.GenerateAsync*"></a>
+
+  <h3 id="Doji_AI_Diffusers_RDFlowPipeline_GenerateAsync_Doji_AI_Diffusers_RDFlowParameters_" data-uid="Doji.AI.Diffusers.RDFlowPipeline.GenerateAsync(Doji.AI.Diffusers.RDFlowParameters)">
+  GenerateAsync(RDFlowParameters)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/RDFlow/RDFlowPipeline.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Generates over several frames, so that the app keeps rendering.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;RDFlowOutput&gt; GenerateAsync(RDFlowParameters parameters)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameters</code> <a class="xref" href="Doji.AI.Diffusers.RDFlowParameters.html">RDFlowParameters</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Doji.AI.Diffusers.RDFlowOutput.html">RDFlowOutput</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

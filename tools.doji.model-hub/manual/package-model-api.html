@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Design Your Package&#39;s Model API </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Design Your Package&#39;s Model API ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/blob/master/docs/manual/package-model-api.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="design-your-packages-model-api">Design Your Package's Model API</h1>
+
+<p>A package that wraps a model serves three kinds of users:</p>
+<ul>
+<li>users who let AI Model Hub download and load the model</li>
+<li>users who pick one of the package's model variants, in the Inspector or in a game menu</li>
+<li>users who bring their own model: a file their app downloaded, or a model asset in their project</li>
+</ul>
+<p>One set of constructors and factory methods covers all three. The examples use the MiDaS depth estimation package (<code>tools.doji.midas</code>), whose manifest lists several model variants of <code>julienkay/sentis-MiDaS</code>.</p>
+<h2 id="derive-from-pretrainedmodel">Derive from PretrainedModel</h2>
+<p><code>PretrainedModel&lt;T&gt;</code> gives a model class the whole loading API. Name the package and the default model in a <code>[PretrainedModel]</code> attribute, and write only what is specific to the model: what to set up for a loaded <code>Model</code>, and how to release it.</p>
+<pre><code class="lang-csharp">[PretrainedModel(&quot;tools.doji.midas&quot;, &quot;julienkay/sentis-MiDaS&quot;, &quot;onnx/midas_v21_small_256.onnx&quot;)]
+public sealed class Midas : PretrainedModel&lt;Midas&gt;
+{
+    private Worker _worker;
+
+    // For FromPretrained.
+    private Midas() { }
+
+    // A model that is already loaded, or a model asset of the user's own.
+    public Midas(Model model, BackendType backend = BackendType.GPUCompute) : base(model, backend) { }
+    public Midas(ModelAsset modelAsset, BackendType backend = BackendType.GPUCompute) : base(modelAsset, backend) { }
+
+    protected override void Initialize()
+    {
+        _worker = new Worker(Model, Backend);
+        int width = Model.inputs[0].shape.Get(3);
+        // ... create the textures and tensors for this input size
+    }
+
+    protected override void Release()
+    {
+        _worker?.Dispose();
+    }
+}
+</code></pre>
+<p>Users then load a model in the way that suits them:</p>
+<pre><code class="lang-csharp">var midas = await Midas.FromPretrainedAsync();                                  // default model
+var tiny  = await Midas.FromPretrainedAsync(&quot;onnx/dpt_swin2_tiny_256.onnx&quot;);    // another model of the package
+var own   = await Midas.FromPretrainedAsync(Path.Combine(Application.persistentDataPath, &quot;depth.onnx&quot;));
+var asset = new Midas(myModelAsset);                                            // a model asset in the project
+var model = new Midas(ModelLoader.Load(path));                                  // full control
+</code></pre>
+<p>The names follow <code>from_pretrained</code> in Hugging Face libraries, which takes a model id or a local folder and downloads only when it has to. The base class adds:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FromPretrainedAsync(string, backend, progress, cancellationToken)</code></td>
+<td>Loads the default model, a file of the manifest, or a file path, and creates an instance. Works on every platform.</td>
+</tr>
+<tr>
+<td><code>FromPretrainedAsync(HubModelReference, ...)</code></td>
+<td>Loads a choice from the Inspector picker or from <code>Hub.GetModelFiles</code>.</td>
+</tr>
+<tr>
+<td><code>FromPretrained(string, backend)</code>, <code>FromPretrained(HubModelReference, backend)</code></td>
+<td>The same without waiting, where the synchronous API works.</td>
+</tr>
+<tr>
+<td><code>DefaultModel</code>, <code>PackageId</code>, <code>RepoId</code></td>
+<td>The values of the attribute, for <code>[HubModel]</code> fields and <code>Hub.GetModelFiles</code>.</td>
+</tr>
+<tr>
+<td><code>Model</code>, <code>Name</code></td>
+<td>The loaded model, and a short name for logs and textures: the file name without its extension.</td>
+</tr>
+<tr>
+<td><code>Backend</code></td>
+<td>Changing it calls <code>Release</code> and then <code>Initialize</code> with the same model.</td>
+</tr>
+<tr>
+<td><code>Dispose()</code></td>
+<td>Calls <code>Release</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Initialize</code> runs from the base constructor, before the body of your constructor. Set the defaults it needs in field initializers. The private parameterless constructor is what the factory methods create. If the project strips managed code at the High level, mark it <code>[UnityEngine.Scripting.Preserve]</code>.</p>
+<h2 id="load-from-one-string">Load from one string</h2>
+<p>A string names a model in this order:</p>
+<ol>
+<li>Null or empty: <code>DefaultModel</code>.</li>
+<li>A file that exists, or any absolute path: that file, through <code>Hub.LoadModelFromFile</code>.</li>
+<li><code>owner/name:path</code>: a file of another repository that the manifest declares.</li>
+<li>Anything else: a path in the default model's repository, for example <code>onnx/dpt_swin2_tiny_256.onnx</code>.</li>
+</ol>
+<p>A rooted path that does not exist fails with <code>FileNotFoundException</code> instead of a lookup in the manifest. <code>Hub.LoadModelFromFile</code> loads <code>.sentis</code> files directly. It converts <code>.onnx</code> files with <code>tools.doji.onnx-model-loader</code>.</p>
+<p>When a file of the manifest does not load, the exception names the package, the model, and the fix: <code>tools.doji.midas could not load model 'julienkay/sentis-MiDaS:onnx/dpt_swin2_tiny_256.onnx'. Include the file in Window &gt; AI Model Hub.</code> Cancellation and errors of the user's own files and assets pass through unchanged.</p>
+<h2 id="use-hubmodelloader-for-other-shapes">Use HubModelLoader for other shapes</h2>
+<p>A class that runs several models together, such as a diffusion pipeline, or a class that already has a base class, uses <code>HubModelLoader</code> directly. It reads strings and references the same way and returns a <code>LoadedModel</code> with <code>Model</code>, <code>Name</code>, and <code>Source</code>:</p>
+<pre><code class="lang-csharp">public sealed class Pipeline : IDisposable
+{
+    public static readonly HubModelLoader Models =
+        new HubModelLoader(&quot;tools.doji.example&quot;, &quot;owner/example&quot;, &quot;unet/model.onnx&quot;);
+
+    public static async Task&lt;Pipeline&gt; FromPretrainedAsync(CancellationToken cancellationToken = default)
+    {
+        LoadedModel unet = await Models.LoadAsync(&quot;unet/model.onnx&quot;, cancellationToken: cancellationToken);
+        LoadedModel decoder = await Models.LoadAsync(&quot;vae_decoder/model.onnx&quot;, cancellationToken: cancellationToken);
+        return new Pipeline(unet.Model, decoder.Model);
+    }
+}
+</code></pre>
+<h2 id="let-users-pick-a-model-in-the-inspector">Let users pick a model in the Inspector</h2>
+<p>Add a <code>HubModelReference</code> field with <code>[HubModel]</code> and your model class or package id. The Inspector shows a dropdown of the model files your manifest declares, plus <strong>Model asset of your own…</strong>:</p>
+<p><img src="../images/manual/model-hub-model-picker.png" alt="Inspector dropdown that lists the model files of a package"></p>
+<pre><code class="lang-csharp">public class DepthEstimation : MonoBehaviour
+{
+    [HubModel(typeof(Midas))]
+    public HubModelReference model = Midas.DefaultModel;
+
+    private Midas _midas;
+
+    private async void Start()
+    {
+        _midas = await Midas.FromPretrainedAsync(model);
+    }
+
+    private void OnDestroy()
+    {
+        _midas?.Dispose();
+    }
+}
+</code></pre>
+<p>When the chosen file does not load yet, a status line under the dropdown names the next step:</p>
+<p><img src="../images/manual/model-hub-model-picker-status.png" alt="Status lines under the dropdown for a file that is not downloaded, needs a conversion, or is not in a manifest"></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not downloaded yet</td>
+<td><strong>Download</strong></td>
+<td>Downloads and sets up the model. For an optional file, it also adds the file to the project manifest, so builds include it. The dropdown marks these files <strong>(not downloaded)</strong>.</td>
+</tr>
+<tr>
+<td>Downloaded, needs a conversion to Sentis</td>
+<td><strong>Convert</strong></td>
+<td>Converts the ONNX file. When import settings or the Sentis model format changed, the line says so.</td>
+</tr>
+<tr>
+<td>Downloaded, not set up for this project yet</td>
+<td><strong>Set up</strong></td>
+<td>Finishes the quick import step.</td>
+</tr>
+<tr>
+<td>Downloading…, Converting…, Setting up…</td>
+<td><strong>Details</strong></td>
+<td>Shows progress while AI Model Hub works; <strong>Details</strong> opens the model in AI Model Hub.</td>
+</tr>
+<tr>
+<td>No package manifest in this project lists this file</td>
+<td></td>
+<td>The file does not load. Choose another model.</td>
+</tr>
+</tbody>
+</table>
+<p>A file that loads shows no status line.</p>
+<ul>
+<li><strong>Model asset of your own…</strong> shows a field for a <code>ModelAsset</code>. <code>HubModelReference.LoadAsync</code> then loads that asset.</li>
+<li><code>[HubModel(typeof(Midas))]</code> reads the package id from the <code>[PretrainedModel]</code> attribute. <code>[HubModel(&quot;tools.doji.midas&quot;)]</code> names it directly.</li>
+<li>Without a package id, <code>[HubModel]</code> lists the model files of every package and of the project.</li>
+</ul>
+<p>Give the files readable names with <code>label</code> in the manifest. Without a label, the dropdown shows the path without its extension and without a leading <code>onnx/</code> or <code>sentis/</code> folder:</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;julienkay/sentis-MiDaS&quot;,
+      &quot;files&quot;: [
+        { &quot;path&quot;: &quot;onnx/midas_v21_small_256.onnx&quot;, &quot;label&quot;: &quot;MiDaS v2.1 Small (63 MB)&quot; },
+        { &quot;path&quot;: &quot;onnx/dpt_swin2_tiny_256.onnx&quot;, &quot;optional&quot;: true, &quot;label&quot;: &quot;DPT Swin2 Tiny (157 MB)&quot; }
+      ]
+    }
+  ]
+}
+</code></pre>
+<h2 id="let-users-pick-a-model-at-runtime">Let users pick a model at runtime</h2>
+<p><code>Hub.GetModelFilesAsync</code> lists the model files of a package that the build includes, for example for a settings menu:</p>
+<pre><code class="lang-csharp">IReadOnlyList&lt;HubModelFile&gt; files = await Hub.GetModelFilesAsync(Midas.PackageId);
+foreach (HubModelFile file in files)
+{
+    dropdown.options.Add(new Dropdown.OptionData(file.DisplayName));
+}
+
+var midas = await Midas.FromPretrainedAsync(files[dropdown.value].ToReference());
+</code></pre>
+<p>Optional files that the project does not use are not listed, because the build does not have them. <code>Hub.GetModelFiles</code> returns the same list without waiting, where the synchronous API works.</p>
+<h2 id="guidelines">Guidelines</h2>
+<ul>
+<li><strong>Read settings from the model.</strong> Take the input size and other settings from the loaded <code>Model</code>, for example <code>model.inputs[0].shape</code>, and not from a list of known variants. Then a model the user brings works like the package's own.</li>
+<li><strong>Load asynchronously first.</strong> <code>FromPretrainedAsync</code> works on every platform and for downloaded models. Pass progress and cancellation through. Add synchronous overloads only as a convenience: they fail on Android and the Web, and before a download.</li>
+<li><strong>Pass your package id.</strong> Another package can use the same model with other files. Your package id loads the files your manifest selects. <code>PretrainedModel</code> and <code>HubModelLoader</code> pass it for you.</li>
+<li><strong>Do not reload models in property setters.</strong> A setter cannot wait for a download. Let users create a new instance with <code>FromPretrainedAsync</code> instead.</li>
+<li><strong>Keep the required download small.</strong> Make the default model the only required file, and mark the other variants <code>optional</code>. Users who bring their own model do not download what they do not use.</li>
+<li><strong>Make the default public.</strong> <code>DefaultModel</code> tells users which file to fetch when they download it themselves: <code>https://huggingface.co/&lt;repoId&gt;/resolve/main/&lt;repoPath&gt;</code>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

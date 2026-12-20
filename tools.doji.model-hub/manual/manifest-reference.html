@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Manifest Schema </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Manifest Schema ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.model-hub/blob/master/docs/manual/manifest-reference.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.model-hub">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="manifest-schema">Manifest Schema</h1>
+
+<p>AI Model Hub manifest entries describe Hugging Face models and the files a package or project uses from each model at a resolved commit.</p>
+<h2 id="manifest-types">Manifest Types</h2>
+<p>AI Model Hub discovers three manifest types in one Unity project.</p>
+<h2 id="project-settings-manifest">Project Settings Manifest</h2>
+<p>Use the Project Settings manifest when model dependencies belong to the current Unity project itself.</p>
+<ul>
+<li>location: <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code></li>
+<li>edit from: <code>Project Settings &gt; Doji &gt; AI &gt; AI Model Hub</code></li>
+<li>add from: Model Hub <code>+ Add Model</code></li>
+</ul>
+<p>This is the main project-scoped manifest.</p>
+<h2 id="package-manifest">Package Manifest</h2>
+<p>Use a package manifest when model dependencies belong to a Unity package.</p>
+<ul>
+<li>filename: <code>model-hub-manifest.json</code></li>
+<li>location: package root</li>
+<li>discovered from: installed packages in the project</li>
+<li>edit from: custom Inspector when selecting that JSON manifest</li>
+</ul>
+<p>AI Model Hub only lets you author package manifests directly when the package source is local and writable from the current project. Package cache entries stay read-only until you embed or otherwise localize that package source.</p>
+<h2 id="scriptableobject-manifest">ScriptableObject Manifest</h2>
+<p>Use <code>ProjectManifestAsset</code> when model dependencies need to ship through non-package project content, for example older Unity asset or <code>.unitypackage</code> style distribution.</p>
+<ul>
+<li>create from: <code>Assets &gt; Create &gt; Doji &gt; AI &gt; AI Model Hub Project Manifest</code></li>
+<li>lives under: normal Unity assets, typically somewhere in <code>Assets/</code></li>
+<li>discovered in addition to the Project Settings JSON manifest and package manifests</li>
+<li>edit from: same focused manifest Inspector used by package JSON manifests</li>
+</ul>
+<h2 id="fields">Fields</h2>
+<ul>
+<li><code>version</code>: manifest schema version. Current value is <code>1</code>.</li>
+<li><code>id</code>: canonical HuggingFace model identifier. In Hub API terms this is the <code>repo_id</code> string such as <code>owner/name</code>. The model must be public: AI Model Hub sends no access token, so gated and private models fail to download with a message that says so.</li>
+<li><code>revision</code>: optional branch, tag, or commit to resolve. Defaults to <code>main</code>.</li>
+<li><code>optional</code>: <code>true</code> makes the whole model opt-in. See <a href="#optional-models">Optional Models</a>. Omitted or <code>false</code> means the project always uses the model.</li>
+<li><code>files</code>: optional exact repo-relative file objects. Omit this field to require every file of the model. If present, each entry has <code>path</code>, and optionally <code>optional</code>, <code>label</code>, and <code>conversion</code>.</li>
+<li><code>files[].path</code>: exact repo-relative file path.</li>
+<li><code>files[].optional</code>: <code>true</code> when the file is offered to projects, which use it only when they add it. Omitted or <code>false</code> means the file is always required once the manifest entry is present. Use it in package manifests; a project lists the files it uses.</li>
+<li><code>files[].label</code>: optional name for a model file in model pickers, such as the <code>[HubModel]</code> Inspector dropdown and <code>HubModelFile.DisplayName</code>. For example <code>&quot;Small (63 MB)&quot;</code>. Leading and trailing spaces are removed, and an empty label counts as none.</li>
+<li><code>files[].conversion</code>: optional conversion settings for an <code>.onnx</code> file. See <a href="#conversion-settings">Conversion Settings</a>.</li>
+</ul>
+<p>Model ids must be unique inside one manifest. File paths must be unique inside one model entry after trimming whitespace and converting <code>\</code> to <code>/</code>.</p>
+<p>AI Model Hub rejects a manifest that contains any other property, an <code>optional</code> value (on a model or a file) that is not <code>true</code> or <code>false</code>, a <code>label</code> that is not a string, or an invalid <code>conversion</code>. A misspelled key would otherwise be ignored, and a model entry that lost its <code>files</code> would download the whole repository. The Model Hub window shows the error for the package that owns the manifest.</p>
+<h2 id="all-files">All Files</h2>
+<p>Omit <code>files</code> to require every file of the model at the resolved revision.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;hf-internal-testing/tiny-random-bert&quot;
+    }
+  ]
+}
+</code></pre>
+<p>Dependencies without <code>files</code> download every file of the model at that revision. The model's <code>.onnx</code> and <code>.sentis</code> files must all have one format; see <a href="#model-files">Model files</a>.</p>
+<h2 id="explicit-file-scope">Explicit File Scope</h2>
+<p>Include <code>files</code> to require only exact repo-relative files.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;onnx-community/tiny-clip-test-ONNX&quot;,
+      &quot;files&quot;: [
+        {
+          &quot;path&quot;: &quot;onnx/model.onnx&quot;
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>AI Model Hub normalizes selected paths before storing them:</p>
+<ul>
+<li>trims whitespace</li>
+<li>converts <code>\</code> to <code>/</code></li>
+<li>removes duplicates</li>
+<li>sorts paths with ordinal comparison</li>
+</ul>
+<p>Selected files that are not model files, such as <code>config.json</code> or tokenizer files, are downloaded into the cache with the model files. Builds bundle or download them like the model, and package code reads them with <code>Hub.ReadTextAsync</code> or <code>Hub.ReadFileAsync</code>. A <code>.gguf</code> or <code>.safetensors</code> file counts as a model file for the selection, so an entry can select only such files. AI Model Hub delivers it as downloaded, and the package reads it from the path that <code>Hub.GetFilePathAsync</code> returns.</p>
+<h2 id="model-files">Model files</h2>
+<p>The extension of a selected file decides how AI Model Hub uses it:</p>
+<ul>
+<li><code>.onnx</code>: converted to a Sentis model on import. Conversion settings apply.</li>
+<li><code>.sentis</code>: loaded as downloaded. There is no import step and no conversion setting.</li>
+<li>any other extension: downloaded, not loaded as a model.</li>
+</ul>
+<p>Selecting an <code>.onnx</code> file also selects its external weight files when the model has them: <code>&lt;file&gt;.onnx_data</code>, <code>&lt;file&gt;.onnx.data</code>, and numbered parts such as <code>&lt;file&gt;.onnx_data_1</code>, plus a <code>weights.pb</code> file next to the only <code>.onnx</code> file of its folder. Do not list them yourself.</p>
+<p>A model can contain both formats. <code>julienkay/sentis-MiDaS</code>, for example, has ONNX files under <code>onnx/</code> and Sentis files under <code>sentis/</code>. List the files you use, and each one loads by its own format:</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;julienkay/sentis-MiDaS&quot;,
+      &quot;files&quot;: [
+        { &quot;path&quot;: &quot;sentis/midas_v21_small_256.sentis&quot; }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>Validation fails in two cases. Model Hub shows the dependency as <strong>Error</strong> with the message:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A dependency without <code>files</code> on a model with both <code>.onnx</code> and <code>.sentis</code> files</td>
+<td><code>Model `&lt;id&gt;` has both ONNX and Sentis files. List the files you use in the manifest.</code></td>
+</tr>
+<tr>
+<td>The selection has no <code>.onnx</code> or <code>.sentis</code> file</td>
+<td><code>Dependency `&lt;id&gt;` does not select any model file. Select at least one `.onnx` or `.sentis` file.</code></td>
+</tr>
+</tbody>
+</table>
+<p>AI Model Hub never picks a format for you. Package code loads a file by the path the manifest lists, for example <code>Hub.LoadModelAsync(&quot;julienkay/sentis-MiDaS&quot;, &quot;sentis/midas_v21_small_256.sentis&quot;)</code>.</p>
+<h2 id="optional-file-scope">Optional File Scope</h2>
+<p>Set <code>files[].optional</code> when package authors want project-owned pre-download choice without splitting one repo into duplicate manifest rows.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;julienkay/sentis-MiDaS&quot;,
+      &quot;files&quot;: [
+        {
+          &quot;path&quot;: &quot;config.json&quot;
+        },
+        {
+          &quot;path&quot;: &quot;onnx/midas_v21_small_256.onnx&quot;,
+          &quot;optional&quot;: true
+        },
+        {
+          &quot;path&quot;: &quot;onnx/dpt_swin2_tiny_256.onnx&quot;,
+          &quot;optional&quot;: true
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>Required and optional are both part of the manifest's explicit file scope. The <code>optional</code> flag means &quot;show this selected repo file as project-selectable.&quot;</p>
+<p>Until the project adds an optional file, AI Model Hub ignores that file for status, download, import, builds, and startup prompts. After the project adds it, the file behaves like any other selected file, and a missing download or conversion requires action.</p>
+<p>If a dependency declares only optional model files and the project uses none yet, AI Model Hub shows <code>Choose files</code> in Model Hub instead of downloading every file of the model. That state does not open the startup auto prompt by itself.</p>
+<h2 id="optional-models">Optional Models</h2>
+<p>Set <code>optional</code> on a model entry when a package declares a model that not every project needs, for example a large model for one feature.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;stabilityai/sd-turbo&quot;,
+      &quot;optional&quot;: true,
+      &quot;files&quot;: [
+        { &quot;path&quot;: &quot;unet/model.onnx&quot; },
+        { &quot;path&quot;: &quot;vae_decoder/model.onnx&quot; }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>Until the project adds it, an optional model is declared, but AI Model Hub does not download, convert, or bundle it:</p>
+<ul>
+<li>Model Hub lists it in the <strong>Available</strong> group, with its download size and license, and status <strong>Available</strong>. <strong>Add</strong> adds it to the project and downloads it. <strong>Remove</strong> on an optional model the project uses removes it again; downloaded files stay in the cache.</li>
+<li><code>model_hub_status</code> reports the state <code>NotEnabled</code>, and <code>model_hub_sync</code> skips the model with the reason <code>not_enabled</code>. It is not an error and does not open the setup prompt.</li>
+<li>It takes no part in revision checks, so another manifest can request another revision of the same model.</li>
+<li>Builds do not include it. Loading one of its files in a player or in batch mode throws an error that names the model and how to add it. In the Editor, AI Model Hub asks whether to add and download it, with its size; <code>Hub.LoadModelAsync</code> then waits for the download.</li>
+</ul>
+<p>When the project adds the model, its required files are selected and it behaves like any other model. Optional files inside it keep their meaning: the project adds them in the <strong>Files</strong> tab.</p>
+<h3 id="how-a-project-uses-optional-models-and-files">How a project uses optional models and files</h3>
+<p>The project manifest, <code>ProjectSettings/Packages/tools.doji.model-hub/model-hub-manifest.json</code>, records what the project uses. Adding an optional model writes an entry with its id; adding an optional file writes the entry with that file:</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    { &quot;id&quot;: &quot;stabilityai/sd-turbo&quot; },
+    { &quot;id&quot;: &quot;Intel/midas&quot;, &quot;files&quot;: [ { &quot;path&quot;: &quot;onnx/dpt_swin2_tiny_256.onnx&quot; } ] }
+  ]
+}
+</code></pre>
+<p>A project entry for a model that a package declares uses the package's optional model, and the optional files it lists, for every package that declares them. It does not need a <code>revision</code>: it follows the packages. Files the entry lists that no package declares are a dependency of the project itself. Commit the project manifest so that builds include the same models on every machine. From the command line, use <code>model_hub_add</code> and <code>model_hub_remove</code>.</p>
+<p><code>optional</code> is for package manifests. A project uses every model its manifest lists, so <code>&quot;optional&quot;: true</code> in the project manifest is reported as a manifest issue, and the entry is not used.</p>
+<p>Earlier versions stored these choices in <code>ProjectSettings/Doji.AI.ModelHubSettings.asset</code>. AI Model Hub moves them to the project manifest once, when the project opens, and logs each change to the Console.</p>
+<h2 id="conversion-settings">Conversion Settings</h2>
+<p>Set <code>files[].conversion</code> on an <code>.onnx</code> file to choose how AI Model Hub converts it to Sentis. Use it when the model is known to work well quantized, or needs fixed input dimensions.</p>
+<pre><code class="lang-json">{
+  &quot;version&quot;: 1,
+  &quot;models&quot;: [
+    {
+      &quot;id&quot;: &quot;julienkay/sentis-MiDaS&quot;,
+      &quot;files&quot;: [
+        {
+          &quot;path&quot;: &quot;onnx/midas_v21_small_256.onnx&quot;,
+          &quot;conversion&quot;: {
+            &quot;quantization&quot;: &quot;float16&quot;,
+            &quot;inputShapes&quot;: { &quot;input&quot;: [1, 3, 256, 256] }
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>quantization</code>: <code>none</code>, <code>float16</code>, or <code>uint8</code>. Omitted means <code>none</code>. Lower precision makes the converted model smaller and can reduce accuracy.</li>
+<li><code>inputShapes</code>: maps a model input name to its full dimension list. Each dimension is a size, or <code>-1</code> to keep it dynamic. AI Model Hub skips a shape whose input name or rank does not match the model, and reports a warning.</li>
+</ul>
+<p><code>conversion</code> must set at least one of the two keys. Other keys, other quantization names, and <code>conversion</code> on a file that is not <code>.onnx</code> fail validation.</p>
+<h3 id="choosing-quantization">Choosing Quantization</h3>
+<p>Quantization stores float32 weights at lower precision. It does not fit every source file:</p>
+<ul>
+<li>Inference Engine converts float16 ONNX weights to float32, so an fp16 ONNX file converts to about twice its size with <code>none</code>. Set <code>float16</code> to keep the source size without losing precision. The <strong>Files</strong> tab shows this advice when most weights of the downloaded file are float16.</li>
+<li>Inference Engine quantizes only the weights of <code>Conv</code>, <code>ConvTranspose</code>, <code>Gather</code>, <code>Dense</code>, and <code>MatMul</code> layers. When quantization changes no weight, import reports a warning. The <strong>Files</strong> tab shows the weight size before and after conversion.</li>
+<li>Inference Engine cannot import quantized ONNX operators, such as <code>MatMulNBits</code>, <code>QLinearMatMul</code>, or <code>DequantizeLinear</code>. int8 and int4 ONNX variants (often named <code>_q4</code>, <code>_int8</code>, <code>_bnb4</code>, or <code>_quantized</code>) fail before conversion, whatever <code>conversion</code> sets. Select the float model and set <code>quantization</code> instead, or a <code>.sentis</code> file.</li>
+</ul>
+<p>The manifest settings are defaults. A project can override them per file in the Model Hub <strong>Files</strong> tab. AI Model Hub uses, in order:</p>
+<ol>
+<li>the project override</li>
+<li>the manifest's <code>conversion</code></li>
+<li>no quantization and the input shapes of the ONNX file</li>
+</ol>
+<p>If two manifests set different <code>conversion</code> for the same file of the same model, neither wins: AI Model Hub converts with the built-in settings, and the <strong>Files</strong> tab shows <code>Built-in Default (manifests disagree: ...)</code> with the manifest owners. A project override settles it. A manifest without <code>conversion</code> for that file does not count.</p>
+<p>Changing <code>conversion</code> converts the file again. Builds and players that download the model use the same settings.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

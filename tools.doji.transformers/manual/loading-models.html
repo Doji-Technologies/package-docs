@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Loading models </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Loading models ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.transformers/blob/master/docs/manual/loading-models.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="loading-models">Loading models</h1>
+
+<p>Use the same model source for <code>AutoTokenizer</code> and <code>AutoModelForCausalLM</code>. The tokenizer defines how the model reads and writes text. Its token numbers must match what the model learned during training.</p>
+<h2 id="load-from-hugging-face">Load from Hugging Face</h2>
+<p>Pass the repository ID to both loaders. <a href="https://docs.doji-tech.com/tools.doji.model-hub/">AI Model Hub</a> downloads the files the model needs and keeps them on your machine for later use.</p>
+<pre><code class="lang-csharp">using Doji.AI.Transformers;
+
+const string modelId = &quot;julienkay/SmolLM2-135M-Instruct-sentis-float16&quot;;
+var tokenizer = await AutoTokenizer.FromPretrainedAsync(modelId);
+using var model = await AutoModelForCausalLM.FromPretrainedAsync(modelId);
+</code></pre>
+<p>When the repository contains GGUF files, pass the filename you want as <code>ggufFile</code> to both calls. For example, use the repository <code>ggml-org/Qwen3.5-0.8B-GGUF</code> with <code>ggufFile: &quot;Qwen3.5-0.8B-Q8_0.gguf&quot;</code>. This selects a particular copy of the model from the files offered by the publisher.</p>
+<h2 id="load-from-disk">Load from disk</h2>
+<ul>
+<li><strong>Model folder.</strong> Pass the folder path to both <code>FromPretrainedAsync</code> calls. For a Sentis model, the folder needs <code>model.sentis</code> and the matching configuration and tokenizer files. For a GGUF file in a folder, pass its filename as <code>ggufFile</code> to both calls.</li>
+<li><strong>GGUF file.</strong> If you have the full path, pass it to both <code>AutoTokenizer.FromGguf(path)</code> and <code>AutoModelForCausalLM.FromGguf(path)</code>.</li>
+</ul>
+<p>The model uses GPU Compute by default. The model loader also takes a <code>backend</code> argument. Check performance with your target hardware and model.</p>
+<h2 id="check-model-compatibility">Check model compatibility</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentis</td>
+<td>A Unity-ready <code>model.sentis</code> file with matching model and tokenizer files. Transformers prefers <code>model.sentis</code> when a repository contains both a Sentis model and an ONNX export.</td>
+</tr>
+<tr>
+<td>ONNX</td>
+<td>A compatible <code>model.onnx</code> exported with the inputs and outputs of an Optimum causal language model. AI Model Hub prepares ONNX models from Hugging Face for Unity. Use a converted Sentis file for a local model folder.</td>
+</tr>
+<tr>
+<td>GGUF</td>
+<td>A checkpoint for a supported model family. The package reads its model settings and tokenizer from the same file.</td>
+</tr>
+</tbody>
+</table>
+<p>Supported families include Llama (including SmolLM2), Phi-3, Qwen2 (including Qwen2.5), Qwen3, and the text model of Qwen3.5. The current source also supports MiniCPM5 MoE in GGUF.</p>
+<p>Model files come in different sizes. <strong>Quantization</strong> stores the model's learned numbers at lower precision, which can reduce download size and GPU memory use. Try the file you plan to ship and check both its replies and its <a href="performance.html">performance</a>.</p>
+<h2 id="do-not-save-loaded-models">Do not save loaded models</h2>
+<p>Do not save a model from <code>AutoModelForCausalLM.FromGguf</code> or <code>FromPretrained</code> with <code>ModelWriter.Save</code>. To run faster, these models use custom operators of tools.doji.sentis-utils (for example <code>Rotary</code>, <code>CacheUpdate</code>, <code>ScaledDotProductAttention</code>). The saved file is a valid <code>.sentis</code> file, but it loads only in projects that have tools.doji.sentis-utils installed, in the same version: the custom operators can change between versions. Keep the original Sentis, ONNX or GGUF file instead, and load it again.</p>
+<h2 id="use-your-own-model-in-the-sample">Use your own model in the sample</h2>
+<p>Add a Hugging Face repository to AI Model Hub, then add its ID to the scene's <strong>Models</strong> list. For a hosted GGUF file, use <code>owner/repo/file.gguf</code>. For a local GGUF file, use an absolute path or a path relative to <code>StreamingAssets</code>.</p>
+<p>The current source also includes <strong>Window &gt; AI &gt; Text Generation</strong>. Choose a model there from the models that AI Model Hub has downloaded for the project. The list shows only models that this package can load as text generators. It leaves out the models of other packages, such as image models.</p>
+<h2 id="include-a-model-in-a-build">Include a model in a build</h2>
+<p>Use the <strong>In builds</strong> setting in AI Model Hub to bundle a Hugging Face model with your player or download it on first use. Both options run the model on the player's device. See the <a href="https://docs.doji-tech.com/tools.doji.model-hub/manual/getting-started-project-users.html#builds">AI Model Hub build guide</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>For Developers </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="For Developers ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.xatlas/blob/master/docs/manual/developers.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.xatlas">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="for-developers">For Developers</h1>
+
+<p>This page is for code that makes or changes meshes: Editor tools, build pipelines and running games. To unwrap a model file by hand, see <a href="artists.html">For Artists</a>.</p>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One Unity <code>Mesh</code></td>
+<td><a href="#unwrap-a-unity-mesh"><code>RuntimeUnwrapper</code></a></td>
+</tr>
+<tr>
+<td>Several meshes that share a texture, or special options</td>
+<td><a href="#put-several-meshes-in-one-atlas"><code>Atlas</code></a></td>
+</tr>
+<tr>
+<td>Vertices and triangles in native arrays</td>
+<td><a href="#use-native-arrays"><code>Atlas.AddMesh</code></a></td>
+</tr>
+<tr>
+<td>Model files in an automated pipeline</td>
+<td><a href="#set-the-import-options-from-a-script"><code>UVAtlasSettings</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>The API says <strong>chart</strong> for a UV island, and <strong>texel</strong> for a pixel of a texture.</p>
+<h2 id="unwrap-a-unity-mesh">Unwrap a Unity Mesh</h2>
+<p><code>RuntimeUnwrapper</code> takes a mesh and returns a copy with the atlas in UV0.</p>
+<pre><code class="lang-csharp">using Doji.XAtlas;
+
+Mesh unwrapped = await RuntimeUnwrapper.UnwrapAsync(mesh, resolution: 1024, padding: 4);
+</code></pre>
+<p><code>UnwrapAsync</code> spreads the work over several frames. <code>Unwrap</code> does the same in one blocking call, which suits Editor scripts.</p>
+<p>The source mesh must be readable, and all its submeshes must hold triangles. The copy keeps the submeshes, normals, tangents, colors, other UV channels, bone weights and blend shapes. It leaves out triangles without an area, because they have no place in the atlas.</p>
+<h2 id="put-several-meshes-in-one-atlas">Put several meshes in one atlas</h2>
+<p>Use <code>Atlas</code> when several meshes share a texture. Add each mesh, then compute and pack once. <code>GetMesh(i)</code> returns the results in the order in which you added the meshes.</p>
+<pre><code class="lang-csharp">using var atlas = new Atlas();
+atlas.AddMesh(body);
+atlas.AddMesh(wheel);
+await atlas.ComputeChartsAsync();
+await atlas.PackChartsAsync(new PackOptions { Padding = 4 });
+
+using AtlasMesh bodyResult = atlas.GetMesh(0);
+using AtlasMesh wheelResult = atlas.GetMesh(1);
+Mesh newBody = bodyResult.ToMesh(body);
+Mesh newWheel = wheelResult.ToMesh(wheel);
+</code></pre>
+<p><code>ToMesh</code> writes UV0. Pass another channel as the second argument, for example <code>ToMesh(body, 1)</code> for lightmap coordinates.</p>
+<h2 id="control-where-the-surface-is-cut">Control where the surface is cut</h2>
+<p>Each chart starts with one triangle and grows. At each step it takes the neighbor that fits best. Every neighbor has a cost: it is low if the chart stays flat and compact, and high if the chart would bend. A chart stops growing when every neighbor costs more than <code>MaxCost</code>.</p>
+<h3 id="fewer-seams-or-less-distortion">Fewer seams or less distortion</h3>
+<p><code>MaxCost</code> is the first option to try.</p>
+<pre><code class="lang-csharp">atlas.ComputeCharts(new ChartOptions { MaxCost = 8f });
+</code></pre>
+<ul>
+<li>A <strong>low</strong> value gives many small charts. The texture stretches less, but there are more seams.</li>
+<li>A <strong>high</strong> value gives fewer, larger charts. There are fewer seams, but the texture can stretch more.</li>
+</ul>
+<p><img src="../images/max-cost.webp" alt="The same torus knot with MaxCost 0.5, 2 and 8, which give 48, 38 and 31 charts"></p>
+<h3 id="keep-materials-apart">Keep materials apart</h3>
+<p>By default, only the shape of the mesh counts. <code>MeshInputs</code> lets other data of the mesh decide too. With <code>SubMeshes</code>, no chart crosses the border between two submeshes. Use it when each submesh has its own material.</p>
+<pre><code class="lang-csharp">atlas.AddMesh(mesh, MeshInputs.SubMeshes);
+</code></pre>
+<p><img src="../images/submeshes.webp" alt="A torus knot with two submeshes. By default the charts cross their borders. With SubMeshes each chart stays inside one submesh"></p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SubMeshes</code></td>
+<td>No chart contains triangles of two submeshes.</td>
+</tr>
+<tr>
+<td><code>Normals</code></td>
+<td>Seams prefer the hard edges that the normals of the mesh show. Without it, the angle between the triangles decides.</td>
+</tr>
+<tr>
+<td><code>UV0</code></td>
+<td>Seams prefer the places where the existing UV layout has seams.</td>
+</tr>
+</tbody>
+</table>
+<p>Combine them with <code>|</code>, for example <code>MeshInputs.Normals | MeshInputs.SubMeshes</code>.</p>
+<h3 id="keep-an-existing-uv-layout">Keep an existing UV layout</h3>
+<p>Some meshes already have good UV pieces that only need a better arrangement. <code>UseInputUV</code> keeps these pieces as charts. The atlas turns, scales and moves them, so that every part of the surface gets the same number of texels.</p>
+<pre><code class="lang-csharp">atlas.AddMesh(mesh, MeshInputs.UV0);
+atlas.ComputeCharts(new ChartOptions { UseInputUV = true });
+</code></pre>
+<p><img src="../images/input-uv.webp" alt="A can with a hand-made UV layout, where the lids are too large and the side is too small. After packing, all parts have the right size"></p>
+<p>The shape of each piece stays the same. If triangles overlap inside one piece, they still overlap in the atlas.</p>
+<h3 id="all-chart-options">All chart options</h3>
+<p>The weights say how much each measure counts in the cost. A higher weight makes the charts follow that rule more strictly. The defaults suit most meshes.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaxCost</code></td>
+<td>The cost at which charts stop growing. The default is 2.</td>
+</tr>
+<tr>
+<td><code>NormalDeviationWeight</code></td>
+<td>Keeps charts flat.</td>
+</tr>
+<tr>
+<td><code>RoundnessWeight</code></td>
+<td>Keeps the outline of a chart short.</td>
+</tr>
+<tr>
+<td><code>StraightnessWeight</code></td>
+<td>Fills gaps in the outline.</td>
+</tr>
+<tr>
+<td><code>NormalSeamWeight</code></td>
+<td>Puts seams on hard edges. From 1000 on, charts do not grow across them.</td>
+</tr>
+<tr>
+<td><code>TextureSeamWeight</code></td>
+<td>Puts seams where the mesh already has UV seams. It needs <code>MeshInputs.UV0</code>.</td>
+</tr>
+<tr>
+<td><code>MaxChartArea</code>, <code>MaxBoundaryLength</code></td>
+<td>Limit the area and the outline of a chart, in units of the mesh.</td>
+</tr>
+<tr>
+<td><code>MaxIterations</code></td>
+<td>Grows the charts again from better starting points. More rounds take longer.</td>
+</tr>
+<tr>
+<td><code>UseInputUV</code></td>
+<td>Keeps the pieces of an existing UV layout. It needs <code>MeshInputs.UV0</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="choose-the-size-and-the-padding">Choose the size and the padding</h2>
+<p><code>PackOptions</code> sets the size of the atlas and the empty space around the charts.</p>
+<pre><code class="lang-csharp">atlas.PackCharts(new PackOptions { Resolution = 1024, Padding = 4 });
+</code></pre>
+<h3 id="padding">Padding</h3>
+<p>Without empty space, the color of one chart can bleed into its neighbor. This happens with mipmaps and with compressed textures, because both mix nearby texels. Padding keeps the charts apart.</p>
+<p><img src="../images/padding.webp" alt="The same charts with a padding of 2 and of 12 texels"></p>
+<p>Use 2 to 8 texels for textures with mipmaps or compression. More padding leaves less room for the charts.</p>
+<h3 id="size">Size</h3>
+<p>Set one of these two options:</p>
+<ul>
+<li><code>Resolution</code> is the size that you want, in texels. The result is only close to it, because the package estimates the scale. Read the real size from <code>Atlas.Width</code> and <code>Atlas.Height</code>, and bake into a texture of that size to keep the full padding.</li>
+<li><code>TexelsPerUnit</code> is the level of detail: the number of texels for one unit of length. A larger surface then gets a larger atlas. Use it to give several objects the same sharpness.</li>
+</ul>
+<h3 id="compressed-textures">Compressed textures</h3>
+<p>Formats such as BC7 compress blocks of 4 by 4 texels. <code>BlockAlign</code> places each chart on its own blocks, so that no block mixes two charts. Use it with a padding that is a multiple of 4.</p>
+<h3 id="a-tighter-fit">A tighter fit</h3>
+<p><code>BruteForce</code> tries every place for each chart instead of random ones. The atlas can get a little smaller, and packing takes much longer.</p>
+<h3 id="use-several-atlases">Use several atlases</h3>
+<p>A large surface with a lot of detail may not fit into one texture. Set both <code>Resolution</code> and <code>TexelsPerUnit</code>, and the charts spread over as many atlases as they need. Each atlas has exactly that resolution.</p>
+<pre><code class="lang-csharp">atlas.PackCharts(new PackOptions { Resolution = 2048, TexelsPerUnit = 512f, Padding = 4 });
+Debug.Log(atlas.AtlasCount);
+</code></pre>
+<p><img src="../images/several-atlases.webp" alt="A torus knot whose charts spread over four atlases. The colors on the surface show the atlas of each chart"></p>
+<p>Here each color is one atlas. <code>AtlasVertex.AtlasIndex</code> tells the atlas of a vertex. With more than one atlas, <code>ToMesh</code> writes this number into the third UV component. A shader can use it as the slice of a <code>Texture2DArray</code>:</p>
+<pre><code class="lang-hlsl">// uv comes from the mesh as a float3
+float4 color = UNITY_SAMPLE_TEX2DARRAY(_Atlases, uv);
+</code></pre>
+<p>A chart that is larger than one atlas shrinks until it fits.</p>
+<h3 id="pack-again">Pack again</h3>
+<p>You can call <code>PackCharts</code> again with other options. The charts stay as they are, so this takes far less time than a new computation.</p>
+<h3 id="all-pack-options">All pack options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Resolution</code></td>
+<td>The width and height of the atlas in texels. The default is 1024.</td>
+</tr>
+<tr>
+<td><code>Padding</code></td>
+<td>The empty texels around each chart. The default is 0.</td>
+</tr>
+<tr>
+<td><code>TexelsPerUnit</code></td>
+<td>The number of texels for one unit of length.</td>
+</tr>
+<tr>
+<td><code>BlockAlign</code></td>
+<td>Lines up the charts with the blocks of compressed textures.</td>
+</tr>
+<tr>
+<td><code>BruteForce</code></td>
+<td>Tries every place for each chart.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="set-the-import-options-from-a-script">Set the import options from a script</h2>
+<p><code>UVAtlasSettings</code> holds the options that the Inspector of a model shows under <strong>Generate UV Atlas</strong>. <code>Write</code> stores them in the import settings, in the <code>.meta</code> file of the model. From then on, Unity makes the atlas each time it imports the model. This works on build servers too, because the atlas is a part of the import.</p>
+<pre><code class="lang-csharp">using Doji.XAtlas.Editor;
+using UnityEditor;
+
+public static class ModelPipeline {
+
+    // Unity -batchmode -quit -projectPath &lt;project&gt; -executeMethod ModelPipeline.AddAtlases
+    public static void AddAtlases() {
+        foreach (string guid in AssetDatabase.FindAssets(&quot;t:Model&quot;, new[] { &quot;Assets/Scans&quot; })) {
+            if (AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) is ModelImporter importer) {
+                UVAtlasSettings.Write(importer, new UVAtlasSettings { UVChannel = 0, TextureSize = 2048, Padding = 8 });
+                importer.SaveAndReimport();
+            }
+        }
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UVChannel</code></td>
+<td>0</td>
+<td>The channel that gets the atlas, from 0 to 7.</td>
+</tr>
+<tr>
+<td><code>TextureSize</code></td>
+<td>1024</td>
+<td>The size of the square texture that the atlas fills.</td>
+</tr>
+<tr>
+<td><code>Padding</code></td>
+<td>4</td>
+<td>The empty texels around each chart.</td>
+</tr>
+<tr>
+<td><code>MaxCost</code></td>
+<td>2</td>
+<td>The cost at which charts stop growing. The Inspector shows it as <strong>Seams</strong>.</td>
+</tr>
+<tr>
+<td><code>SeparateMaterials</code></td>
+<td>false</td>
+<td>No chart contains triangles of two materials.</td>
+</tr>
+<tr>
+<td><code>KeepUVIslands</code></td>
+<td>false</td>
+<td>Keeps the pieces of the layout in UV0 as charts.</td>
+</tr>
+<tr>
+<td><code>OneAtlas</code></td>
+<td>true</td>
+<td>All meshes of the model share one atlas.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Put the script in an <code>Editor</code> folder. A script with its own assembly definition needs a reference to <code>Doji.XAtlas.Editor</code>.</li>
+<li><code>Read</code> returns the options of a model, or null if it gets no atlas. <code>Write</code> with null turns the atlas off.</li>
+<li>The options use one line of <code>AssetImporter.userData</code>. Other lines stay as they are.</li>
+<li>A model that cannot get an atlas logs an import error and keeps its old UVs.</li>
+<li>Postprocessors run in the order of <code>GetPostprocessOrder</code>. The atlas has the order 1000, so it sees the changes of postprocessors with a lower number.</li>
+</ul>
+<h2 id="use-native-arrays">Use native arrays</h2>
+<p>Meshes that exist only as native data need no Unity <code>Mesh</code>.</p>
+<pre><code class="lang-csharp">// positions: NativeArray&lt;float3&gt;, indices: NativeArray&lt;int&gt; with three entries per triangle
+using var atlas = new Atlas();
+atlas.AddMesh(positions, indices);
+atlas.ComputeCharts();
+atlas.PackCharts();
+
+using AtlasMesh result = atlas.GetMesh(0);
+foreach (AtlasVertex vertex in result.Vertices) {
+    float3 position = positions[vertex.Xref];
+    float2 uv = vertex.UV;
+}
+NativeArray&lt;int&gt; triangles = result.Indices;
+</code></pre>
+<p><code>AddMesh</code> also takes optional arrays with the normals and UVs of the vertices and the materials of the triangles. They have the same effect as <code>MeshInputs</code>.</p>
+<p>Vertices on a seam appear once per chart, so the result usually has more vertices than the source.</p>
+<ul>
+<li><code>Vertices[i].Xref</code> is the index of the source vertex. Use it to copy normals and other attributes.</li>
+<li><code>Vertices[i].UV</code> is the position in the atlas, from 0 to 1. <code>TexelUV</code> is the same position in texels.</li>
+<li><code>Vertices[i].ChartIndex</code> is the chart of the vertex. Triangles without an area, or with a position that is not finite, have the value -1 and no usable UV coordinates.</li>
+<li><code>Indices</code> keeps the triangle order of the source.</li>
+</ul>
+<h2 id="threads-and-lifetimes">Threads and lifetimes</h2>
+<ul>
+<li><code>ComputeCharts</code> and <code>PackCharts</code> run Burst jobs on all cores and block until the jobs are done. A large mesh can take several seconds.</li>
+<li><code>ComputeChartsAsync</code> and <code>PackChartsAsync</code> keep the main thread free while the jobs run. Call them from the main thread and await them there. Never block on their tasks.</li>
+<li>A cancellation token stops the work once the running jobs are done. <code>Dispose</code> waits for those jobs, so it can block.</li>
+<li><code>AddMesh</code> copies its input. You can dispose your arrays right after the call.</li>
+<li>Dispose the <code>Atlas</code> and each <code>AtlasMesh</code>. An <code>AtlasMesh</code> stays valid after you dispose the atlas.</li>
+</ul>
+<h2 id="samples">Samples</h2>
+<p>Import the samples from the page of the package in the Package Manager. Open the scene and enter Play mode.</p>
+<ul>
+<li><strong>Unwrap a mesh</strong> shows the charts of a mesh on its surface and in the flat atlas. Assign your own mesh, switch to a checker texture, or move the <code>Unfold</code> slider.</li>
+<li><strong>Bake a texture</strong> puts several meshes in one atlas and bakes a procedural marble into their shared texture. It fills the padding, so no seams show.</li>
+</ul>
+<p><img src="../images/bake.webp" alt="Three meshes with a marble texture, next to the texture that they share"></p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

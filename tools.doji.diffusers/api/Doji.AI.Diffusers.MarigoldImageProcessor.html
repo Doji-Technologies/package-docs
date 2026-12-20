@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MarigoldImageProcessor </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MarigoldImageProcessor ">
+      
+      <meta name="description" content="diffusers&#39; MarigoldImageProcessor: prepares images for  and resizes its predictions. It works on the CPU, on images of shape (batch, channels, height, width). The resizes give the results of torch.nn.functional.interpolate, antialiasing included.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/new/master/apiSpec/new?filename=Doji_AI_Diffusers_MarigoldImageProcessor.md&amp;value=---%0Auid%3A%20Doji.AI.Diffusers.MarigoldImageProcessor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.Diffusers.MarigoldImageProcessor">
+
+
+
+  <h1 id="Doji_AI_Diffusers_MarigoldImageProcessor" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor" class="text-break">
+Class MarigoldImageProcessor  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="https://docs.doji-tech.com/tools.doji.onnx-model-loader/api/Doji.AI.html">AI</a>.<a class="xref" href="Doji.AI.Diffusers.html">Diffusers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>diffusers' <code>MarigoldImageProcessor</code>: prepares images for <a class="xref" href="Doji.AI.Diffusers.MarigoldDepthPipeline.html">MarigoldDepthPipeline</a> and resizes its
+predictions. It works on the CPU, on images of shape (batch, channels, height, width). The resizes give the
+results of <code>torch.nn.functional.interpolate</code>, antialiasing included.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class MarigoldImageProcessor</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MarigoldImageProcessor</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor__ctor_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.#ctor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor__ctor_System_Int32_System_Boolean_System_Boolean_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.#ctor(System.Int32,System.Boolean,System.Boolean)">
+  MarigoldImageProcessor(int, bool, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MarigoldImageProcessor(int vaeScaleFactor = 8, bool doNormalize = true, bool doRangeCheck = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vaeScaleFactor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>doNormalize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>doRangeCheck</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_DoNormalize_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.DoNormalize*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_DoNormalize" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.DoNormalize">
+  DoNormalize
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DoNormalize { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_DoRangeCheck_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.DoRangeCheck*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_DoRangeCheck" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.DoRangeCheck">
+  DoRangeCheck
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DoRangeCheck { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_VaeScaleFactor_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.VaeScaleFactor*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_VaeScaleFactor" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.VaeScaleFactor">
+  VaeScaleFactor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int VaeScaleFactor { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_Preprocess_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.Preprocess*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_Preprocess_Unity_InferenceEngine_Tensor_System_Single__System_Nullable_System_Int32__Doji_AI_Diffusers_ResampleMethod_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.Preprocess(Unity.InferenceEngine.Tensor{System.Single},System.Nullable{System.Int32},Doji.AI.Diffusers.ResampleMethod)">
+  Preprocess(Tensor&lt;float&gt;, int?, ResampleMethod)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks the range of the image, normalizes it to [-1, 1], resizes it so that its longer edge is
+<code class="paramref">processingResolution</code> (unless that is null or 0), and pads it to a multiple of the VAE
+scale factor. A one-channel image becomes a three-channel image.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public (Tensor&lt;float&gt; image, (int height, int width) padding, (int height, int width) originalResolution) Preprocess(Tensor&lt;float&gt; image, int? processingResolution = null, ResampleMethod resampleMethodInput = ResampleMethod.Bilinear)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>image</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd><p>Images in [0, 1] of shape (batch, 1 or 3, height, width), or (1 or 3, height, width).</p>
+</dd>
+    <dt><code>processingResolution</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+    <dt><code>resampleMethodInput</code> <a class="xref" href="Doji.AI.Diffusers.ResampleMethod.html">ResampleMethod</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-,system.valuetuple-system.int32,system.int32-,system.valuetuple-system.int32,system.int32--.image">image</a>, (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.height">height</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width">width</a>) <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-,system.valuetuple-system.int32,system.int32-,system.valuetuple-system.int32,system.int32--.padding">padding</a>, (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.height">height</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width">width</a>) <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-,system.valuetuple-system.int32,system.int32-,system.valuetuple-system.int32,system.int32--.originalresolution">originalResolution</a>)</dt>
+    <dd><p>The image, a new CPU tensor that the caller disposes; the padding at the bottom and the right;
+and the size of the image before resizing.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_ResizeAntialias_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.ResizeAntialias*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_ResizeAntialias_Unity_InferenceEngine_Tensor_System_Single__System_ValueTuple_System_Int32_System_Int32__Doji_AI_Diffusers_ResampleMethod_System_Boolean_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.ResizeAntialias(Unity.InferenceEngine.Tensor{System.Single},System.ValueTuple{System.Int32,System.Int32},Doji.AI.Diffusers.ResampleMethod,System.Boolean)">
+  ResizeAntialias(Tensor&lt;float&gt;, (int height, int width), ResampleMethod, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p><code>torch.nn.functional.interpolate</code> to <code class="paramref">size</code>, with antialiasing for
+<a class="xref" href="Doji.AI.Diffusers.ResampleMethod.html#Doji_AI_Diffusers_ResampleMethod_Bilinear">Bilinear</a> and <a class="xref" href="Doji.AI.Diffusers.ResampleMethod.html#Doji_AI_Diffusers_ResampleMethod_Bicubic">Bicubic</a> when <code class="paramref">isAA</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; ResizeAntialias(Tensor&lt;float&gt; image, (int height, int width) size, ResampleMethod mode, bool isAA = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>image</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>size</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.height">height</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width">width</a>)</dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Doji.AI.Diffusers.ResampleMethod.html">ResampleMethod</a></dt>
+    <dd></dd>
+    <dt><code>isAA</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd><p>A new CPU tensor that the caller disposes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_ResizeToMaxEdge_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.ResizeToMaxEdge*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_ResizeToMaxEdge_Unity_InferenceEngine_Tensor_System_Single__System_Int32_Doji_AI_Diffusers_ResampleMethod_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.ResizeToMaxEdge(Unity.InferenceEngine.Tensor{System.Single},System.Int32,Doji.AI.Diffusers.ResampleMethod)">
+  ResizeToMaxEdge(Tensor&lt;float&gt;, int, ResampleMethod)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resizes the image so that its longer edge is <code class="paramref">maxEdgeSize</code>, with antialiasing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; ResizeToMaxEdge(Tensor&lt;float&gt; image, int maxEdgeSize, ResampleMethod mode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>image</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>maxEdgeSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Doji.AI.Diffusers.ResampleMethod.html">ResampleMethod</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd><p>A new CPU tensor that the caller disposes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_Diffusers_MarigoldImageProcessor_UnpadImage_" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.UnpadImage*"></a>
+
+  <h3 id="Doji_AI_Diffusers_MarigoldImageProcessor_UnpadImage_Unity_InferenceEngine_Tensor_System_Single__System_ValueTuple_System_Int32_System_Int32__" data-uid="Doji.AI.Diffusers.MarigoldImageProcessor.UnpadImage(Unity.InferenceEngine.Tensor{System.Single},System.ValueTuple{System.Int32,System.Int32})">
+  UnpadImage(Tensor&lt;float&gt;, (int height, int width))
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.diffusers/blob/master/tools.doji.diffusers/Runtime/Scripts/Pipelines/Marigold/MarigoldImageProcessor.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes the padding that <a class="xref" href="Doji.AI.Diffusers.MarigoldImageProcessor.html#Doji_AI_Diffusers_MarigoldImageProcessor_Preprocess_Unity_InferenceEngine_Tensor_System_Single__System_Nullable_System_Int32__Doji_AI_Diffusers_ResampleMethod_">Preprocess(Tensor&lt;float&gt;, int?, ResampleMethod)</a> added.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; UnpadImage(Tensor&lt;float&gt; image, (int height, int width) padding)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>image</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>padding</code> (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.height">height</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width">width</a>)</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd><p>A new CPU tensor that the caller disposes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

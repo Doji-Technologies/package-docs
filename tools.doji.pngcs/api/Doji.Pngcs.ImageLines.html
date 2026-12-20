@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ImageLines </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ImageLines ">
+      
+      <meta name="description" content="Wraps a set of rows from a image, read in a single operation, stored in a int[][] or byte[][] matrix They can be a subset of the total rows, but in this case they are equispaced. See also ImageLine">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.pngcs/new/master/apiSpec/new?filename=Doji_Pngcs_ImageLines.md&amp;value=---%0Auid%3A%20Doji.Pngcs.ImageLines%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.Pngcs.ImageLines">
+
+
+
+  <h1 id="Doji_Pngcs_ImageLines" data-uid="Doji.Pngcs.ImageLines" class="text-break">
+Class ImageLines  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L10"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.Pngcs.html">Pngcs</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Wraps a set of rows from a image, read in a single operation, stored in a int[][] or byte[][] matrix</p>
+<p>They can be a subset of the total rows, but in this case they are equispaced.</p>
+<p>See also ImageLine</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ImageLines</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ImageLines</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_Pngcs_ImageLines__ctor_" data-uid="Doji.Pngcs.ImageLines.#ctor*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines__ctor_Doji_Pngcs_ImageInfo_Doji_Pngcs_ImageLine_ESampleType_System_Boolean_System_Int32_System_Int32_System_Int32_" data-uid="Doji.Pngcs.ImageLines.#ctor(Doji.Pngcs.ImageInfo,Doji.Pngcs.ImageLine.ESampleType,System.Boolean,System.Int32,System.Int32,System.Int32)">
+  ImageLines(ImageInfo, ESampleType, bool, int, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLines(ImageInfo ImgInfo, ImageLine.ESampleType sampleType, bool unpackedMode, int rowOffset, int nRows, int rowStep)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ImgInfo</code> <a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></dt>
+    <dd></dd>
+    <dt><code>sampleType</code> <a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a>.<a class="xref" href="Doji.Pngcs.ImageLine.ESampleType.html">ESampleType</a></dt>
+    <dd></dd>
+    <dt><code>unpackedMode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>rowOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>nRows</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>rowStep</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_Pngcs_ImageLines_ImgInfo_" data-uid="Doji.Pngcs.ImageLines.ImgInfo*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_ImgInfo" data-uid="Doji.Pngcs.ImageLines.ImgInfo">
+  ImgInfo
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageInfo ImgInfo { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageInfo.html">ImageInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_Nrows_" data-uid="Doji.Pngcs.ImageLines.Nrows*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_Nrows" data-uid="Doji.Pngcs.ImageLines.Nrows">
+  Nrows
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Nrows { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_RowOffset_" data-uid="Doji.Pngcs.ImageLines.RowOffset*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_RowOffset" data-uid="Doji.Pngcs.ImageLines.RowOffset">
+  RowOffset
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RowOffset { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_RowStep_" data-uid="Doji.Pngcs.ImageLines.RowStep*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_RowStep" data-uid="Doji.Pngcs.ImageLines.RowStep">
+  RowStep
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RowStep { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_SamplesUnpacked_" data-uid="Doji.Pngcs.ImageLines.SamplesUnpacked*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_SamplesUnpacked" data-uid="Doji.Pngcs.ImageLines.SamplesUnpacked">
+  SamplesUnpacked
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SamplesUnpacked { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_Scanlines_" data-uid="Doji.Pngcs.ImageLines.Scanlines*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_Scanlines" data-uid="Doji.Pngcs.ImageLines.Scanlines">
+  Scanlines
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[][] Scanlines { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[][]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_ScanlinesB_" data-uid="Doji.Pngcs.ImageLines.ScanlinesB*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_ScanlinesB" data-uid="Doji.Pngcs.ImageLines.ScanlinesB">
+  ScanlinesB
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[][] ScanlinesB { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[][]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_sampleType_" data-uid="Doji.Pngcs.ImageLines.sampleType*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_sampleType" data-uid="Doji.Pngcs.ImageLines.sampleType">
+  sampleType
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine.ESampleType sampleType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a>.<a class="xref" href="Doji.Pngcs.ImageLine.ESampleType.html">ESampleType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_Pngcs_ImageLines_GetImageLineAtMatrixRow_" data-uid="Doji.Pngcs.ImageLines.GetImageLineAtMatrixRow*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_GetImageLineAtMatrixRow_System_Int32_" data-uid="Doji.Pngcs.ImageLines.GetImageLineAtMatrixRow(System.Int32)">
+  GetImageLineAtMatrixRow(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructs and returns an ImageLine object backed by a matrix row.
+This is quite efficient, no deep copy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageLine GetImageLineAtMatrixRow(int mrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Row number inside the matrix</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.Pngcs.ImageLine.html">ImageLine</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_ImageRowToMatrixRow_" data-uid="Doji.Pngcs.ImageLines.ImageRowToMatrixRow*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_ImageRowToMatrixRow_System_Int32_" data-uid="Doji.Pngcs.ImageLines.ImageRowToMatrixRow(System.Int32)">
+  ImageRowToMatrixRow(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Translates from image row number to matrix row.
+If you are not sure if this image row in included, use better ImageRowToMatrixRowStrict</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ImageRowToMatrixRow(int imrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>imrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Row number in the original image (from 0)</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Row number in the wrapped matrix. Undefined result if invalid</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_ImageRowToMatrixRowStrict_" data-uid="Doji.Pngcs.ImageLines.ImageRowToMatrixRowStrict*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_ImageRowToMatrixRowStrict_System_Int32_" data-uid="Doji.Pngcs.ImageLines.ImageRowToMatrixRowStrict(System.Int32)">
+  ImageRowToMatrixRowStrict(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>translates from image row number to matrix row</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ImageRowToMatrixRowStrict(int imrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>imrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Row number in the original image (from 0)</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Row number in the wrapped matrix. Returns -1 if invalid</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_Pngcs_ImageLines_MatrixRowToImageRow_" data-uid="Doji.Pngcs.ImageLines.MatrixRowToImageRow*"></a>
+
+  <h3 id="Doji_Pngcs_ImageLines_MatrixRowToImageRow_System_Int32_" data-uid="Doji.Pngcs.ImageLines.MatrixRowToImageRow(System.Int32)">
+  MatrixRowToImageRow(int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.pngcs/blob/master/tools.doji.pngcs/Runtime/Scripts/ImageLines.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Translates from matrix row number to real image row number</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MatrixRowToImageRow(int mrow)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mrow</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

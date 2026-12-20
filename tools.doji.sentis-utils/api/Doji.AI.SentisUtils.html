@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SentisUtils </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SentisUtils ">
+      
+      <meta name="description" content="Extends Ops class with not-yet implemented operators and some overloads for more convenience.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.sentis-utils/new/master/apiSpec/new?filename=Doji_AI_SentisUtils.md&amp;value=---%0Auid%3A%20Doji.AI.SentisUtils%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.SentisUtils">
+
+
+
+  <h1 id="Doji_AI_SentisUtils" data-uid="Doji.AI.SentisUtils" class="text-break">
+Class SentisUtils  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L160"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Extends Ops class with not-yet implemented operators
+and some overloads for more convenience.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class SentisUtils</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SentisUtils</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_SentisUtils_Cat_" data-uid="Doji.AI.SentisUtils.Cat*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Cat_Doji_AI_Ops_System_Collections_Generic_List_Unity_InferenceEngine_Tensor_System_Int32___System_Int32_" data-uid="Doji.AI.SentisUtils.Cat(Doji.AI.Ops,System.Collections.Generic.List{Unity.InferenceEngine.Tensor{System.Int32}},System.Int32)">
+  Cat(Ops, List&lt;Tensor&lt;int&gt;&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L230"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; Cat(this Ops ops, List&lt;Tensor&lt;int&gt;&gt; tensors, int axis = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Cat_" data-uid="Doji.AI.SentisUtils.Cat*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Cat_Doji_AI_Ops_System_Collections_Generic_List_Unity_InferenceEngine_Tensor_System_Single___System_Int32_" data-uid="Doji.AI.SentisUtils.Cat(Doji.AI.Ops,System.Collections.Generic.List{Unity.InferenceEngine.Tensor{System.Single}},System.Int32)">
+  Cat(Ops, List&lt;Tensor&lt;float&gt;&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L223"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Cat(this Ops ops, List&lt;Tensor&lt;float&gt;&gt; tensors, int axis = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Cat_" data-uid="Doji.AI.SentisUtils.Cat*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Cat__1_Doji_AI_Ops_System_Collections_Generic_List___0__System_Int32_" data-uid="Doji.AI.SentisUtils.Cat``1(Doji.AI.Ops,System.Collections.Generic.List{``0},System.Int32)">
+  Cat&lt;T&gt;(Ops, List&lt;T&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L216"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Cat&lt;T&gt;(this Ops ops, List&lt;T&gt; tensors, int axis = 0) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;</dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Cat_" data-uid="Doji.AI.SentisUtils.Cat*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Cat__1_Doji_AI_Ops___0___0_System_Int32_" data-uid="Doji.AI.SentisUtils.Cat``1(Doji.AI.Ops,``0,``0,System.Int32)">
+  Cat&lt;T&gt;(Ops, T, T, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Alias for <a class="xref" href="Doji.AI.Ops.html#Doji_AI_Ops_Concat_Unity_InferenceEngine_Tensor___System_Int32_">Concat(Tensor[], int)</a> to match torch.cat()
+naming and for convenience of not needing to create a Tensor array.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Cat&lt;T&gt;(this Ops ops, T tensor1, T tensor2, int axis = 0) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor1</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>tensor2</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Clamp_" data-uid="Doji.AI.SentisUtils.Clamp*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Clamp_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Single__" data-uid="Doji.AI.SentisUtils.Clamp(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Single})">
+  Clamp(Ops, Tensor&lt;float&gt;, Tensor&lt;float&gt;, Tensor&lt;float&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L193"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Clamp(this Ops ops, Tensor&lt;float&gt; tensor, Tensor&lt;float&gt; min, Tensor&lt;float&gt; max)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>min</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>max</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Concatenate_" data-uid="Doji.AI.SentisUtils.Concatenate*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Concatenate_Doji_AI_Ops_System_Collections_Generic_List_Unity_InferenceEngine_Tensor_System_Int32___System_Int32_" data-uid="Doji.AI.SentisUtils.Concatenate(Doji.AI.Ops,System.Collections.Generic.List{Unity.InferenceEngine.Tensor{System.Int32}},System.Int32)">
+  Concatenate(Ops, List&lt;Tensor&lt;int&gt;&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L251"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; Concatenate(this Ops ops, List&lt;Tensor&lt;int&gt;&gt; tensors, int axis = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Concatenate_" data-uid="Doji.AI.SentisUtils.Concatenate*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Concatenate_Doji_AI_Ops_System_Collections_Generic_List_Unity_InferenceEngine_Tensor_System_Single___System_Int32_" data-uid="Doji.AI.SentisUtils.Concatenate(Doji.AI.Ops,System.Collections.Generic.List{Unity.InferenceEngine.Tensor{System.Single}},System.Int32)">
+  Concatenate(Ops, List&lt;Tensor&lt;float&gt;&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L244"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Concatenate(this Ops ops, List&lt;Tensor&lt;float&gt;&gt; tensors, int axis = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;&gt;</dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Concatenate_" data-uid="Doji.AI.SentisUtils.Concatenate*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Concatenate__1_Doji_AI_Ops_System_Collections_Generic_List_Unity_InferenceEngine_Tensor__System_Int32_" data-uid="Doji.AI.SentisUtils.Concatenate``1(Doji.AI.Ops,System.Collections.Generic.List{Unity.InferenceEngine.Tensor},System.Int32)">
+  Concatenate&lt;T&gt;(Ops, List&lt;Tensor&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L237"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Concatenate&lt;T&gt;(this Ops ops, List&lt;Tensor&gt; tensors, int axis = 0) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Concatenate_" data-uid="Doji.AI.SentisUtils.Concatenate*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Concatenate__1_Doji_AI_Ops___0___0_System_Int32_" data-uid="Doji.AI.SentisUtils.Concatenate``1(Doji.AI.Ops,``0,``0,System.Int32)">
+  Concatenate&lt;T&gt;(Ops, T, T, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Alias for <a class="xref" href="Doji.AI.Ops.html#Doji_AI_Ops_Concat_Unity_InferenceEngine_Tensor___System_Int32_">Concat(Tensor[], int)</a> to match numpy.concatenate()
+naming and for convenience of not needing to create a Tensor array.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Concatenate&lt;T&gt;(this Ops ops, T tensor1, T tensor2, int axis = 0) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor1</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>tensor2</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Full_" data-uid="Doji.AI.SentisUtils.Full*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Full_Doji_AI_Ops_System_Int32_System_Boolean_" data-uid="Doji.AI.SentisUtils.Full(Doji.AI.Ops,System.Int32,System.Boolean)">
+  Full(Ops, int, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L491"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a 1D tensor of the given <code class="paramref">size</code> size filled with <code class="paramref">fillValue</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; Full(this Ops ops, int size, bool fillvalue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>fillvalue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Full_" data-uid="Doji.AI.SentisUtils.Full*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Full_Doji_AI_Ops_Unity_InferenceEngine_TensorShape_System_Boolean_" data-uid="Doji.AI.SentisUtils.Full(Doji.AI.Ops,Unity.InferenceEngine.TensorShape,System.Boolean)">
+  Full(Ops, TensorShape, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L484"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a tensor of the given <code class="paramref">shape</code> size filled with <code class="paramref">fillValue</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; Full(this Ops ops, TensorShape shape, bool fillvalue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>shape</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.TensorShape.html">TensorShape</a></dt>
+    <dd></dd>
+    <dt><code>fillvalue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Full_" data-uid="Doji.AI.SentisUtils.Full*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Full_Doji_AI_Ops_Unity_InferenceEngine_TensorShape_System_Int32_" data-uid="Doji.AI.SentisUtils.Full(Doji.AI.Ops,Unity.InferenceEngine.TensorShape,System.Int32)">
+  Full(Ops, TensorShape, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L477"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a tensor of the given <code class="paramref">shape</code> size filled with <code class="paramref">fillValue</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; Full(this Ops ops, TensorShape shape, int fillvalue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>shape</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.TensorShape.html">TensorShape</a></dt>
+    <dd></dd>
+    <dt><code>fillvalue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Full_" data-uid="Doji.AI.SentisUtils.Full*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Full_Doji_AI_Ops_Unity_InferenceEngine_TensorShape_System_Single_" data-uid="Doji.AI.SentisUtils.Full(Doji.AI.Ops,Unity.InferenceEngine.TensorShape,System.Single)">
+  Full(Ops, TensorShape, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L499"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a tensor of the given <code class="paramref">shape</code> size filled with <code class="paramref">fillValue</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Full(this Ops ops, TensorShape shape, float fillvalue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>shape</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.TensorShape.html">TensorShape</a></dt>
+    <dd></dd>
+    <dt><code>fillvalue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_MaskedFill_" data-uid="Doji.AI.SentisUtils.MaskedFill*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_MaskedFill_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Int32__Unity_InferenceEngine_Tensor_System_Int32__System_Int32_" data-uid="Doji.AI.SentisUtils.MaskedFill(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Int32},Unity.InferenceEngine.Tensor{System.Int32},System.Int32)">
+  MaskedFill(Ops, Tensor&lt;int&gt;, Tensor&lt;int&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L469"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fills elements of <code class="paramref">tensor</code> with <code class="paramref">value</code> where <code class="paramref">mask</code> is 1</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; MaskedFill(this Ops ops, Tensor&lt;int&gt; tensor, Tensor&lt;int&gt; mask, int value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>mask</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_MaskedFill_" data-uid="Doji.AI.SentisUtils.MaskedFill*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_MaskedFill_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Single__Unity_InferenceEngine_Tensor_System_Int32__System_Single_" data-uid="Doji.AI.SentisUtils.MaskedFill(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Single},Unity.InferenceEngine.Tensor{System.Int32},System.Single)">
+  MaskedFill(Ops, Tensor&lt;float&gt;, Tensor&lt;int&gt;, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L461"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fills elements of <code class="paramref">tensor</code> with <code class="paramref">value</code> where <code class="paramref">mask</code> is 1</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; MaskedFill(this Ops ops, Tensor&lt;float&gt; tensor, Tensor&lt;int&gt; mask, float value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>mask</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Quantile_" data-uid="Doji.AI.SentisUtils.Quantile*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Quantile_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Single__System_Single_System_Int32_" data-uid="Doji.AI.SentisUtils.Quantile(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Single},System.Single,System.Int32)">
+  Quantile(Ops, Tensor&lt;float&gt;, float, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Computes the q-th quantiles of each row of the input tensor along the dimension dim.
+torch.quantile</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Quantile(this Ops ops, Tensor&lt;float&gt; tensor, float q, int dim)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>q</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>dim</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Repeat_" data-uid="Doji.AI.SentisUtils.Repeat*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Repeat_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Int32__System_Int32_System_Int32_" data-uid="Doji.AI.SentisUtils.Repeat(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Int32},System.Int32,System.Int32)">
+  Repeat(Ops, Tensor&lt;int&gt;, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L275"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Similar to torch.repeat() or numpy.tile()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; Repeat(this Ops ops, Tensor&lt;int&gt; tensor, int repeats, int axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>repeats</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Repeat_" data-uid="Doji.AI.SentisUtils.Repeat*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Repeat_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Single__System_Int32_System_Int32_" data-uid="Doji.AI.SentisUtils.Repeat(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Single},System.Int32,System.Int32)">
+  Repeat(Ops, Tensor&lt;float&gt;, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L258"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Similar to torch.repeat() or numpy.tile()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Repeat(this Ops ops, Tensor&lt;float&gt; tensor, int repeats, int axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>repeats</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_RepeatInterleave_" data-uid="Doji.AI.SentisUtils.RepeatInterleave*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_RepeatInterleave_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Int32__System_Int32_System_Int32_" data-uid="Doji.AI.SentisUtils.RepeatInterleave(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Int32},System.Int32,System.Int32)">
+  RepeatInterleave(Ops, Tensor&lt;int&gt;, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L313"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Similar to torch.repeat_interleave() or numpy.repeat()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;int&gt; RepeatInterleave(this Ops ops, Tensor&lt;int&gt; tensor, int repeats, int dim)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>repeats</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>dim</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_RepeatInterleave_" data-uid="Doji.AI.SentisUtils.RepeatInterleave*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_RepeatInterleave_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Single__System_Int32_System_Int32_" data-uid="Doji.AI.SentisUtils.RepeatInterleave(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Single},System.Int32,System.Int32)">
+  RepeatInterleave(Ops, Tensor&lt;float&gt;, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L292"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Similar to torch.repeat_interleave() or numpy.repeat()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; RepeatInterleave(this Ops ops, Tensor&lt;float&gt; tensor, int repeats, int dim)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>repeats</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>dim</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Index_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Index)">
+  Slice&lt;T&gt;(Ops, T, Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L366"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Index i) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Index_System_Index_System_Index_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Index,System.Index,System.Index)">
+  Slice&lt;T&gt;(Ops, T, Index, Index, Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L414"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Index i0, Index i1, Index i2) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>i0</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>i1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>i2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Index_System_Index_System_Range_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Index,System.Index,System.Range)">
+  Slice&lt;T&gt;(Ops, T, Index, Index, Range)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L396"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Index i0, Index i1, Range r) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>i0</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>i1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Index_System_Range_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Index,System.Range)">
+  Slice&lt;T&gt;(Ops, T, Index, Range)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L371"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Index i, Range r) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Index_System_Range_System_Index_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Index,System.Range,System.Index)">
+  Slice&lt;T&gt;(Ops, T, Index, Range, Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L408"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Index i0, Range r, Index i2) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>i0</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>i2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Index_System_Range_System_Range_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Index,System.Range,System.Range)">
+  Slice&lt;T&gt;(Ops, T, Index, Range, Range)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L381"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Index i, Range r1, Range r2) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>r1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>r2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Range_System_Index_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Range,System.Index)">
+  Slice&lt;T&gt;(Ops, T, Range, Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L376"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Range r, Index i) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Range_System_Index_System_Index_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Range,System.Index,System.Index)">
+  Slice&lt;T&gt;(Ops, T, Range, Index, Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L402"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Range r, Index i0, Index i1) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>i0</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>i1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Range_System_Index_System_Range_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Range,System.Index,System.Range)">
+  Slice&lt;T&gt;(Ops, T, Range, Index, Range)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L386"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Range r0, Index i, Range r2) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>r0</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+    <dt><code>r2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Range_System_Range_System_Index_" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Range,System.Range,System.Index)">
+  Slice&lt;T&gt;(Ops, T, Range, Range, Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L391"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, Range r0, Range r1, Index i) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>r0</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>r1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Slice_" data-uid="Doji.AI.SentisUtils.Slice*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Slice__1_Doji_AI_Ops___0_System_Range___" data-uid="Doji.AI.SentisUtils.Slice``1(Doji.AI.Ops,``0,System.Range[])">
+  Slice&lt;T&gt;(Ops, T, params Range[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L431"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A Slice() method that uses C# indices and ranges rather than (start, end axes, steps) parameters.
+For example:
+Doing 'tensor[  :  , -1 ,  :  ]' in python directly translates to
+.Slice(tensor,  .. , ^1 ,  .. )</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Slice&lt;T&gt;(this Ops ops, T tensor, params Range[] ranges) where T : Tensor</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <span class="xref">T</span></dt>
+    <dd></dd>
+    <dt><code>ranges</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Sort_" data-uid="Doji.AI.SentisUtils.Sort*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Sort_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Single__System_Int32_" data-uid="Doji.AI.SentisUtils.Sort(Doji.AI.Ops,Unity.InferenceEngine.Tensor{System.Single},System.Int32)">
+  Sort(Ops, Tensor&lt;float&gt;, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L188"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Tensor&lt;float&gt; Sort(this Ops ops, Tensor&lt;float&gt; tensor, int dim)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>dim</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_Split_" data-uid="Doji.AI.SentisUtils.Split*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_Split_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Int32_System_Int32_System_Collections_Generic_List_Unity_InferenceEngine_Tensor_System_Single___" data-uid="Doji.AI.SentisUtils.Split(Doji.AI.Ops,Unity.InferenceEngine.Tensor,System.Int32,System.Int32,System.Collections.Generic.List{Unity.InferenceEngine.Tensor{System.Single}})">
+  Split(Ops, Tensor, int, int, List&lt;Tensor&lt;float&gt;&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L336"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Alias for <a class="xref" href="Doji.AI.Ops.html#Doji_AI_Ops_Split__1___0_System_Int32_System_Int32_System_Int32_">Split&lt;T&gt;(T, int, int, int)</a> to match the
+arguments of numpy.split() or torch.chunk() i.e. providing <code class="paramref">sections</code>
+that the original tensor is split into.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Split(this Ops ops, Tensor tensor, int sections, int axis = 0, List&lt;Tensor&lt;float&gt;&gt; splitTensors = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a></dt>
+    <dd></dd>
+    <dt><code>sections</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>splitTensors</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_SplitHalf_" data-uid="Doji.AI.SentisUtils.SplitHalf*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_SplitHalf_Doji_AI_Ops_Unity_InferenceEngine_Tensor_System_Int32_" data-uid="Doji.AI.SentisUtils.SplitHalf(Doji.AI.Ops,Unity.InferenceEngine.Tensor,System.Int32)">
+  SplitHalf(Ops, Tensor, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L354"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Splits a tensor into two sections.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static (Tensor&lt;float&gt; a, Tensor&lt;float&gt; b) SplitHalf(this Ops ops, Tensor tensor, int axis = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ops</code> <a class="xref" href="Doji.AI.Ops.html">Ops</a></dt>
+    <dd></dd>
+    <dt><code>tensor</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor.html">Tensor</a></dt>
+    <dd></dd>
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-,unity.inferenceengine.tensor-system.single--.a">a</a>, <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Tensor-1.html">Tensor</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt; <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-unity.inferenceengine.tensor-system.single-,unity.inferenceengine.tensor-system.single--.b">b</a>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SentisUtils_ToRange_" data-uid="Doji.AI.SentisUtils.ToRange*"></a>
+
+  <h3 id="Doji_AI_SentisUtils_ToRange_System_Index_" data-uid="Doji.AI.SentisUtils.ToRange(System.Index)">
+  ToRange(Index)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SentisUtils.cs/#L421"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Range ToRange(this Index i)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.index">Index</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.range">Range</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

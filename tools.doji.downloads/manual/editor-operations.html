@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Persistent Editor operations </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Persistent Editor operations ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.downloads/blob/master/docs/manual/editor-operations.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.downloads">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="persistent-editor-operations">Persistent Editor operations</h1>
+
+<p>A domain reload stops every running <code>async</code> method in the Editor. That happens
+whenever scripts recompile or you enter Play mode. For a download that takes
+minutes, that is not good enough.</p>
+<p><code>EditorPersistentOperationRunner</code> and <code>EditorPersistentItemQueueExecutor</code> keep
+a queue of work on disk, so the work continues after a domain reload or an
+Editor restart:</p>
+<ul>
+<li>the <strong>runner</strong> saves the queue, shows an entry in the <strong>Background Tasks</strong>
+window with a cancel button, and deletes the queue when the work is done or
+cancelled</li>
+<li>the <strong>executor</strong> processes the queue one item at a time and saves it between
+items</li>
+</ul>
+<p>Your item code only does the work. It never saves or resumes anything itself.</p>
+<h2 id="example-download-a-list-of-files">Example: download a list of files</h2>
+<pre><code class="lang-csharp">using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Doji.Downloads;
+using Doji.Downloads.Editor;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+static class ModelDownloads
+{
+    static readonly string[] Urls =
+    {
+        &quot;https://example.com/models/encoder.onnx&quot;,
+        &quot;https://example.com/models/decoder.onnx&quot;,
+    };
+
+    static readonly EditorPersistentOperationRunner Runner = new(
+        &quot;Model Downloads&quot;,
+        &quot;Preparing&quot;,
+        &quot;Library/ModelDownloads/state.json&quot;);
+
+    // Continue an interrupted queue after a domain reload or an Editor restart.
+    static ModelDownloads()
+    {
+        EditorApplication.delayCall += () =&gt;
+        {
+            if (Runner.HasPersistedState())
+            {
+                Start();
+            }
+        };
+    }
+
+    [MenuItem(&quot;Tools/Download Models&quot;)]
+    static void Start()
+    {
+        Runner.StartOrResume(
+            () =&gt; PersistentItemQueueState.Create(Urls),
+            RunAsync,
+            exception =&gt; Debug.LogError(exception.Message),
+            () =&gt; Debug.Log(&quot;Model download canceled.&quot;));
+    }
+
+    static async Task&lt;bool&gt; RunAsync(PersistentItemQueueState state, EditorPersistentOperationContext context)
+    {
+        var downloader = new ResumableDownloader();
+        await EditorPersistentItemQueueExecutor.ExecuteAsync(
+            state,
+            Urls,
+            url =&gt; url,
+            Runner.SaveState,
+            async (url, index, count, itemContext) =&gt;
+            {
+                itemContext.ReportProgress(index / (float)count, $&quot;Downloading {Path.GetFileName(url)}&quot;);
+                var target = Path.Combine(&quot;Library/ModelDownloads&quot;, Path.GetFileName(url));
+                await downloader.DownloadFileAsync(url, target, null, null, itemContext.CancellationToken);
+            },
+            context);
+
+        return true;
+    }
+}
+</code></pre>
+<h2 id="how-the-pieces-fit">How the pieces fit</h2>
+<ol>
+<li><code>StartOrResume</code> loads the saved queue, or creates it with the first callback
+and saves it.</li>
+<li>The executor skips items whose keys are no longer in the queue, so a resumed
+queue continues where it stopped. Pass the full list every time.</li>
+<li>Before each item, the executor saves the queue with that item as the current
+item. After the item, it removes the item's key and saves again.</li>
+<li>When <code>RunAsync</code> returns <code>true</code>, the runner deletes the queue. Return <code>false</code>
+to keep it, for example after a failure the user should retry.</li>
+</ol>
+<p>Item keys must be stable across reloads: use a URL, a path or another ID, not an
+index.</p>
+<h2 id="cancellation">Cancellation</h2>
+<p>The <strong>Background Tasks</strong> cancel button and <code>Runner.Cancel()</code> cancel
+<code>context.CancellationToken</code>. Pass it on to downloads and other async work, and
+let the resulting <code>OperationCanceledException</code> through. The runner then deletes
+the queue, so a cancelled operation does not resume, and calls your
+<code>onCanceled</code> callback.</p>
+<h2 id="failures">Failures</h2>
+<p>If <code>RunAsync</code> throws, the runner calls <code>onUnhandledException</code> on the main thread
+and keeps the queue. The next <code>StartOrResume</code>, or the next domain reload with
+the code above, retries from the item that failed. Downloads in that item
+resume from their partial files.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

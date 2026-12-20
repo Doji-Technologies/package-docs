@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ProtoReader </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ProtoReader ">
+      
+      <meta name="description" content="Reads protobuf wire-format primitives from a stream.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.formats.onnx/new/master/apiSpec/new?filename=Doji_ONNX_ProtoReader.md&amp;value=---%0Auid%3A%20Doji.ONNX.ProtoReader%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.doji-tech.com/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.ONNX.ProtoReader">
+
+
+
+  <h1 id="Doji_ONNX_ProtoReader" data-uid="Doji.ONNX.ProtoReader" class="text-break">
+Class ProtoReader  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.ONNX.html">ONNX</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Reads protobuf wire-format primitives from a stream.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class ProtoReader</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ProtoReader</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_ONNX_ProtoReader_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Methods that take a <code>limit</code> use <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.position">Position</a> and need a seekable
+stream; <a class="xref" href="Doji.ONNX.ProtoReader.html#Doji_ONNX_ProtoReader_EnsureSeekable_System_IO_Stream_">EnsureSeekable(Stream)</a> provides one.
+Methods that read a length-delimited value take the absolute stream position where
+the enclosing message ends. They reject a length that runs past that end, so a
+corrupt length can neither read into the next field nor allocate a huge buffer.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_ONNX_ProtoReader_DecodeZigZag32_" data-uid="Doji.ONNX.ProtoReader.DecodeZigZag32*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_DecodeZigZag32_System_UInt32_" data-uid="Doji.ONNX.ProtoReader.DecodeZigZag32(System.UInt32)">
+  DecodeZigZag32(uint)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int DecodeZigZag32(uint n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_DecodeZigZag64_" data-uid="Doji.ONNX.ProtoReader.DecodeZigZag64*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_DecodeZigZag64_System_UInt64_" data-uid="Doji.ONNX.ProtoReader.DecodeZigZag64(System.UInt64)">
+  DecodeZigZag64(ulong)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static long DecodeZigZag64(ulong n)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>n</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_EnsureSeekable_" data-uid="Doji.ONNX.ProtoReader.EnsureSeekable*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_EnsureSeekable_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.EnsureSeekable(System.IO.Stream)">
+  EnsureSeekable(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L180"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a seekable stream with the same remaining content. Copies a
+non-seekable stream into memory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Stream EnsureSeekable(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ExpectEnd_" data-uid="Doji.ONNX.ProtoReader.ExpectEnd*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ExpectEnd_System_IO_Stream_System_Int64_" data-uid="Doji.ONNX.ProtoReader.ExpectEnd(System.IO.Stream,System.Int64)">
+  ExpectEnd(Stream, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L169"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Throws when a message or packed field did not end exactly at <code class="paramref">end</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ExpectEnd(Stream stream, long end)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_PackedFixedCount_" data-uid="Doji.ONNX.ProtoReader.PackedFixedCount*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_PackedFixedCount_System_IO_Stream_System_Int64_System_Int32_" data-uid="Doji.ONNX.ProtoReader.PackedFixedCount(System.IO.Stream,System.Int64,System.Int32)">
+  PackedFixedCount(Stream, long, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L157"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the number of fixed-size values in a packed field that ends at
+<code class="paramref">packedEnd</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int PackedFixedCount(Stream stream, long packedEnd, int valueSize)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>packedEnd</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>valueSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadBool_" data-uid="Doji.ONNX.ProtoReader.ReadBool*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadBool_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadBool(System.IO.Stream)">
+  ReadBool(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a <code>bool</code> value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool ReadBool(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadBytes_" data-uid="Doji.ONNX.ProtoReader.ReadBytes*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadBytes_System_IO_Stream_System_Int64_" data-uid="Doji.ONNX.ProtoReader.ReadBytes(System.IO.Stream,System.Int64)">
+  ReadBytes(Stream, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a length-delimited byte array.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] ReadBytes(Stream stream, long limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The absolute position where the enclosing message ends.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadDouble_" data-uid="Doji.ONNX.ProtoReader.ReadDouble*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadDouble_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadDouble(System.IO.Stream)">
+  ReadDouble(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static double ReadDouble(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadFixed32_" data-uid="Doji.ONNX.ProtoReader.ReadFixed32*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadFixed32_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadFixed32(System.IO.Stream)">
+  ReadFixed32(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a little-endian <code>fixed32</code> value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint ReadFixed32(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadFixed64_" data-uid="Doji.ONNX.ProtoReader.ReadFixed64*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadFixed64_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadFixed64(System.IO.Stream)">
+  ReadFixed64(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a little-endian <code>fixed64</code> value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ulong ReadFixed64(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadFloat_" data-uid="Doji.ONNX.ProtoReader.ReadFloat*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadFloat_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadFloat(System.IO.Stream)">
+  ReadFloat(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float ReadFloat(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadInt32_" data-uid="Doji.ONNX.ProtoReader.ReadInt32*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadInt32_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadInt32(System.IO.Stream)">
+  ReadInt32(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads an <code>int32</code> or enum value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int ReadInt32(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadInt64_" data-uid="Doji.ONNX.ProtoReader.ReadInt64*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadInt64_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadInt64(System.IO.Stream)">
+  ReadInt64(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads an <code>int64</code> value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static long ReadInt64(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadLengthDelimitedEnd_" data-uid="Doji.ONNX.ProtoReader.ReadLengthDelimitedEnd*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadLengthDelimitedEnd_System_IO_Stream_System_Int64_" data-uid="Doji.ONNX.ProtoReader.ReadLengthDelimitedEnd(System.IO.Stream,System.Int64)">
+  ReadLengthDelimitedEnd(Stream, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads the length prefix of a length-delimited field and returns the absolute
+position where the field ends.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static long ReadLengthDelimitedEnd(Stream stream, long limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The absolute position where the enclosing message ends.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadString_" data-uid="Doji.ONNX.ProtoReader.ReadString*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadString_System_IO_Stream_System_Int64_" data-uid="Doji.ONNX.ProtoReader.ReadString(System.IO.Stream,System.Int64)">
+  ReadString(Stream, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L128"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a length-delimited UTF-8 string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string ReadString(Stream stream, long limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The absolute position where the enclosing message ends.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadTag_" data-uid="Doji.ONNX.ProtoReader.ReadTag*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadTag_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadTag(System.IO.Stream)">
+  ReadTag(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a field tag. A tag with field number 0 is invalid.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint ReadTag(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadVarint32_" data-uid="Doji.ONNX.ProtoReader.ReadVarint32*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadVarint32_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadVarint32(System.IO.Stream)">
+  ReadVarint32(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a varint and keeps its low 32 bits. Accepts the 10-byte form that protobuf
+writes for negative int32 and enum values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint ReadVarint32(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_ReadVarint64_" data-uid="Doji.ONNX.ProtoReader.ReadVarint64*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_ReadVarint64_System_IO_Stream_" data-uid="Doji.ONNX.ProtoReader.ReadVarint64(System.IO.Stream)">
+  ReadVarint64(Stream)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads a varint of up to 10 bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ulong ReadVarint64(Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_ONNX_ProtoReader_SkipField_" data-uid="Doji.ONNX.ProtoReader.SkipField*"></a>
+
+  <h3 id="Doji_ONNX_ProtoReader_SkipField_System_IO_Stream_System_Int32_System_Int64_" data-uid="Doji.ONNX.ProtoReader.SkipField(System.IO.Stream,System.Int32,System.Int64)">
+  SkipField(Stream, int, long)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.formats.onnx/blob/master/tools.doji.formats.onnx/Runtime/ProtoReader.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Skips one field value of the given wire type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SkipField(Stream stream, int wireType, long limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>wireType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The absolute position where the enclosing message ends.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

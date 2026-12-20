@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SparseConv </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SparseConv ">
+      
+      <meta name="description" content="Submanifold sparse 3D convolution: the convolution of the features of the occupied voxels of a grid, read only at those voxels, as the sparse convolutions of the TRELLIS and TRELLIS.2 decoders (spconv&#39;s SubMConv3d, flex_gemm&#39;s sparse_submanifold_conv3d).">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.sentis-utils/new/master/apiSpec/new?filename=Doji_AI_SparseConv.md&amp;value=---%0Auid%3A%20Doji.AI.SparseConv%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.SparseConv">
+
+
+
+  <h1 id="Doji_AI_SparseConv" data-uid="Doji.AI.SparseConv" class="text-break">
+Class SparseConv  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SparseConv.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Submanifold sparse 3D convolution: the convolution of the features of the occupied voxels of a grid, read only
+at those voxels, as the sparse convolutions of the TRELLIS and TRELLIS.2 decoders (spconv's
+<code>SubMConv3d</code>, flex_gemm's <code>sparse_submanifold_conv3d</code>).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class SparseConv</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SparseConv</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_AI_SparseConv_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>A sparse tensor is N voxels with integer coordinates (N, 3) and features (N, C). <a class="xref" href="Doji.AI.SparseConv.html#Doji_AI_SparseConv_NeighborMap_Unity_InferenceEngine_FunctionalTensor_System_Int32_">NeighborMap(FunctionalTensor, int)</a>
+finds, for each voxel, the index of the voxel at each of the 27 offsets of a 3 x 3 x 3 kernel, or -1. A model
+computes it once per set of coordinates and passes it to every <a class="xref" href="Doji.AI.SparseConv.html#Doji_AI_SparseConv_Submanifold3x3x3_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_">Submanifold3x3x3(FunctionalTensor, FunctionalTensor, FunctionalTensor, FunctionalTensor)</a> on them.</p>
+</div>
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Doji_AI_SparseConv_KernelVolume" data-uid="Doji.AI.SparseConv.KernelVolume">
+  KernelVolume
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SparseConv.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The number of offsets of a 3 x 3 x 3 kernel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int KernelVolume = 27</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_SparseConv_NeighborMap_" data-uid="Doji.AI.SparseConv.NeighborMap*"></a>
+
+  <h3 id="Doji_AI_SparseConv_NeighborMap_Unity_InferenceEngine_FunctionalTensor_System_Int32_" data-uid="Doji.AI.SparseConv.NeighborMap(Unity.InferenceEngine.FunctionalTensor,System.Int32)">
+  NeighborMap(FunctionalTensor, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SparseConv.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The neighbor map of a set of voxels: (N, 27) int, the index of the voxel at offset v of each voxel, or -1
+where there is none. Offset v = 9 a + 3 b + c is (a - 1, b - 1, c - 1) on the three coordinates, as
+flex_gemm orders them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor NeighborMap(FunctionalTensor coords, int resolution)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>coords</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(N, 3) int, the coordinates of the voxels, each in [0, <code class="paramref">resolution</code>).
+No two voxels may share coordinates.</p>
+</dd>
+    <dt><code>resolution</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The side of the grid, at most 1024.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SparseConv_Submanifold3x3x3_" data-uid="Doji.AI.SparseConv.Submanifold3x3x3*"></a>
+
+  <h3 id="Doji_AI_SparseConv_Submanifold3x3x3_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Doji_AI_BlockQuantFormat_System_Int32_Unity_InferenceEngine_FunctionalTensor_" data-uid="Doji.AI.SparseConv.Submanifold3x3x3(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Doji.AI.BlockQuantFormat,System.Int32,Unity.InferenceEngine.FunctionalTensor)">
+  Submanifold3x3x3(FunctionalTensor, FunctionalTensor, FunctionalTensor, BlockQuantFormat, int, FunctionalTensor)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SparseConv.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p><a class="xref" href="Doji.AI.SparseConv.html#Doji_AI_SparseConv_Submanifold3x3x3_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_">Submanifold3x3x3(FunctionalTensor, FunctionalTensor, FunctionalTensor, FunctionalTensor)</a> with
+the weight packed by <a class="xref" href="Doji.AI.BlockQuant.html">BlockQuant</a>: the (Co, 27 Ci) weight in <a class="xref" href="Doji.AI.BlockQuantFormat.html#Doji_AI_BlockQuantFormat_F16">F16</a>
+or <a class="xref" href="Doji.AI.BlockQuantFormat.html#Doji_AI_BlockQuantFormat_Q8_0">Q8_0</a>, as <a class="xref" href="Doji.AI.BlockQuant.html#Doji_AI_BlockQuant_Pack_Doji_AI_BlockQuantFormat_System_Byte___System_Int32_System_Int32_">Pack(BlockQuantFormat, byte[], int, int)</a>
+packs it with rows of 27 Ci values. The kernel reads it as it is: the weight takes 2 or about 1.06 bytes per
+value on the GPU, and no float32 copy exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor Submanifold3x3x3(FunctionalTensor input, FunctionalTensor neighbors, FunctionalTensor weight, BlockQuantFormat format, int outChannels, FunctionalTensor bias = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>input</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>neighbors</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>weight</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>The packed weight, of <a class="xref" href="Doji.AI.BlockQuant.html#Doji_AI_BlockQuant_PackedShape_Doji_AI_BlockQuantFormat_System_Int32_System_Int32_">PackedShape(BlockQuantFormat, int, int)</a>(format, 27 Ci, Co).</p>
+</dd>
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>outChannels</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Co.</p>
+</dd>
+    <dt><code>bias</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_AI_SparseConv_Submanifold3x3x3_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Doji_AI_BlockQuantFormat_System_Int32_Unity_InferenceEngine_FunctionalTensor__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A ggml tensor of shape (Co, 3, 3, 3, Ci) packs to the same ints as one of (Co, 27 Ci), with rows of Ci
+values, when Ci is a multiple of the block size (2 for F16, 32 for Q8_0).</p>
+</div>
+
+
+
+
+  <a id="Doji_AI_SparseConv_Submanifold3x3x3_" data-uid="Doji.AI.SparseConv.Submanifold3x3x3*"></a>
+
+  <h3 id="Doji_AI_SparseConv_Submanifold3x3x3_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_" data-uid="Doji.AI.SparseConv.Submanifold3x3x3(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor)">
+  Submanifold3x3x3(FunctionalTensor, FunctionalTensor, FunctionalTensor, FunctionalTensor)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SparseConv.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A submanifold 3 x 3 x 3 convolution: <code>output[n] = bias + sum over v of W[v] x[neighbor(n, v)]</code>, with 0
+for a missing neighbor. Cross-correlation, as torch's conv3d.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static FunctionalTensor Submanifold3x3x3(FunctionalTensor input, FunctionalTensor neighbors, FunctionalTensor weight, FunctionalTensor bias = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>input</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(N, Ci) the features of the voxels.</p>
+</dd>
+    <dt><code>neighbors</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(N, 27) int from <a class="xref" href="Doji.AI.SparseConv.html#Doji_AI_SparseConv_NeighborMap_Unity_InferenceEngine_FunctionalTensor_System_Int32_">NeighborMap(FunctionalTensor, int)</a>.</p>
+</dd>
+    <dt><code>weight</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(Co, 27 * Ci): the weight of flex_gemm, (Co, 3, 3, 3, Ci), with the kernel axes
+flattened. A torch Conv3d weight (Co, Ci, 3, 3, 3) is its permute(0, 2, 3, 4, 1).</p>
+</dd>
+    <dt><code>bias</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(Co), or null.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(N, Co).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_SparseConv_Supports_" data-uid="Doji.AI.SparseConv.Supports*"></a>
+
+  <h3 id="Doji_AI_SparseConv_Supports_Doji_AI_BlockQuantFormat_System_Int32_" data-uid="Doji.AI.SparseConv.Supports(Doji.AI.BlockQuantFormat,System.Int32)">
+  Supports(BlockQuantFormat, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/SparseConv.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether <a class="xref" href="Doji.AI.SparseConv.html#Doji_AI_SparseConv_Submanifold3x3x3_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_Doji_AI_BlockQuantFormat_System_Int32_Unity_InferenceEngine_FunctionalTensor_">Submanifold3x3x3(FunctionalTensor, FunctionalTensor, FunctionalTensor, BlockQuantFormat, int, FunctionalTensor)</a>
+reads weights of <code class="paramref">format</code> with <code class="paramref">inChannels</code> input channels.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Supports(BlockQuantFormat format, int inChannels)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>inChannels</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class GgufWeights </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class GgufWeights ">
+      
+      <meta name="description" content="The tensors of a GGUF file as weights of a . Each weight stays in the file until the  of  creates a worker, and is then converted straight into the staging memory of the upload.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.sentis-utils/new/master/apiSpec/new?filename=Doji_AI_GgufWeights.md&amp;value=---%0Auid%3A%20Doji.AI.GgufWeights%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.GgufWeights">
+
+
+
+  <h1 id="Doji_AI_GgufWeights" data-uid="Doji.AI.GgufWeights" class="text-break">
+Class GgufWeights  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The tensors of a GGUF file as weights of a <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a>. Each weight stays in the file until
+the <a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a> of <a class="xref" href="Doji.AI.GgufWeights.html#Doji_AI_GgufWeights_Compile">Compile()</a> creates a worker, and is then converted straight into the
+staging memory of the upload.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class GgufWeights : IWeights</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">GgufWeights</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Doji.AI.IWeights.html">IWeights</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_AI_GgufWeights_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Linear and embedding weights of type Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, Q2_K, Q3_K, Q4_K, Q5_K, Q6_K, IQ4_NL, IQ4_XS, IQ2_XXS, IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, IQ1_S, IQ1_M, MXFP4, TQ1_0 or TQ2_0 stay in their blocks on the device
+(<a class="xref" href="Doji.AI.BlockQuant.html">BlockQuant</a>): <a class="xref" href="Doji.AI.GgufWeights.html#Doji_AI_GgufWeights_MatMul_Unity_InferenceEngine_FunctionalTensor_System_String_">MatMul(FunctionalTensor, string)</a> and <a class="xref" href="Doji.AI.GgufWeights.html#Doji_AI_GgufWeights_Embedding_System_String_Unity_InferenceEngine_FunctionalTensor_">Embedding(string, FunctionalTensor)</a> read them with the layers of
+BlockQuant, which compute with the values of the dequantization of ggml. Linear and embedding weights of other
+types except F32 (F16, BF16, other quantized types) become float16 in the F16 format of BlockQuant, so the
+layers read the float16 values directly.</p>
+<p>All other weights are converted. F32 tensors stay float32. Tensors of other types become float16, which
+the graph casts to float32 where a layer reads them. The float16 values are those of the dequantization of
+ggml, rounded to float16.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Doji_AI_GgufWeights__ctor_" data-uid="Doji.AI.GgufWeights.#ctor*"></a>
+
+  <h3 id="Doji_AI_GgufWeights__ctor_GgufFile_Unity_InferenceEngine_FunctionalGraph_" data-uid="Doji.AI.GgufWeights.#ctor(GgufFile,Unity.InferenceEngine.FunctionalGraph)">
+  GgufWeights(GgufFile, FunctionalGraph)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GgufWeights(GgufFile file, FunctionalGraph graph)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>file</code> <span class="xref">GgufFile</span></dt>
+    <dd></dd>
+    <dt><code>graph</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalGraph.html">FunctionalGraph</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_GgufWeights_File_" data-uid="Doji.AI.GgufWeights.File*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_File" data-uid="Doji.AI.GgufWeights.File">
+  File
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GgufFile File { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">GgufFile</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_GgufWeights_Compile_" data-uid="Doji.AI.GgufWeights.Compile*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_Compile" data-uid="Doji.AI.GgufWeights.Compile">
+  Compile()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Compiles the graph, as <a class="xref" href="Doji.AI.ExternalWeights.html#Doji_AI_ExternalWeights_Compile">Compile()</a> does. Logs a warning for quantized tensors
+that became float16.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModelFile Compile()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelFile.html">ModelFile</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_GgufWeights_Embedding_" data-uid="Doji.AI.GgufWeights.Embedding*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_Embedding_System_String_Unity_InferenceEngine_FunctionalTensor_" data-uid="Doji.AI.GgufWeights.Embedding(System.String,Unity.InferenceEngine.FunctionalTensor)">
+  Embedding(string, FunctionalTensor)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The rows <code class="paramref">ids</code> of the embedding table <code class="paramref">name</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FunctionalTensor Embedding(string name, FunctionalTensor ids)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>ids</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_GgufWeights_ExpertMatMul_" data-uid="Doji.AI.GgufWeights.ExpertMatMul*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_ExpertMatMul_Unity_InferenceEngine_FunctionalTensor_Unity_InferenceEngine_FunctionalTensor_System_String_System_Int32_System_Int32_" data-uid="Doji.AI.GgufWeights.ExpertMatMul(Unity.InferenceEngine.FunctionalTensor,Unity.InferenceEngine.FunctionalTensor,System.String,System.Int32,System.Int32)">
+  ExpertMatMul(FunctionalTensor, FunctionalTensor, string, int, int)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p><a class="xref" href="Doji.AI.GgufWeights.html#Doji_AI_GgufWeights_MatMul_Unity_InferenceEngine_FunctionalTensor_System_String_">MatMul(FunctionalTensor, string)</a> with the matrices that <code class="paramref">indices</code> selects for each token, for a mixture
+of experts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FunctionalTensor ExpertMatMul(FunctionalTensor x, FunctionalTensor indices, string name, int experts, int routes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(tokens, in) float.</p>
+</dd>
+    <dt><code>indices</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(tokens, <code class="paramref">routes</code>) int: the experts of each token.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A tensor of shape (<code class="paramref">experts</code>, out, in).</p>
+</dd>
+    <dt><code>experts</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of experts in the tensor.</p>
+</dd>
+    <dt><code>routes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of experts per token.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd><p>(tokens, <code class="paramref">routes</code>, out) float.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_GgufWeights_Has_" data-uid="Doji.AI.GgufWeights.Has*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_Has_System_String_" data-uid="Doji.AI.GgufWeights.Has(System.String)">
+  Has(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the file has the tensor <code class="paramref">name</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Has(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_GgufWeights_MatMul_" data-uid="Doji.AI.GgufWeights.MatMul*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_MatMul_Unity_InferenceEngine_FunctionalTensor_System_String_" data-uid="Doji.AI.GgufWeights.MatMul(Unity.InferenceEngine.FunctionalTensor,System.String)">
+  MatMul(FunctionalTensor, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p><code>x @ Wᵀ</code> for the linear weight <code class="paramref">name</code> (out rows of in values in the file).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FunctionalTensor MatMul(FunctionalTensor x, string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_GgufWeights_PackedWeight_" data-uid="Doji.AI.GgufWeights.PackedWeight*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_PackedWeight_System_String_Doji_AI_BlockQuantFormat__Doji_AI_BlockQuantFormat___" data-uid="Doji.AI.GgufWeights.PackedWeight(System.String,Doji.AI.BlockQuantFormat@,Doji.AI.BlockQuantFormat[])">
+  PackedWeight(string, out BlockQuantFormat, params BlockQuantFormat[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The tensor <code class="paramref">name</code> packed for <a class="xref" href="Doji.AI.BlockQuant.html">BlockQuant</a>, as rows of its innermost dimension,
+if it is in one of <code class="paramref">formats</code> (an F16 or BF16 tensor counts as
+<a class="xref" href="Doji.AI.BlockQuantFormat.html#Doji_AI_BlockQuantFormat_F16">F16</a>); otherwise null. For layers outside <a class="xref" href="Doji.AI.GgufWeights.html#Doji_AI_GgufWeights_MatMul_Unity_InferenceEngine_FunctionalTensor_System_String_">MatMul(FunctionalTensor, string)</a> that read packed
+weights, such as the sparse convolutions of sentis-utils.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FunctionalTensor PackedWeight(string name, out BlockQuantFormat format, params BlockQuantFormat[] formats)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>format</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a></dt>
+    <dd></dd>
+    <dt><code>formats</code> <a class="xref" href="Doji.AI.BlockQuantFormat.html">BlockQuantFormat</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Doji_AI_GgufWeights_PackedWeight_System_String_Doji_AI_BlockQuantFormat__Doji_AI_BlockQuantFormat____remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The packed weight of a tensor of any rank is that of a matrix of its innermost dimension by the product of
+the others. With blocks along the innermost dimension, it is also the packed weight of the same values in
+fewer, longer rows (a (Co, 3, 3, 3, Ci) convolution is a (Co, 27 Ci) matrix).</p>
+</div>
+
+
+
+
+  <a id="Doji_AI_GgufWeights_Shape_" data-uid="Doji.AI.GgufWeights.Shape*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_Shape_System_String_" data-uid="Doji.AI.GgufWeights.Shape(System.String)">
+  Shape(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The row-major shape of the tensor <code class="paramref">name</code>, as PyTorch gives it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int[] Shape(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_GgufWeights_Weight_" data-uid="Doji.AI.GgufWeights.Weight*"></a>
+
+  <h3 id="Doji_AI_GgufWeights_Weight_System_String_System_Int32___" data-uid="Doji.AI.GgufWeights.Weight(System.String,System.Int32[])">
+  Weight(string, params int[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Gguf/GgufWeights.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The tensor <code class="paramref">name</code> in its row-major shape, or reshaped to <code class="paramref">shape</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FunctionalTensor Weight(string name, params int[] shape)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>shape</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.FunctionalTensor.html">FunctionalTensor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

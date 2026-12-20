@@ -1,0 +1,154 @@
+/* Doji theme on top of the docfx modern template. Shared by all packages, see prepare_docfx.py. */
+
+:root {
+  --doji-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --doji-radius: 12px;
+}
+
+[data-bs-theme="light"] {
+  --doji-code-bg: #fafbfc;
+  --doji-code-bar: #f1f3f5;
+  --doji-code-border: #e3e6ea;
+  --doji-code-label: #6b7280;
+  --doji-code-fg: #24292f;
+  --doji-c-keyword: #8250df;
+  --doji-c-type: #0550ae;
+  --doji-c-string: #0a7f45;
+  --doji-c-number: #b35900;
+  --doji-c-comment: #6e7781;
+  --doji-c-function: #6639ba;
+  --doji-c-attr: #0550ae;
+  --doji-inline-bg: rgba(175, 184, 193, 0.2);
+}
+
+[data-bs-theme="dark"] {
+  --doji-code-bg: #0f1218;
+  --doji-code-bar: #161a22;
+  --doji-code-border: #262b36;
+  --doji-code-label: #8b93a1;
+  --doji-code-fg: #d5dae3;
+  --doji-c-keyword: #c792ea;
+  --doji-c-type: #82aaff;
+  --doji-c-string: #a5d6a7;
+  --doji-c-number: #f5a97f;
+  --doji-c-comment: #6b7385;
+  --doji-c-function: #82aaff;
+  --doji-c-attr: #89ddff;
+  --doji-inline-bg: rgba(110, 118, 129, 0.3);
+}
+
+/* Code blocks: a card with a header bar that names the language and holds the copy button. */
+article pre {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 1px solid var(--doji-code-border);
+  border-radius: var(--doji-radius);
+  background: var(--doji-code-bg);
+  overflow: hidden;
+}
+
+article pre::before {
+  content: attr(data-lang);
+  display: block;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  line-height: 2.5rem;
+  border-bottom: 1px solid var(--doji-code-border);
+  background: var(--doji-code-bar);
+  color: var(--doji-code-label);
+  font: 600 0.72rem/2.5rem system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+article pre > code,
+article pre > code.hljs {
+  display: block;
+  padding: 1.1rem 1.25rem 1.2rem !important;
+  overflow-x: auto;
+  background: transparent !important;
+  color: var(--doji-code-fg);
+  font-family: var(--doji-mono);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+
+article pre > .code-action {
+  top: 0.35rem !important;
+  right: 0.5rem !important;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  color: var(--doji-code-label);
+  font-size: 0.85rem;
+  opacity: 0.8;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+}
+
+article pre > .code-action:hover {
+  opacity: 1;
+  color: var(--doji-code-fg);
+  background: var(--doji-code-border);
+}
+
+article pre code::-webkit-scrollbar { height: 8px; }
+article pre code::-webkit-scrollbar-thumb { background: var(--doji-code-border); border-radius: 4px; }
+article pre code::-webkit-scrollbar-track { background: transparent; }
+
+/* Syntax colors. ".hljs .hljs-x" outranks the dark theme rules of the modern template. */
+article pre .hljs .hljs-keyword, article pre .hljs .hljs-built_in, article pre .hljs .hljs-literal, article pre .hljs .hljs-meta .hljs-keyword { color: var(--doji-c-keyword); }
+article pre .hljs .hljs-type, article pre .hljs .hljs-title.class_, article pre .hljs .hljs-class .hljs-title { color: var(--doji-c-type); }
+article pre .hljs .hljs-string, article pre .hljs .hljs-char, article pre .hljs .hljs-regexp { color: var(--doji-c-string); }
+article pre .hljs .hljs-number, article pre .hljs .hljs-symbol { color: var(--doji-c-number); }
+article pre .hljs .hljs-comment, article pre .hljs .hljs-quote { color: var(--doji-c-comment); font-style: italic; }
+article pre .hljs .hljs-title.function_, article pre .hljs .hljs-function .hljs-title { color: var(--doji-c-function); }
+article pre .hljs .hljs-attr, article pre .hljs .hljs-attribute, article pre .hljs .hljs-property, article pre .hljs .hljs-variable, article pre .hljs .hljs-params, article pre .hljs .hljs-meta { color: var(--doji-c-attr); }
+article pre .hljs .hljs-title, article pre .hljs .hljs-section, article pre .hljs .hljs-name, article pre .hljs .hljs-tag { color: var(--doji-c-type); }
+
+/* Inline code. */
+article :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--doji-inline-bg);
+  color: inherit;
+  font-family: var(--doji-mono);
+  font-size: 0.86em;
+}
+
+/* Images and tables. */
+article img {
+  border-radius: 10px;
+}
+
+article table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--doji-code-border);
+  border-radius: var(--doji-radius);
+  overflow: hidden;
+}
+
+article table th,
+article table td {
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-bottom: 1px solid var(--doji-code-border);
+}
+
+article table tr:last-child td { border-bottom: 0; }
+article table th { background: var(--doji-code-bar); font-weight: 600; }
+
+/* Markdown tables get .table-bordered, which sets every cell border. */
+article table.table > :not(caption) > * { border-width: 0; }
+article table.table > :not(caption) > * > * {
+  border-width: 0 0 1px;
+  border-color: var(--doji-code-border);
+  background: transparent;
+}
+article table.table > tbody > tr:last-child > * { border-bottom-width: 0; }
+article table.table > thead > tr > * { background: var(--doji-code-bar); }
+
+/* The Doji logo is white: dark on the light theme. */
+[data-bs-theme="light"] .navbar-brand img { filter: invert(1) brightness(0.25); }

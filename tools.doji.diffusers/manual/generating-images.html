@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Generating Images </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Generating Images ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.diffusers/blob/master/docs/manual/generating-images.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.diffusers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="generating-images">Generating Images</h1>
+
+<p>A pipeline takes a parameters object and returns an output object. The classes follow diffusers: <code>AutoPipelineForText2Image</code>, <code>StableDiffusionXLPipeline</code>, <code>num_inference_steps</code> as <code>NumInferenceSteps</code>, and so on.</p>
+<h2 id="text-to-image">Text to image</h2>
+<pre><code class="lang-csharp">using Doji.AI.Diffusers;
+using UnityEngine;
+
+using var pipe = await AutoPipelineForText2Image.FromPretrainedAsync(&quot;julienkay/sd-turbo&quot;);
+using var output = await pipe.GenerateAsync(new Text2ImageParameters {
+    Prompt = &quot;A photo of a red fox in a snowy forest&quot;,
+    NumInferenceSteps = 1,
+    GuidanceScale = 0f,
+    Seed = 42,
+});
+Texture2D texture = output.ToTexture();
+output.SaveAsPng(&quot;fox.png&quot;);
+</code></pre>
+<p><code>AutoPipelineForText2Image</code> reads the <code>model_index.json</code> of the model and creates its pipeline, as in diffusers. It works for every text-to-image model of this package. The settings that suit each model are on its page in <a href="../models/index.html">Models</a>. To load one pipeline type, call it directly, for example <code>StableDiffusionXLPipeline.FromPretrainedAsync</code>. See <a href="loading-models.html">Loading Models</a>.</p>
+<p><code>GenerateAsync</code> runs over several frames, so the application keeps rendering while the models run. <code>Generate</code> runs on the main thread and returns when it is done.</p>
+<h2 id="parameters">Parameters</h2>
+<p>A property you don't set is the default of the pipeline. <code>GetDefaultParameters()</code> of a pipeline class, for example <code>StableDiffusionXLPipeline</code>, shows the defaults. The pipeline works on a copy, so you can run the same object again, for example with another <code>Seed</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Adds</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Text2ImageParameters</code></td>
+<td><code>Prompt</code>, <code>NegativePrompt</code>, <code>Width</code>, <code>Height</code>, <code>GuidanceScale</code>, <code>NumImagesPerPrompt</code>, <code>Eta</code>, <code>GuidanceRescale</code></td>
+<td>every text-to-image pipeline</td>
+</tr>
+<tr>
+<td><code>StableDiffusionXLParameters</code></td>
+<td><code>OriginalSize</code>, <code>CropsCoordsTopLeft</code>, <code>TargetSize</code></td>
+<td><code>StableDiffusionXLPipeline</code></td>
+</tr>
+<tr>
+<td><code>Image2ImageParameters</code></td>
+<td><code>Image</code>, <code>Strength</code></td>
+<td><code>StableDiffusionImg2ImgPipeline</code></td>
+</tr>
+<tr>
+<td><code>StableDiffusionXLImg2ImgParameters</code></td>
+<td>the SDXL sizes, <code>AestheticScore</code>, <code>NegativeAestheticScore</code></td>
+<td><code>StableDiffusionXLImg2ImgPipeline</code></td>
+</tr>
+<tr>
+<td><code>StableDiffusionXLControlNetParameters</code></td>
+<td><code>Image</code>, <code>ControlnetConditioningScale</code>, <code>GuessMode</code>, <code>ControlGuidanceStart</code>, <code>ControlGuidanceEnd</code></td>
+<td><code>StableDiffusionXLControlNetPipeline</code></td>
+</tr>
+<tr>
+<td><code>MarigoldDepthParameters</code></td>
+<td><code>Image</code>, <code>EnsembleSize</code>, <code>ProcessingResolution</code>, <code>OutputUncertainty</code>, ...</td>
+<td><code>MarigoldDepthPipeline</code></td>
+</tr>
+</tbody>
+</table>
+<p>All of them have <code>NumInferenceSteps</code>, <code>Seed</code>, <code>Latents</code> and <code>Callback</code>. A pipeline takes its own class or a base class of it. An option that the pipeline doesn't have throws an <code>ArgumentException</code>, for example <code>Width</code> for image to image, where the image sets the size.</p>
+<h2 id="batches">Batches</h2>
+<p><code>Prompt</code> takes a <code>string</code>, a <code>string[]</code> or a <code>List&lt;string&gt;</code>. Each prompt gives <code>NumImagesPerPrompt</code> images, in the order of the prompts:</p>
+<pre><code class="lang-csharp">using var output = await pipe.GenerateAsync(new Text2ImageParameters {
+    Prompt = new[] { &quot;a red fox&quot;, &quot;a snowy owl&quot; },
+    NumImagesPerPrompt = 2,
+});
+for (int i = 0; i &lt; output.Count; i++) {
+    output.SaveAsPng($&quot;image-{i}.png&quot;, i);   // fox, fox, owl, owl
+}
+</code></pre>
+<p><code>NegativePrompt</code> takes one prompt for all images, or one per prompt. The Stable Diffusion pipelines run the whole batch at once. The FLUX pipelines run one image after the other, so a batch needs no more GPU memory than one image.</p>
+<h2 id="outputs">Outputs</h2>
+<p>The output owns its tensors: dispose it when you're done, for example with <code>using</code>.</p>
+<ul>
+<li><code>ToTexture(index)</code> returns a new <code>Texture2D</code>. You destroy it.</li>
+<li><code>SaveAsPng(path, index)</code> and <code>EncodeToPng(index)</code> write a PNG file.</li>
+<li><code>Images</code> is the tensor of all images, (batch, 3, height, width) in [0, 1].</li>
+<li><code>Metadata</code> describes the run: the model, the pipeline, the scheduler and all parameters, the seed included. PNG files hold it, and <code>PngMetadata.Read(path)</code> reads it back.</li>
+</ul>
+<h2 id="image-to-image">Image to image</h2>
+<pre><code class="lang-csharp">using var img2img = AutoPipelineForImage2Image.FromPipe(pipe);   // shares the models of pipe
+using var output = await img2img.GenerateAsync(new Image2ImageParameters {
+    Prompt = &quot;a red fox in a snowy forest, watercolor&quot;,
+    Image = texture,
+    Strength = 0.6f,
+});
+</code></pre>
+<p><code>Image</code> takes a <code>Texture</code> or a <code>Tensor&lt;float&gt;</code>. <code>Strength</code> sets how much the image changes, from 0 to 1. <code>FromPipe</code> loads only the VAE encoder. Dispose the new pipeline before the pipeline that owns the models. <code>AutoPipelineForImage2Image.FromPretrainedAsync</code> loads an image-to-image pipeline on its own.</p>
+<h2 id="controlnet">ControlNet</h2>
+<p>A ControlNet keeps the structure of a conditioning image, for example its edges, and lets the prompt change everything else:</p>
+<pre><code class="lang-csharp">var controlnet = await ControlNetModel.FromPretrainedAsync(&quot;diffusers/controlnet-canny-sdxl-1.0&quot;);
+using var pipe = await StableDiffusionXLControlNetPipeline.FromPretrainedAsync(
+    &quot;stabilityai/stable-diffusion-xl-base-1.0&quot;, controlnet);
+using var output = await pipe.GenerateAsync(new StableDiffusionXLControlNetParameters {
+    Prompt = &quot;a village in winter&quot;,
+    Image = cannyEdges,
+    ControlnetConditioningScale = 0.5f,
+});
+</code></pre>
+<p>The pipeline disposes the ControlNet. <code>FromSingleFileAsync</code> takes a checkpoint file and a ControlNet in the same way.</p>
+<h2 id="depth-with-marigold">Depth with Marigold</h2>
+<pre><code class="lang-csharp">using var pipe = await MarigoldDepthPipeline.FromPretrainedAsync(&quot;prs-eth/marigold-depth-v1-1&quot;);
+using var output = await pipe.GenerateAsync(new MarigoldDepthParameters {
+    Image = texture,
+    EnsembleSize = 5,
+    OutputUncertainty = true,
+});
+Texture2D depth = output.ToTexture();
+</code></pre>
+<p><code>Prediction</code> holds the depth in [0, 1], and <code>Uncertainty</code> the disagreement of the ensemble. <code>ToTexture</code> and <code>SaveAsPng</code> give the depth in gray.</p>
+<h2 id="progress">Progress</h2>
+<p><code>Callback</code> runs after each denoising step:</p>
+<pre><code class="lang-csharp">var parameters = new Text2ImageParameters {
+    Prompt = &quot;a red fox&quot;,
+    Callback = (step, timestep, latents) =&gt; Debug.Log($&quot;Step {step + 1}&quot;),
+};
+</code></pre>
+<p><code>latents</code> belongs to the pipeline and is valid only during the call. The FLUX pipelines call it for each step of each image.</p>
+<h2 id="gpu-memory">GPU memory</h2>
+<p>Each pipeline has the memory options of diffusers. Call them after loading:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EnableModelCpuOffload()</code></td>
+<td>Keeps only the model that runs on the GPU.</td>
+</tr>
+<tr>
+<td><code>EnableSequentialCpuOffload()</code></td>
+<td>Keeps only the layers that run on the GPU. Slowest, lowest memory.</td>
+</tr>
+<tr>
+<td><code>EnableAttentionSlicing()</code></td>
+<td>Computes attention in slices.</td>
+</tr>
+<tr>
+<td><code>EnableFlashAttention()</code></td>
+<td>Computes attention in tiles on the GPU, so the scores are never in memory.</td>
+</tr>
+<tr>
+<td><code>EnableVaeTiling()</code></td>
+<td>Decodes large images in tiles.</td>
+</tr>
+</tbody>
+</table>
+<p>SDXL at 1024×1024 and FLUX need more memory than many GPUs have. Start with <code>EnableModelCpuOffload()</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ModelOptimizations </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ModelOptimizations ">
+      
+      <meta name="description" content="The graph edits of sentis-utils to apply to a model, in the order that lets each one find its pattern. Set the ones you want, then call  or  before you create the workers.">
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.sentis-utils/new/master/apiSpec/new?filename=Doji_AI_ModelOptimizations.md&amp;value=---%0Auid%3A%20Doji.AI.ModelOptimizations%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="#">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Doji.AI.ModelOptimizations">
+
+
+
+  <h1 id="Doji_AI_ModelOptimizations" data-uid="Doji.AI.ModelOptimizations" class="text-break">
+Class ModelOptimizations  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Doji</span>.<a class="xref" href="Doji.AI.html">AI</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The graph edits of sentis-utils to apply to a model, in the order that lets each one find its pattern. Set the
+ones you want, then call <a class="xref" href="Doji.AI.ModelOptimizations.html#Doji_AI_ModelOptimizations_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a> or <a class="xref" href="Doji.AI.ModelFile.html#Doji_AI_ModelFile_Optimize_Doji_AI_ModelOptimizations_">Optimize(ModelOptimizations)</a> before you create the workers.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ModelOptimizations</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ModelOptimizations</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Doji_AI_ModelOptimizations_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The order: attention, <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_UseUpdateCache_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_String_">UseUpdateCache(Model, ICollection&lt;string&gt;, string)</a>, <a class="xref" href="Doji.AI.HalfPrecision.html#Doji_AI_HalfPrecision_Apply_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_Collections_Generic_ICollection_System_String__">Apply(Model, ICollection&lt;string&gt;, ICollection&lt;string&gt;)</a>,
+<a class="xref" href="Doji.AI.FunctionalResize.html#Doji_AI_FunctionalResize_UseFastResize_Unity_InferenceEngine_Model_">UseFastResize(Model)</a>, the Fourier pass (<a class="xref" href="Doji.AI.ModelOptimizations.html#Doji_AI_ModelOptimizations_FourierShader">FourierShader</a>), <a class="xref" href="Doji.AI.SubPixelConvTranspose.html#Doji_AI_SubPixelConvTranspose_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>, <a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>,
+<a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_FuseReflectPadding_Unity_InferenceEngine_Model_">FuseReflectPadding(Model)</a>, <a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_FuseOutputs_Unity_InferenceEngine_Model_">FuseOutputs(Model)</a>,
+<a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_CacheTransformedWeights_Unity_InferenceEngine_Model_System_Int64_">CacheTransformedWeights(Model, long)</a>, <a class="xref" href="Doji.AI.NarrowConv.html#Doji_AI_NarrowConv_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>, <a class="xref" href="Doji.AI.LargeConv.html#Doji_AI_LargeConv_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>, <a class="xref" href="Doji.AI.LargeTranspose.html#Doji_AI_LargeTranspose_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>, <a class="xref" href="Doji.AI.RadixTopK.html#Doji_AI_RadixTopK_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>, <a class="xref" href="Doji.AI.ZeroCopyReshape.html#Doji_AI_ZeroCopyReshape_Apply_Unity_InferenceEngine_Model_">Apply(Model)</a>. UpdateCache looks
+for a Concat that reads a cache input, and HalfPrecision puts a cast between the two, so UpdateCache goes first.
+Do not save the model afterwards with <code>ModelWriter.Save</code>.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Doji_AI_ModelOptimizations_Attention_" data-uid="Doji.AI.ModelOptimizations.Attention*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_Attention" data-uid="Doji.AI.ModelOptimizations.Attention">
+  Attention
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>How to run the attention. Default: <a class="xref" href="Doji.AI.AttentionMode.html#Doji_AI_AttentionMode_Keep">Keep</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AttentionMode Attention { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.AttentionMode.html">AttentionMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_CachePastInputs_" data-uid="Doji.AI.ModelOptimizations.CachePastInputs*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_CachePastInputs" data-uid="Doji.AI.ModelOptimizations.CachePastInputs">
+  CachePastInputs
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The cache inputs for <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_UseUpdateCache_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_String_">UseUpdateCache(Model, ICollection&lt;string&gt;, string)</a>; null for none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICollection&lt;string&gt; CachePastInputs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_CachePositionInput_" data-uid="Doji.AI.ModelOptimizations.CachePositionInput*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_CachePositionInput" data-uid="Doji.AI.ModelOptimizations.CachePositionInput">
+  CachePositionInput
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The name of the cache position input that <a class="xref" href="Doji.AI.Attention.html#Doji_AI_Attention_UseUpdateCache_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_String_">UseUpdateCache(Model, ICollection&lt;string&gt;, string)</a> adds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string CachePositionInput { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_FastResize_" data-uid="Doji.AI.ModelOptimizations.FastResize*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_FastResize" data-uid="Doji.AI.ModelOptimizations.FastResize">
+  FastResize
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the Resize layers with the faster GPU kernel of <a class="xref" href="Doji.AI.FunctionalResize.html">FunctionalResize</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FastResize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_FlashAttention64_" data-uid="Doji.AI.ModelOptimizations.FlashAttention64*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_FlashAttention64" data-uid="Doji.AI.ModelOptimizations.FlashAttention64">
+  FlashAttention64
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L98"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Use the shared query tile for unmasked, float32 attention with 64 channels per head.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FlashAttention64 { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_FourierShader_" data-uid="Doji.AI.ModelOptimizations.FourierShader*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_FourierShader" data-uid="Doji.AI.ModelOptimizations.FourierShader">
+  FourierShader
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Generated shader for verified orthonormal 2D real Fourier transforms. Null disables the pass.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComputeShader FourierShader { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ComputeShader.html">ComputeShader</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_FuseConvolutionOutputs_" data-uid="Doji.AI.ModelOptimizations.FuseConvolutionOutputs*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_FuseConvolutionOutputs" data-uid="Doji.AI.ModelOptimizations.FuseConvolutionOutputs">
+  FuseConvolutionOutputs
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fold the Adds that read a Winograd convolution into it: two summed convolutions become one over the input
+channels of both, and another added tensor is added in the output transform (<a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_FuseOutputs_Unity_InferenceEngine_Model_">FuseOutputs(Model)</a>).
+Needs <a class="xref" href="Doji.AI.ModelOptimizations.html#Doji_AI_ModelOptimizations_WinogradConv">WinogradConv</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FuseConvolutionOutputs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_FuseConvolutionPadding_" data-uid="Doji.AI.ModelOptimizations.FuseConvolutionPadding*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_FuseConvolutionPadding" data-uid="Doji.AI.ModelOptimizations.FuseConvolutionPadding">
+  FuseConvolutionPadding
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fold the reflect Pads that only Winograd convolutions read into them (<a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_FuseReflectPadding_Unity_InferenceEngine_Model_">FuseReflectPadding(Model)</a>).
+Needs <a class="xref" href="Doji.AI.ModelOptimizations.html#Doji_AI_ModelOptimizations_WinogradConv">WinogradConv</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FuseConvolutionPadding { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_HalfInputs_" data-uid="Doji.AI.ModelOptimizations.HalfInputs*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_HalfInputs" data-uid="Doji.AI.ModelOptimizations.HalfInputs">
+  HalfInputs
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The inputs that <a class="xref" href="Doji.AI.HalfPrecision.html#Doji_AI_HalfPrecision_Apply_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_Collections_Generic_ICollection_System_String__">Apply(Model, ICollection&lt;string&gt;, ICollection&lt;string&gt;)</a> makes float16; null for none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICollection&lt;string&gt; HalfInputs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_HalfOutputs_" data-uid="Doji.AI.ModelOptimizations.HalfOutputs*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_HalfOutputs" data-uid="Doji.AI.ModelOptimizations.HalfOutputs">
+  HalfOutputs
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The outputs that <a class="xref" href="Doji.AI.HalfPrecision.html#Doji_AI_HalfPrecision_Apply_Unity_InferenceEngine_Model_System_Collections_Generic_ICollection_System_String__System_Collections_Generic_ICollection_System_String__">Apply(Model, ICollection&lt;string&gt;, ICollection&lt;string&gt;)</a> makes float16; null for none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICollection&lt;string&gt; HalfOutputs { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_IntegerAttention_" data-uid="Doji.AI.ModelOptimizations.IntegerAttention*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_IntegerAttention" data-uid="Doji.AI.ModelOptimizations.IntegerAttention">
+  IntegerAttention
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Compute unmasked, float32 attention with 128 channels per head from int8 queries, keys and values, where the
+GPU has integer dot products (Direct3D 12, Vulkan). The output differs slightly from that of float32 attention.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IntegerAttention { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_LargeConv_" data-uid="Doji.AI.ModelOptimizations.LargeConv*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_LargeConv" data-uid="Doji.AI.ModelOptimizations.LargeConv">
+  LargeConv
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Let the Conv and ConvTranspose layers run on the GPU at any output size (<a class="xref" href="Doji.AI.LargeConv.html">LargeConv</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool LargeConv { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_LargeTranspose_" data-uid="Doji.AI.ModelOptimizations.LargeTranspose*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_LargeTranspose" data-uid="Doji.AI.ModelOptimizations.LargeTranspose">
+  LargeTranspose
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Let the Transpose layers run on the GPU at any size (<a class="xref" href="Doji.AI.LargeTranspose.html">LargeTranspose</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool LargeTranspose { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_NarrowConv_" data-uid="Doji.AI.ModelOptimizations.NarrowConv*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_NarrowConv" data-uid="Doji.AI.ModelOptimizations.NarrowConv">
+  NarrowConv
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Run the Conv layers with 1 to 32 output channels with GPU kernels made for them (<a class="xref" href="Doji.AI.NarrowConv.html">NarrowConv</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NarrowConv { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_RadixTopK_" data-uid="Doji.AI.ModelOptimizations.RadixTopK*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_RadixTopK" data-uid="Doji.AI.ModelOptimizations.RadixTopK">
+  RadixTopK
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Run the TopK layers with a parallel GPU kernel (<a class="xref" href="Doji.AI.RadixTopK.html">RadixTopK</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RadixTopK { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_SliceBytes_" data-uid="Doji.AI.ModelOptimizations.SliceBytes*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_SliceBytes" data-uid="Doji.AI.ModelOptimizations.SliceBytes">
+  SliceBytes
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The bytes of scores per slice, for <a class="xref" href="Doji.AI.AttentionMode.html#Doji_AI_AttentionMode_Slice">Slice</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long SliceBytes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_SubPixelConvTranspose_" data-uid="Doji.AI.ModelOptimizations.SubPixelConvTranspose*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_SubPixelConvTranspose" data-uid="Doji.AI.ModelOptimizations.SubPixelConvTranspose">
+  SubPixelConvTranspose
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rewrite the strided ConvTranspose layers as a Conv and a DepthToSpace (<a class="xref" href="Doji.AI.SubPixelConvTranspose.html">SubPixelConvTranspose</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SubPixelConvTranspose { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_TransformedWeightCacheBytes_" data-uid="Doji.AI.ModelOptimizations.TransformedWeightCacheBytes*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_TransformedWeightCacheBytes" data-uid="Doji.AI.ModelOptimizations.TransformedWeightCacheBytes">
+  TransformedWeightCacheBytes
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The most bytes of GPU memory that the Winograd convolutions may keep their transformed weights in, so that
+they transform them once instead of in each run (<a class="xref" href="Doji.AI.WinogradConv.html#Doji_AI_WinogradConv_CacheTransformedWeights_Unity_InferenceEngine_Model_System_Int64_">CacheTransformedWeights(Model, long)</a>).
+0, the default, keeps none: the transformed weights take 4 times the memory of the weights, in addition to them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long TransformedWeightCacheBytes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_WinogradConv_" data-uid="Doji.AI.ModelOptimizations.WinogradConv*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_WinogradConv" data-uid="Doji.AI.ModelOptimizations.WinogradConv">
+  WinogradConv
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Run the 3 x 3 Conv layers with stride 1 and at least 32 input and output channels as Winograd F(4 x 4, 3 x 3) (<a class="xref" href="Doji.AI.WinogradConv.html">WinogradConv</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool WinogradConv { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Doji_AI_ModelOptimizations_ZeroCopyReshape_" data-uid="Doji.AI.ModelOptimizations.ZeroCopyReshape*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_ZeroCopyReshape" data-uid="Doji.AI.ModelOptimizations.ZeroCopyReshape">
+  ZeroCopyReshape
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Let Reshape, Flatten, Squeeze, Unsqueeze and Identity skip their GPU copy (<a class="xref" href="Doji.AI.ZeroCopyReshape.html">ZeroCopyReshape</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ZeroCopyReshape { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Doji_AI_ModelOptimizations_Apply_" data-uid="Doji.AI.ModelOptimizations.Apply*"></a>
+
+  <h3 id="Doji_AI_ModelOptimizations_Apply_Unity_InferenceEngine_Model_" data-uid="Doji.AI.ModelOptimizations.Apply(Unity.InferenceEngine.Model)">
+  Apply(Model)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/julienkay/tools.doji.sentis-utils/blob/master/tools.doji.sentis-utils/Runtime/Scripts/ModelOptimizations.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies the chosen edits to <code class="paramref">model</code> in their order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ModelOptimizationResult Apply(Model model)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>model</code> <a class="xref" href="https://docs.unity3d.com/Packages/com.unity.ai.inference@2.5/api/Unity.InferenceEngine.Model.html">Model</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Doji.AI.ModelOptimizationResult.html">ModelOptimizationResult</a></dt>
+    <dd><p>What each edit changed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

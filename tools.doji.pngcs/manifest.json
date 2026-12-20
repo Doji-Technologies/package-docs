@@ -1,0 +1,967 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/package-docs/package-docs/packages/tools.doji.pngcs/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunkCopyBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunkCopyBehaviour.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunkCopyBehaviour",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunkCopyBehaviour.yml\" sourcestartlinenumber=\"1\">Behaviours for chunks transfer when reading and writing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunkHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunkHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunkHelper",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunkHelper.yml\" sourcestartlinenumber=\"1\">Static utility methods for CHunks</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunkLoadBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunkLoadBehaviour.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunkLoadBehaviour",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunkLoadBehaviour.yml\" sourcestartlinenumber=\"1\">Defines what to do with non critical chunks when reading</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunkPredicate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunkPredicate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunkPredicate",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunkPredicate.yml\" sourcestartlinenumber=\"1\">Decides if another chunk &quot;matches&quot;, according to some criterion</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunkRaw.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunkRaw.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunkRaw",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunkRaw.yml\" sourcestartlinenumber=\"1\">Wraps the raw chunk data</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunksList.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunksList.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunksList",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunksList.yml\" sourcestartlinenumber=\"1\">All chunks that form an image, read or to be written</p>\n<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunksList.yml\" sourcestartlinenumber=\"3\"><a href=\"http://www.w3.org/TR/PNG/#table53\" sourcefile=\"api/Doji.Pngcs.Chunks.ChunksList.yml\" sourcestartlinenumber=\"3\">http://www.w3.org/TR/PNG/#table53</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.ChunksListForWrite.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.ChunksListForWrite.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.ChunksListForWrite",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.ChunksListForWrite.yml\" sourcestartlinenumber=\"1\">Chunks written or queued to be written\n<a href=\"http://www.w3.org/TR/PNG/#table53\" sourcefile=\"api/Doji.Pngcs.Chunks.ChunksListForWrite.yml\" sourcestartlinenumber=\"2\">http://www.w3.org/TR/PNG/#table53</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunk.ChunkOrderingConstraint.yml\" sourcestartlinenumber=\"1\">Restrictions for chunk ordering, for ancillary chunks</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunk.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunk.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunk",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunk.yml\" sourcestartlinenumber=\"1\">Represents a instance of a PNG chunk</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkBKGD.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkBKGD.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkBKGD",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkBKGD.yml\" sourcestartlinenumber=\"1\">bKGD chunk, see <a href=\"http://www.w3.org/TR/PNG/#11bKGD\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkBKGD.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11bKGD</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkCHRM.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkCHRM.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkCHRM",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkCHRM.yml\" sourcestartlinenumber=\"1\">cHRM chunk, see <a href=\"http://www.w3.org/TR/PNG/#11cHRM\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkCHRM.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11cHRM</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkGAMA.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkGAMA.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkGAMA",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkGAMA.yml\" sourcestartlinenumber=\"1\">gAMA chunk, see <a href=\"http://www.w3.org/TR/PNG/#11gAMA\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkGAMA.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11gAMA</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkHIST.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkHIST.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkHIST",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkHIST.yml\" sourcestartlinenumber=\"1\">hIST chunk, see <a href=\"http://www.w3.org/TR/PNG/#11hIST\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkHIST.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11hIST</a>\nOnly for palette images</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkICCP.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkICCP.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkICCP",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkICCP.yml\" sourcestartlinenumber=\"1\">iCCP Chunk: see <a href=\"http://www.w3.org/TR/PNG/#11iCCP\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkICCP.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11iCCP</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkIDAT.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkIDAT.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkIDAT",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIDAT.yml\" sourcestartlinenumber=\"1\">IDAT chunk <a href=\"http://www.w3.org/TR/PNG/#11IDAT\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIDAT.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11IDAT</a></p>\n<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIDAT.yml\" sourcestartlinenumber=\"3\">This object is dummy placeholder - We treat this chunk in a very different way than ancillary chnks</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkIEND.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkIEND.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkIEND",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIEND.yml\" sourcestartlinenumber=\"1\">IEND chunk  <a href=\"http://www.w3.org/TR/PNG/#11IEND\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIEND.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11IEND</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkIHDR.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkIHDR.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkIHDR",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIHDR.yml\" sourcestartlinenumber=\"1\">IHDR chunk: <a href=\"http://www.w3.org/TR/PNG/#11IHDR\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkIHDR.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11IHDR</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkITXT.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkITXT.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkITXT",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkITXT.yml\" sourcestartlinenumber=\"1\">iTXt chunk:  <a href=\"http://www.w3.org/TR/PNG/#11iTXt\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkITXT.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11iTXt</a>\nOne of the three text chunks</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkMultiple.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkMultiple.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkMultiple",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkMultiple.yml\" sourcestartlinenumber=\"1\">A Chunk type that allows duplicate in an image</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkOFFS.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkOFFS.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkOFFS",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkOFFS.yml\" sourcestartlinenumber=\"1\">oFFs chunk: <a href=\"http://www.libpng.org/pub/png/spec/register/pngext-1.3.0-pdg.html#C.oFFs\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkOFFS.yml\" sourcestartlinenumber=\"1\">http://www.libpng.org/pub/png/spec/register/pngext-1.3.0-pdg.html#C.oFFs</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkPHYS.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkPHYS.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkPHYS",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkPHYS.yml\" sourcestartlinenumber=\"1\">pHYs chunk: <a href=\"http://www.w3.org/TR/PNG/#11pHYs\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkPHYS.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11pHYs</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkPLTE.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkPLTE.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkPLTE",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkPLTE.yml\" sourcestartlinenumber=\"1\">PLTE Palette chunk: this is the only optional critical chunk</p>\n<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkPLTE.yml\" sourcestartlinenumber=\"3\"><a href=\"http://www.w3.org/TR/PNG/#11PLTE\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkPLTE.yml\" sourcestartlinenumber=\"3\">http://www.w3.org/TR/PNG/#11PLTE</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkSBIT.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkSBIT.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkSBIT",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSBIT.yml\" sourcestartlinenumber=\"1\">sBIT chunk: <a href=\"http://www.w3.org/TR/PNG/#11sBIT\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSBIT.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11sBIT</a></p>\n<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSBIT.yml\" sourcestartlinenumber=\"3\">this chunk structure depends on the image type</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkSPLT.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkSPLT.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkSPLT",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSPLT.yml\" sourcestartlinenumber=\"1\">sPLT chunk: <a href=\"http://www.w3.org/TR/PNG/#11sPLT\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSPLT.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11sPLT</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkSRGB.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkSRGB.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkSRGB",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSRGB.yml\" sourcestartlinenumber=\"1\">sRGB chunk: <a href=\"http://www.w3.org/TR/PNG/#11sRGB\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSRGB.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11sRGB</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkSTER.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkSTER.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkSTER",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSTER.yml\" sourcestartlinenumber=\"1\">sTER chunk: <a href=\"http://www.libpng.org/pub/png/spec/register/pngext-1.3.0-pdg.html#C.sTER\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSTER.yml\" sourcestartlinenumber=\"1\">http://www.libpng.org/pub/png/spec/register/pngext-1.3.0-pdg.html#C.sTER</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkSingle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkSingle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkSingle",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkSingle.yml\" sourcestartlinenumber=\"1\">A Chunk type that does not allow duplicate in an image</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkSkipped.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkSkipped.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkSkipped",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkTEXT.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkTEXT.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkTEXT",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkTEXT.yml\" sourcestartlinenumber=\"1\">tEXt chunk: latin1 uncompressed text</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkTIME.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkTIME.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkTIME",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkTIME.yml\" sourcestartlinenumber=\"1\">tIME chunk: <a href=\"http://www.w3.org/TR/PNG/#11tIME\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkTIME.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11tIME</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkTRNS.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkTRNS.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkTRNS",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkTRNS.yml\" sourcestartlinenumber=\"1\">tRNS chunk: <a href=\"http://www.w3.org/TR/PNG/#11tRNS\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkTRNS.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11tRNS</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkTextVar.PngTxtInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkTextVar.PngTxtInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkTextVar.PngTxtInfo",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkTextVar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkTextVar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkTextVar",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkTextVar.yml\" sourcestartlinenumber=\"1\">general class for textual chunks</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkUNKNOWN.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkUNKNOWN.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkUNKNOWN",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkUNKNOWN.yml\" sourcestartlinenumber=\"1\">Unknown (for our chunk factory) chunk type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngChunkZTXT.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngChunkZTXT.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngChunkZTXT",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkZTXT.yml\" sourcestartlinenumber=\"1\">zTXt chunk: <a href=\"http://www.w3.org/TR/PNG/#11zTXt\" sourcefile=\"api/Doji.Pngcs.Chunks.PngChunkZTXT.yml\" sourcestartlinenumber=\"1\">http://www.w3.org/TR/PNG/#11zTXt</a></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.PngMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.PngMetadata.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks.PngMetadata",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.Chunks.PngMetadata.yml\" sourcestartlinenumber=\"1\">Image Metadata, wrapper over a ChunksList</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Chunks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Chunks.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Chunks",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.FileHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.FileHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.FileHelper",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.FileHelper.yml\" sourcestartlinenumber=\"1\">A few utility static methods to read and write files</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.FilterType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.FilterType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.FilterType",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.FilterType.yml\" sourcestartlinenumber=\"1\">Internal PNG predictor filter, or a strategy to select it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.ImageInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.ImageInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.ImageInfo",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.ImageInfo.yml\" sourcestartlinenumber=\"1\">Simple immutable wrapper for basic image info</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.ImageLine.ESampleType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.ImageLine.ESampleType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.ImageLine.ESampleType",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.ImageLine.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.ImageLine.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.ImageLine",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.ImageLine.yml\" sourcestartlinenumber=\"1\">Lightweight wrapper for an image scanline, for read and write</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.ImageLineHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.ImageLineHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.ImageLineHelper",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.ImageLineHelper.yml\" sourcestartlinenumber=\"1\">Bunch of utility static methods to process/analyze an image line.</p>\n<p sourcefile=\"api/Doji.Pngcs.ImageLineHelper.yml\" sourcestartlinenumber=\"3\">Not essential at all, some methods are probably to be removed if future releases.</p>\n<p sourcefile=\"api/Doji.Pngcs.ImageLineHelper.yml\" sourcestartlinenumber=\"5\">TODO: document this better</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.ImageLines.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.ImageLines.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.ImageLines",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.ImageLines.yml\" sourcestartlinenumber=\"1\">Wraps a set of rows from a image, read in a single operation, stored in a int[][] or byte[][] matrix</p>\n<p sourcefile=\"api/Doji.Pngcs.ImageLines.yml\" sourcestartlinenumber=\"3\">They can be a subset of the total rows, but in this case they are equispaced.</p>\n<p sourcefile=\"api/Doji.Pngcs.ImageLines.yml\" sourcestartlinenumber=\"5\">See also ImageLine</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngCS.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngCS.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngCS",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngHelperInternal.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngHelperInternal.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngHelperInternal",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngHelperInternal.yml\" sourcestartlinenumber=\"1\">Some utility static methods for internal use.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngReader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngReader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngReader",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngReader.yml\" sourcestartlinenumber=\"1\">Reads a PNG image, line by line</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngWriter.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngWriter",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngWriter.yml\" sourcestartlinenumber=\"1\">Writes a PNG image, line by line.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngjBadCrcException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngjBadCrcException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngjBadCrcException",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngjBadCrcException.yml\" sourcestartlinenumber=\"1\">Exception for CRC check</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngjException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngjException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngjException",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngjException.yml\" sourcestartlinenumber=\"1\">Gral exception class for PNGCS library</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngjExceptionInternal.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngjExceptionInternal.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngjExceptionInternal",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngjExceptionInternal.yml\" sourcestartlinenumber=\"1\">Exception for internal problems</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngjInputException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngjInputException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngjInputException",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngjInputException.yml\" sourcestartlinenumber=\"1\">Exception associated with input (reading) operations</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngjOutputException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngjOutputException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngjOutputException",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngjOutputException.yml\" sourcestartlinenumber=\"1\">Exception associated with input (reading) operations</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.PngjUnsupportedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.PngjUnsupportedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.PngjUnsupportedException",
+      "Summary": "<p sourcefile=\"api/Doji.Pngcs.PngjUnsupportedException.yml\" sourcestartlinenumber=\"1\">Exception for unsupported operation or feature</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.AZlibInputStream.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.AZlibInputStream.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib.AZlibInputStream",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.AZlibOutputStream.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.AZlibOutputStream.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib.AZlibOutputStream",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.Adler32.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.Adler32.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib.Adler32",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.CRC32.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.CRC32.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib.CRC32",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.DeflateCompressLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.DeflateCompressLevel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib.DeflateCompressLevel",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.EDeflateCompressStrategy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.EDeflateCompressStrategy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib.EDeflateCompressStrategy",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.Zlib.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.Zlib.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs.Zlib",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Doji.Pngcs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Doji.Pngcs.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Doji.Pngcs",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "manual/toc.html"
+        },
+        ".json": {
+          "relative_path": "manual/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

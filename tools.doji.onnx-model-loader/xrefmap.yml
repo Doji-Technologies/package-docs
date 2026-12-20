@@ -1,0 +1,214 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: Doji.AI
+  name: Doji.AI
+  href: api/Doji.AI.html
+  commentId: N:Doji.AI
+  fullName: Doji.AI
+  nameWithType: Doji.AI
+- uid: Doji.AI.InferenceEngine
+  name: Doji.AI.InferenceEngine
+  href: api/Doji.AI.InferenceEngine.html
+  commentId: N:Doji.AI.InferenceEngine
+  fullName: Doji.AI.InferenceEngine
+  nameWithType: Doji.AI.InferenceEngine
+- uid: Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver
+  name: IONNXMetadataImportCallbackReceiver
+  href: api/Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.html
+  commentId: T:Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver
+  fullName: Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver
+  nameWithType: IONNXMetadataImportCallbackReceiver
+- uid: Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported(UnityEditor.AssetImporters.AssetImportContext,Doji.AI.InferenceEngine.ONNXModelMetadata)
+  name: OnMetadataImported(AssetImportContext, ONNXModelMetadata)
+  href: api/Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.html#Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_OnMetadataImported_UnityEditor_AssetImporters_AssetImportContext_Doji_AI_InferenceEngine_ONNXModelMetadata_
+  commentId: M:Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported(UnityEditor.AssetImporters.AssetImportContext,Doji.AI.InferenceEngine.ONNXModelMetadata)
+  fullName: Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported(UnityEditor.AssetImporters.AssetImportContext, Doji.AI.InferenceEngine.ONNXModelMetadata)
+  nameWithType: IONNXMetadataImportCallbackReceiver.OnMetadataImported(AssetImportContext, ONNXModelMetadata)
+- uid: Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported*
+  name: OnMetadataImported
+  href: api/Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.html#Doji_AI_InferenceEngine_IONNXMetadataImportCallbackReceiver_OnMetadataImported_
+  commentId: Overload:Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported
+  isSpec: "True"
+  fullName: Doji.AI.InferenceEngine.IONNXMetadataImportCallbackReceiver.OnMetadataImported
+  nameWithType: IONNXMetadataImportCallbackReceiver.OnMetadataImported
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata
+  name: ONNXModelMetadata
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html
+  commentId: T:Doji.AI.InferenceEngine.ONNXModelMetadata
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata
+  nameWithType: ONNXModelMetadata
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.DocString
+  name: DocString
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_DocString
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.DocString
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.DocString
+  nameWithType: ONNXModelMetadata.DocString
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.Domain
+  name: Domain
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_Domain
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.Domain
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.Domain
+  nameWithType: ONNXModelMetadata.Domain
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.IRVersion
+  name: IRVersion
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_IRVersion
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.IRVersion
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.IRVersion
+  nameWithType: ONNXModelMetadata.IRVersion
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.MetadataProps
+  name: MetadataProps
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_MetadataProps
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.MetadataProps
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.MetadataProps
+  nameWithType: ONNXModelMetadata.MetadataProps
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.ModelVersion
+  name: ModelVersion
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_ModelVersion
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.ModelVersion
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.ModelVersion
+  nameWithType: ONNXModelMetadata.ModelVersion
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.OnAfterDeserialize
+  name: OnAfterDeserialize()
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_OnAfterDeserialize
+  commentId: M:Doji.AI.InferenceEngine.ONNXModelMetadata.OnAfterDeserialize
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.OnAfterDeserialize()
+  nameWithType: ONNXModelMetadata.OnAfterDeserialize()
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.OnAfterDeserialize*
+  name: OnAfterDeserialize
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_OnAfterDeserialize_
+  commentId: Overload:Doji.AI.InferenceEngine.ONNXModelMetadata.OnAfterDeserialize
+  isSpec: "True"
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.OnAfterDeserialize
+  nameWithType: ONNXModelMetadata.OnAfterDeserialize
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.OnBeforeSerialize
+  name: OnBeforeSerialize()
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_OnBeforeSerialize
+  commentId: M:Doji.AI.InferenceEngine.ONNXModelMetadata.OnBeforeSerialize
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.OnBeforeSerialize()
+  nameWithType: ONNXModelMetadata.OnBeforeSerialize()
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.OnBeforeSerialize*
+  name: OnBeforeSerialize
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_OnBeforeSerialize_
+  commentId: Overload:Doji.AI.InferenceEngine.ONNXModelMetadata.OnBeforeSerialize
+  isSpec: "True"
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.OnBeforeSerialize
+  nameWithType: ONNXModelMetadata.OnBeforeSerialize
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.ProducerName
+  name: ProducerName
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_ProducerName
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.ProducerName
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.ProducerName
+  nameWithType: ONNXModelMetadata.ProducerName
+- uid: Doji.AI.InferenceEngine.ONNXModelMetadata.ProducerVersion
+  name: ProducerVersion
+  href: api/Doji.AI.InferenceEngine.ONNXModelMetadata.html#Doji_AI_InferenceEngine_ONNXModelMetadata_ProducerVersion
+  commentId: F:Doji.AI.InferenceEngine.ONNXModelMetadata.ProducerVersion
+  fullName: Doji.AI.InferenceEngine.ONNXModelMetadata.ProducerVersion
+  nameWithType: ONNXModelMetadata.ProducerVersion
+- uid: Doji.AI.InferenceEngine.OnnxImportException
+  name: OnnxImportException
+  href: api/Doji.AI.InferenceEngine.OnnxImportException.html
+  commentId: T:Doji.AI.InferenceEngine.OnnxImportException
+  fullName: Doji.AI.InferenceEngine.OnnxImportException
+  nameWithType: OnnxImportException
+- uid: Doji.AI.InferenceEngine.OnnxImportException.#ctor(System.String)
+  name: OnnxImportException(string)
+  href: api/Doji.AI.InferenceEngine.OnnxImportException.html#Doji_AI_InferenceEngine_OnnxImportException__ctor_System_String_
+  commentId: M:Doji.AI.InferenceEngine.OnnxImportException.#ctor(System.String)
+  name.vb: New(String)
+  fullName: Doji.AI.InferenceEngine.OnnxImportException.OnnxImportException(string)
+  fullName.vb: Doji.AI.InferenceEngine.OnnxImportException.New(String)
+  nameWithType: OnnxImportException.OnnxImportException(string)
+  nameWithType.vb: OnnxImportException.New(String)
+- uid: Doji.AI.InferenceEngine.OnnxImportException.#ctor(System.String,System.Exception)
+  name: OnnxImportException(string, Exception)
+  href: api/Doji.AI.InferenceEngine.OnnxImportException.html#Doji_AI_InferenceEngine_OnnxImportException__ctor_System_String_System_Exception_
+  commentId: M:Doji.AI.InferenceEngine.OnnxImportException.#ctor(System.String,System.Exception)
+  name.vb: New(String, Exception)
+  fullName: Doji.AI.InferenceEngine.OnnxImportException.OnnxImportException(string, System.Exception)
+  fullName.vb: Doji.AI.InferenceEngine.OnnxImportException.New(String, System.Exception)
+  nameWithType: OnnxImportException.OnnxImportException(string, Exception)
+  nameWithType.vb: OnnxImportException.New(String, Exception)
+- uid: Doji.AI.InferenceEngine.OnnxImportException.#ctor*
+  name: OnnxImportException
+  href: api/Doji.AI.InferenceEngine.OnnxImportException.html#Doji_AI_InferenceEngine_OnnxImportException__ctor_
+  commentId: Overload:Doji.AI.InferenceEngine.OnnxImportException.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Doji.AI.InferenceEngine.OnnxImportException.OnnxImportException
+  fullName.vb: Doji.AI.InferenceEngine.OnnxImportException.New
+  nameWithType: OnnxImportException.OnnxImportException
+  nameWithType.vb: OnnxImportException.New
+- uid: Doji.AI.OnnxModelLoader
+  name: OnnxModelLoader
+  href: api/Doji.AI.OnnxModelLoader.html
+  commentId: T:Doji.AI.OnnxModelLoader
+  fullName: Doji.AI.OnnxModelLoader
+  nameWithType: OnnxModelLoader
+- uid: Doji.AI.OnnxModelLoader.Load(System.String)
+  name: Load(string)
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_Load_System_String_
+  commentId: M:Doji.AI.OnnxModelLoader.Load(System.String)
+  name.vb: Load(String)
+  fullName: Doji.AI.OnnxModelLoader.Load(string)
+  fullName.vb: Doji.AI.OnnxModelLoader.Load(String)
+  nameWithType: OnnxModelLoader.Load(string)
+  nameWithType.vb: OnnxModelLoader.Load(String)
+- uid: Doji.AI.OnnxModelLoader.Load(System.String,System.Nullable{Unity.InferenceEngine.QuantizationType})
+  name: Load(string, QuantizationType?)
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_Load_System_String_System_Nullable_Unity_InferenceEngine_QuantizationType__
+  commentId: M:Doji.AI.OnnxModelLoader.Load(System.String,System.Nullable{Unity.InferenceEngine.QuantizationType})
+  name.vb: Load(String, QuantizationType?)
+  fullName: Doji.AI.OnnxModelLoader.Load(string, Unity.InferenceEngine.QuantizationType?)
+  fullName.vb: Doji.AI.OnnxModelLoader.Load(String, Unity.InferenceEngine.QuantizationType?)
+  nameWithType: OnnxModelLoader.Load(string, QuantizationType?)
+  nameWithType.vb: OnnxModelLoader.Load(String, QuantizationType?)
+- uid: Doji.AI.OnnxModelLoader.Load*
+  name: Load
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_Load_
+  commentId: Overload:Doji.AI.OnnxModelLoader.Load
+  isSpec: "True"
+  fullName: Doji.AI.OnnxModelLoader.Load
+  nameWithType: OnnxModelLoader.Load
+- uid: Doji.AI.OnnxModelLoader.LoadMetadata(System.String)
+  name: LoadMetadata(string)
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_LoadMetadata_System_String_
+  commentId: M:Doji.AI.OnnxModelLoader.LoadMetadata(System.String)
+  name.vb: LoadMetadata(String)
+  fullName: Doji.AI.OnnxModelLoader.LoadMetadata(string)
+  fullName.vb: Doji.AI.OnnxModelLoader.LoadMetadata(String)
+  nameWithType: OnnxModelLoader.LoadMetadata(string)
+  nameWithType.vb: OnnxModelLoader.LoadMetadata(String)
+- uid: Doji.AI.OnnxModelLoader.LoadMetadata*
+  name: LoadMetadata
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_LoadMetadata_
+  commentId: Overload:Doji.AI.OnnxModelLoader.LoadMetadata
+  isSpec: "True"
+  fullName: Doji.AI.OnnxModelLoader.LoadMetadata
+  nameWithType: OnnxModelLoader.LoadMetadata
+- uid: Doji.AI.OnnxModelLoader.Save(System.String,System.String,System.Nullable{Unity.InferenceEngine.QuantizationType})
+  name: Save(string, string, QuantizationType?)
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_Save_System_String_System_String_System_Nullable_Unity_InferenceEngine_QuantizationType__
+  commentId: M:Doji.AI.OnnxModelLoader.Save(System.String,System.String,System.Nullable{Unity.InferenceEngine.QuantizationType})
+  name.vb: Save(String, String, QuantizationType?)
+  fullName: Doji.AI.OnnxModelLoader.Save(string, string, Unity.InferenceEngine.QuantizationType?)
+  fullName.vb: Doji.AI.OnnxModelLoader.Save(String, String, Unity.InferenceEngine.QuantizationType?)
+  nameWithType: OnnxModelLoader.Save(string, string, QuantizationType?)
+  nameWithType.vb: OnnxModelLoader.Save(String, String, QuantizationType?)
+- uid: Doji.AI.OnnxModelLoader.Save(System.String,System.String,System.Nullable{Unity.InferenceEngine.QuantizationType},System.Action{Unity.InferenceEngine.Model})
+  name: Save(string, string, QuantizationType?, Action<Model>)
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_Save_System_String_System_String_System_Nullable_Unity_InferenceEngine_QuantizationType__System_Action_Unity_InferenceEngine_Model__
+  commentId: M:Doji.AI.OnnxModelLoader.Save(System.String,System.String,System.Nullable{Unity.InferenceEngine.QuantizationType},System.Action{Unity.InferenceEngine.Model})
+  name.vb: Save(String, String, QuantizationType?, Action(Of Model))
+  fullName: Doji.AI.OnnxModelLoader.Save(string, string, Unity.InferenceEngine.QuantizationType?, System.Action<Unity.InferenceEngine.Model>)
+  fullName.vb: Doji.AI.OnnxModelLoader.Save(String, String, Unity.InferenceEngine.QuantizationType?, System.Action(Of Unity.InferenceEngine.Model))
+  nameWithType: OnnxModelLoader.Save(string, string, QuantizationType?, Action<Model>)
+  nameWithType.vb: OnnxModelLoader.Save(String, String, QuantizationType?, Action(Of Model))
+- uid: Doji.AI.OnnxModelLoader.Save*
+  name: Save
+  href: api/Doji.AI.OnnxModelLoader.html#Doji_AI_OnnxModelLoader_Save_
+  commentId: Overload:Doji.AI.OnnxModelLoader.Save
+  isSpec: "True"
+  fullName: Doji.AI.OnnxModelLoader.Save
+  nameWithType: OnnxModelLoader.Save

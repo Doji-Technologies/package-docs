@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Generating text </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Generating text ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/julienkay/tools.doji.transformers/blob/master/docs/manual/generating-text.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.transformers/">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="generating-text">Generating text</h1>
+
+<p><a href="loading-models.html">Load a model and its tokenizer</a> once, then use them for each request. The model generates new text from the prompt you send. Running an already trained model this way is called <strong>inference</strong>.</p>
+<h2 id="send-a-message-and-read-the-reply">Send a message and read the reply</h2>
+<p>Pass messages in order. A <strong>user</strong> message is a request. An <strong>assistant</strong> message is a previous reply. A <strong>system</strong> message can give instructions to a model whose chat template supports that role.</p>
+<pre><code class="lang-csharp">var messages = new List&lt;ChatMessage&gt; {
+    ChatMessage.System(&quot;You name places in a cozy fantasy game.&quot;),
+    ChatMessage.User(&quot;Give me three names for a mountain village.&quot;),
+};
+
+string prompt = tokenizer.ApplyChatTemplate(messages, addGenerationPrompt: true);
+int[] promptIds = tokenizer.Encode(prompt, addSpecialTokens: false).InputIds.ToArray();
+
+var config = new GenerationConfig { MaxNewTokens = 64 };
+var streamer = new TextStreamer(tokenizer, piece =&gt; Debug.Log(piece), skipPrompt: true);
+int[] sequence = await model.GenerateAsync(promptIds, config, streamer);
+
+string reply = tokenizer.Decode(sequence.Skip(promptIds.Length), skipSpecialTokens: true);
+messages.Add(ChatMessage.Assistant(reply));
+</code></pre>
+<ul>
+<li><code>ApplyChatTemplate</code> adds the markers the model expects for message roles. <code>addGenerationPrompt: true</code> asks the template to mark where the reply begins. Use <code>addSpecialTokens: false</code> when encoding so the tokenizer leaves those markers as formatted.</li>
+<li><code>TextStreamer</code> delivers pieces of the reply as text. Use a fresh streamer for each reply and append each piece to the same UI element.</li>
+<li>The returned sequence contains the prompt followed by the new tokens. Skip the prompt tokens when you want the complete reply as a string. If you only need that string, you can omit the streamer.</li>
+</ul>
+<p>In Unity, use <code>GenerateAsync</code> to let the app continue updating during generation. Give it a <code>cancellationToken</code> so users can stop a reply or leave the scene. The synchronous <code>Generate</code> call waits for the entire reply. Finish or cancel the current generation before starting another on the same model.</p>
+<h2 id="continue-a-conversation">Continue a conversation</h2>
+<p>Keep the messages in your app. For the next turn, add the user's next message to the list and apply the chat template to the updated list again.</p>
+<p>The <strong>context window</strong> is how much text the model can handle at once, measured in tokens. The input and the reply share this space. For a long chat, keep enough room for the reply by removing older turns or carrying forward a shorter summary. Use the model's published context limit and test the prompt lengths your target hardware can handle.</p>
+<h2 id="control-reply-length-and-variety">Control reply length and variety</h2>
+<p>Start with <code>MaxNewTokens</code> to cap the reply length. The model can finish earlier when it generates a token that marks the end of the reply.</p>
+<p>Model publishers can supply their own generation defaults in <code>generation_config.json</code>. Read <code>model.GenerationConfig</code> to see the loaded settings. A per-call <code>GenerationConfig</code> inherits model settings for properties at their library defaults. This also applies if you explicitly assign a library default to a property on that per-call object.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaxNewTokens</code></td>
+<td>Caps the reply. <code>MaxLength</code> caps the prompt and reply combined when <code>MaxNewTokens</code> is unset.</td>
+</tr>
+<tr>
+<td><code>DoSample</code></td>
+<td>Sampling lets the model choose among likely next tokens. Greedy decoding chooses the most likely token each time.</td>
+</tr>
+<tr>
+<td><code>Temperature</code></td>
+<td>With sampling enabled, lower values make likely choices more dominant. Higher values allow more variety.</td>
+</tr>
+<tr>
+<td><code>TopK</code> and <code>TopP</code></td>
+<td>Limit the choices when sampling. Start with the settings the model's publisher provides.</td>
+</tr>
+<tr>
+<td><code>PromptLookupNumTokens</code></td>
+<td>Speeds up greedy replies that repeat the prompt, such as code edits. The reply does not change. See <a href="performance.html#faster-replies-that-repeat-the-prompt">faster replies that repeat the prompt</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Some chat templates also accept model-specific options. For example, Qwen3 templates can read <code>enable_thinking</code> from the <code>kwargs</code> argument of <code>ApplyChatTemplate</code>. See the model's documentation for the options its template supports.</p>
+<h2 id="reuse-the-cache-between-turns">Reuse the cache between turns</h2>
+<p>Generation uses a cache to save work on earlier tokens. If you pass a cache to each call, the next turn can reuse work on the part of its prompt that starts with exactly the same tokens. Your app still keeps and formats the conversation messages.</p>
+<p>Create one cache per conversation with <code>model.CreateCache()</code> or, for models that report <code>SupportsStaticCache</code>, <code>model.CreateStaticCache(capacity)</code>. Pass it as the <code>cache</code> argument to <code>GenerateAsync</code>. Size a static cache for the longest prompt plus reply you expect to run, and dispose of the cache when the conversation ends.</p>
+<p>If the prompt changes earlier in the conversation, a static cache that supports trimming can keep the matching start and drop the rest. A dynamic cache or a cache for a model with linear attention, such as Qwen3.5, needs the new prompt to extend what is cached to reuse it. When a chat template changes earlier messages, reuse may be reduced. See <a href="performance.html#how-the-cache-affects-speed-and-memory">how the cache affects speed and memory</a>.</p>
+<h2 id="tune-frame-time-and-long-prompts">Tune frame time and long prompts</h2>
+<p>If text generation competes with rendering, <code>model.Pacing</code> lets you limit how much scheduling work <code>GenerateAsync</code> does per frame on the GPU backend. <code>SpreadStepsOverFrames</code> can spread a long step across frames. Measure frame times in the scene where the model will run.</p>
+<p><code>PrefillChunkSize</code> controls how many input tokens the model reads at a time. Smaller chunks can lower peak GPU memory for long prompts. See <a href="performance.html">Performance</a> for what to measure on your hardware.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Getting started </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting started ">
+      
+      
+      <link rel="icon" href="../../branding/favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Doji-Technologies/tools.doji.convexify/blob/master/docs/manual/getting-started.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://docs.doji-tech.com/tools.doji.convexify">
+            <img id="logo" class="svg" src="../../branding/logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<p>Import the 'Shared Sample Assets', then the 'Basic Sample' or the 'Async Sample' in the Package Manager to see how to use the library. The samples need the Universal Render Pipeline (URP). All types are in the <code>Doji.Convexify</code> namespace.</p>
+<p>Essentially, this is the code necessary to calculate a convex decomposition:</p>
+<pre><code class="lang-CSharp">vhacd = new VHACD();
+ConvexDecomposition cd = vhacd.Compute(mesh, 0);
+vhacd.GenerateColliders(cd, gameObject);
+</code></pre>
+<p>That's really all there is to it. To configure the precision/speed of the calculations, there's a 'Parameter' instance you can modify like so:</p>
+<pre><code class="lang-CSharp">vhacd.Parameters.Resolution = 64;
+</code></pre>
+<p>This will increase the resolution that the algorithm uses, which will result in a more precise decomposition, but will also take longer to run.
+For more information on all the settings visit the documentation on the link above.</p>
+<h2 id="async">Async</h2>
+<p><code>ComputeAsync</code> does not block the main thread. The decomposition runs as Burst
+jobs, and the method waits across frames. Call it on the main thread.</p>
+<pre><code class="lang-CSharp">ConvexDecomposition cd = await vhacd.ComputeAsync(mesh, 0);
+await vhacd.GenerateCollidersAsync(cd, gameObject);
+</code></pre>
+<p>This works on all platforms, also on the Web. A Web build without
+multithreading runs the jobs on the main thread, so a frame can take longer.</p>
+<h2 id="native-arrays-and-jobs">Native arrays and jobs</h2>
+<p>Use <code>Schedule</code> to give the input as native arrays or as <code>Mesh.MeshData</code>, and
+to get the result as native arrays. This is for job and DOTS code.</p>
+<pre><code class="lang-CSharp">using Mesh.MeshDataArray data = Mesh.AcquireReadOnlyMeshData(mesh);
+ConvexDecompositionHandle handle = vhacd.Schedule(data[0], 0);
+
+// Later, on the main thread:
+if (handle.IsCompleted) {
+    using NativeConvexDecomposition result = handle.Complete(Allocator.Temp);
+    for (int h = 0; h &lt; result.HullCount; h++) {
+        NativeArray&lt;float3&gt; points = result.GetPoints(h);
+        NativeArray&lt;int&gt; indices = result.GetIndices(h); // into points
+    }
+}
+</code></pre>
+<p>Obey these rules:</p>
+<ul>
+<li>Call <code>Schedule</code>, <code>Complete</code>, and <code>Dispose</code> on the main thread.</li>
+<li>Call <code>Complete</code> or <code>Dispose</code> one time for each handle. Both wait for the jobs.</li>
+<li><code>Schedule(Mesh.MeshData, ...)</code> copies the mesh data. You can dispose the mesh
+data array after the call.</li>
+<li><code>Schedule(NativeArray&lt;float3&gt;, NativeArray&lt;int&gt;, ...)</code> does not copy the
+arrays. Do not change or dispose them until the handle is complete. Give the
+jobs that write them as <code>dependsOn</code>.</li>
+<li>Dispose the <code>NativeConvexDecomposition</code> when you do not need it.</li>
+</ul>
+<p><code>GenerateColliders</code> and <code>GenerateCollidersAsync</code> also accept a
+<code>NativeConvexDecomposition</code>. They read it before they return, so you can
+dispose it after the call. <code>ToConvexDecomposition</code> converts the result to a
+<code>ConvexDecomposition</code>.</p>
+<h2 id="colliders">Colliders</h2>
+<p><code>GenerateColliders</code> makes one game object with a convex <code>MeshCollider</code> for
+each hull. The PhysX bake of the meshes runs as a parallel job on worker
+threads, and the method waits for it. <code>GenerateCollidersAsync</code> does not wait
+on the main thread. On the Web without multithreading, the bake runs on the
+main thread.</p>
+<h2 id="burst">Burst</h2>
+<p>The decomposition needs Burst compilation for good performance. If you disable
+Burst compilation (for example with <strong>Jobs &gt; Burst &gt; Enable Compilation</strong>), the
+jobs run without Burst. They are much slower, and the hulls can be slightly
+different.</p>
+<h2 id="input-meshes">Input meshes</h2>
+<p>Convexify works best with closed meshes that have a volume. Some other input is
+handled as follows:</p>
+<ul>
+<li><strong>Flat meshes</strong> (for example a quad, a sign, or a card): if all vertices are
+within half a voxel of one plane, the mesh is flat. A flat mesh with a convex
+outline gives one hull. A flat mesh with a concave outline gives a small number
+of hulls. The hulls are one voxel thick, so the thickness changes with
+<code>Resolution</code>.</li>
+<li><strong>Meshes without surface area</strong> (no triangles, or all points on one line): the
+result has no hulls, and Convexify logs a warning.</li>
+<li><strong>Thin curved meshes</strong> (for example a bent sheet): these are not flat, so they
+can give many thin hulls.</li>
+</ul>
+<p><code>Compute</code> returns only hulls that PhysX can use as convex colliders.
+<code>GenerateColliders</code> and <code>GenerateCollidersAsync</code> make one collider for each hull.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
