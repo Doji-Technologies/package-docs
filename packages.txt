@@ -16,3 +16,4 @@ https://github.com/julienkay/tools.doji.sentis-utils
 https://github.com/julienkay/tools.doji.pngcs
 https://github.com/julienkay/tools.doji.transformers
 https://github.com/julienkay/tools.doji.diffusers
+https://github.com/julienkay/tools.doji.xatlas
